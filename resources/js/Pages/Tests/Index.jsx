@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Head, router, usePage } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import VideoPlayer from '@/Components/Common/VideoPlayer';
+import TestVideoPlayer from '@/Components/TestVideoPlayer';
 import {
-    Activity, Search, Plus, Eye, Edit3, Trash2, CheckCircle2,
-    BookOpen, Layers, Filter, Check, X, ChevronRight, AlertCircle,
-    Info, ShieldCheck, Sparkles, Building2, Video
+    Activity, Search, Plus, Edit3, Trash2, CheckCircle2,
+    Layers, Check, X, ChevronLeft, ChevronRight, AlertCircle,
+    ShieldCheck, Building2, Video, Play
 } from 'lucide-react';
 
 const normalizeOptions = (x) => {
@@ -26,32 +26,293 @@ const normalizeList = (x) => {
     return [];
 };
 
+const formatDuration = (secs) => {
+    if (!Number.isFinite(secs) || secs <= 0) return '0:10';
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+};
+
+const parseProcedureSteps = (text) => {
+    if (!text) return [];
+    const byNumbers = text
+        .split(/(?=\b\d+\.\s)/)
+        .map((s) => s.replace(/^\d+\.\s*/, '').trim())
+        .filter(Boolean);
+    if (byNumbers.length > 1) return byNumbers;
+    return text
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+};
+
+const renderReferencesWithLinks = (text) => {
+    if (!text) return null;
+    const parts = text.split(/(https?:\/\/[^\s]+)/g);
+    return parts.map((part, idx) =>
+        /^https?:\/\//.test(part) ? (
+            <a
+                key={idx}
+                href={part}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-600 dark:text-purple-400 underline hover:text-purple-500"
+            >
+                {part}
+            </a>
+        ) : (
+            <React.Fragment key={idx}>{part}</React.Fragment>
+        )
+    );
+};
+
+function TestCard({
+    test,
+    canManageCustom,
+    onOpen,
+    onEdit,
+    onDelete,
+    deletingId,
+    prefersReducedMotion,
+    isTouchDevice,
+}) {
+    const cardRef = useRef(null);
+    const previewVideoRef = useRef(null);
+    const [hovering, setHovering] = useState(false);
+
+    useEffect(() => {
+        if (!test.video_url || isTouchDevice || prefersReducedMotion) return;
+        const el = cardRef.current;
+        if (!el || typeof IntersectionObserver === 'undefined') return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting && previewVideoRef.current) {
+                        previewVideoRef.current.pause();
+                        setHovering(false);
+                    }
+                }
+            },
+            { threshold: 0.1 }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [test.video_url, isTouchDevice, prefersReducedMotion]);
+
+    const handleMouseEnter = () => {
+        if (!test.video_url || isTouchDevice || prefersReducedMotion) return;
+        setHovering(true);
+        requestAnimationFrame(() => {
+            const v = previewVideoRef.current;
+            if (v) {
+                v.currentTime = 0;
+                v.play().catch(() => {});
+            }
+        });
+    };
+
+    const handleMouseLeave = () => {
+        if (!test.video_url) return;
+        setHovering(false);
+        const v = previewVideoRef.current;
+        if (v) {
+            v.pause();
+            v.currentTime = 0;
+        }
+    };
+
+    return (
+        <article
+            ref={cardRef}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+            onClick={() => onOpen(test)}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpen(test);
+                }
+            }}
+            tabIndex={0}
+            role="button"
+            aria-label={`Open ${test.name} details${test.video_url ? ' and demonstration video' : ''}`}
+            className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs hover:shadow-md hover:border-purple-300 dark:hover:border-purple-700 transition cursor-pointer flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+        >
+            <div>
+                {/* 16:9 Thumbnail / Preview */}
+                <div className="relative aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    {test.video_url ? (
+                        <>
+                            {test.poster_url ? (
+                                <img
+                                    src={test.poster_url}
+                                    alt={`${test.name} demonstration thumbnail`}
+                                    loading="lazy"
+                                    className={`w-full h-full object-cover transition-opacity duration-200 ${
+                                        hovering ? 'opacity-0' : 'opacity-100'
+                                    }`}
+                                />
+                            ) : (
+                                <div className="w-full h-full flex items-center justify-center bg-slate-900 text-slate-400">
+                                    <Video className="w-10 h-10 opacity-50" />
+                                </div>
+                            )}
+
+                            {hovering && !isTouchDevice && !prefersReducedMotion && (
+                                <video
+                                    ref={previewVideoRef}
+                                    src={test.video_url}
+                                    muted
+                                    loop
+                                    playsInline
+                                    preload="none"
+                                    aria-hidden="true"
+                                    className="absolute inset-0 w-full h-full object-cover"
+                                />
+                            )}
+
+                            {/* Centered Play Overlay */}
+                            <div
+                                className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 pointer-events-none ${
+                                    hovering ? 'opacity-0' : 'opacity-100'
+                                }`}
+                            >
+                                <span className="w-12 h-12 rounded-full bg-purple-600/90 group-hover:bg-purple-500 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-105">
+                                    <Play className="w-5 h-5 fill-white ml-0.5" />
+                                </span>
+                            </div>
+
+                            {/* Duration badge bottom-right */}
+                            <span className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/75 text-white font-mono text-[10px] font-bold">
+                                {formatDuration(test.video_duration_seconds)}
+                            </span>
+                        </>
+                    ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/70">
+                            <Activity className="w-7 h-7 opacity-60" />
+                            <span className="text-[11px] font-semibold">Video coming soon</span>
+                        </div>
+                    )}
+
+                    {/* Region badge top-left */}
+                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider">
+                        {test.body_region_label || test.body_region?.replace('_', ' / ') || 'Other'}
+                    </span>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-4 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                            <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition">
+                                {test.name}
+                            </h3>
+                            {normalizeList(test.aliases).length > 0 && (
+                                <p className="text-[11px] text-slate-400 dark:text-slate-500 truncate mt-0.5">
+                                    {normalizeList(test.aliases).join(', ')}
+                                </p>
+                            )}
+                        </div>
+
+                        {test.is_custom && canManageCustom && (
+                            <div
+                                className="flex items-center gap-1 shrink-0"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <button
+                                    type="button"
+                                    onClick={() => onEdit(test)}
+                                    aria-label={`Edit ${test.name}`}
+                                    className="p-1 rounded text-slate-400 hover:text-purple-600 dark:hover:text-purple-400 transition"
+                                >
+                                    <Edit3 className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={deletingId === test.id}
+                                    onClick={() => onDelete(test)}
+                                    aria-label={`Delete ${test.name}`}
+                                    className="p-1 rounded text-slate-400 hover:text-rose-600 transition"
+                                >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                            </div>
+                        )}
+                    </div>
+
+                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1">
+                        {test.purpose}
+                    </p>
+                </div>
+            </div>
+
+            <div className="px-4 pb-3.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1 min-w-0">
+                    {normalizeList(test.disciplines).slice(0, 3).map((d, idx) => (
+                        <span
+                            key={idx}
+                            className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                        >
+                            {typeof d === 'object' ? (d.label || d.value) : d}
+                        </span>
+                    ))}
+                </div>
+
+                {test.is_custom ? (
+                    <span className="shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 flex items-center gap-1">
+                        <Building2 className="w-3 h-3" />
+                        <span>Clinic Custom</span>
+                    </span>
+                ) : (
+                    <span className="shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 flex items-center gap-1">
+                        <ShieldCheck className="w-3 h-3" />
+                        <span>Reviewed Library</span>
+                    </span>
+                )}
+            </div>
+        </article>
+    );
+}
+
 export default function TestsIndex({
     tests = [],
     bodyRegions = [],
     disciplines = [],
     regionCounts = {},
     totalTests = null,
-    filters = { body_region: 'all', search: '', discipline: 'all' },
+    libraryStats = { total: 0, with_video: 0 },
+    filters = { body_region: 'all', search: '', discipline: 'all', has_video: false, test: '' },
     canManageCustom = false,
 }) {
     const { flash } = usePage().props;
 
     const safeDisciplines = normalizeOptions(disciplines);
     const safeBodyRegions = normalizeOptions(bodyRegions);
-    const safeTests = Array.isArray(tests)
-        ? tests
-        : Array.isArray(tests?.data)
-            ? tests.data
-            : (tests && typeof tests === 'object' ? Object.values(tests) : []);
+    const safeTests = useMemo(
+        () =>
+            Array.isArray(tests)
+                ? tests
+                : Array.isArray(tests?.data)
+                    ? tests.data
+                    : tests && typeof tests === 'object'
+                        ? Object.values(tests)
+                        : [],
+        [tests]
+    );
 
-    // Search and filter state
     const [searchTerm, setSearchTerm] = useState(filters.search || '');
     const [selectedRegion, setSelectedRegion] = useState(filters.body_region || filters.region || 'all');
     const [selectedDiscipline, setSelectedDiscipline] = useState(filters.discipline || 'all');
+    const [hasVideoOnly, setHasVideoOnly] = useState(Boolean(filters.has_video));
+    const [loading, setLoading] = useState(false);
 
-    // Detail view state
     const [viewingTest, setViewingTest] = useState(null);
+    const modalRef = useRef(null);
+    const touchStartXRef = useRef(null);
+
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+    const [isTouchDevice, setIsTouchDevice] = useState(false);
 
     // Custom test create/edit modal
     const [customModalOpen, setCustomModalOpen] = useState(false);
@@ -70,34 +331,173 @@ export default function TestsIndex({
     const [saving, setSaving] = useState(false);
     const [deletingId, setDeletingId] = useState(null);
 
-    // Apply filters
-    const applyFilters = (region, discipline, search) => {
-        router.get('/app/tests', {
-            body_region: region !== undefined ? region : selectedRegion,
-            discipline: discipline !== undefined ? discipline : selectedDiscipline,
-            search: search !== undefined ? search : searchTerm,
-        }, {
-            preserveState: true,
-            replace: true,
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        setPrefersReducedMotion(mq.matches);
+        const onChange = (e) => setPrefersReducedMotion(e.matches);
+        mq.addEventListener?.('change', onChange);
+
+        const touchMq = window.matchMedia('(pointer: coarse)');
+        setIsTouchDevice(touchMq.matches || 'ontouchstart' in window);
+
+        return () => mq.removeEventListener?.('change', onChange);
+    }, []);
+
+    // Track Inertia loading for skeleton cards
+    useEffect(() => {
+        const removeStart = router.on('start', (e) => {
+            if (e.detail.visit.url.pathname === '/app/tests') {
+                setLoading(true);
+            }
         });
+        const removeFinish = router.on('finish', () => setLoading(false));
+        return () => {
+            removeStart();
+            removeFinish();
+        };
+    }, []);
+
+    // Open test from ?test={slug} deep link on mount
+    useEffect(() => {
+        if (filters?.test && safeTests.length > 0) {
+            const match = safeTests.find((t) => t.slug === filters.test);
+            if (match) setViewingTest(match);
+        }
+    }, [filters?.test]);
+
+    const openTestModal = useCallback((test) => {
+        setViewingTest(test);
+        if (typeof window !== 'undefined' && test?.slug) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('test', test.slug);
+            window.history.pushState({ testSlug: test.slug }, '', url.toString());
+        }
+    }, []);
+
+    const closeTestModal = useCallback((fromPopState = false) => {
+        setViewingTest(null);
+        if (!fromPopState && typeof window !== 'undefined') {
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('test')) {
+                url.searchParams.delete('test');
+                window.history.pushState({}, '', url.toString());
+            }
+        }
+    }, []);
+
+    // Handle browser Back button to close modal
+    useEffect(() => {
+        const onPopState = () => {
+            const url = new URL(window.location.href);
+            const slug = url.searchParams.get('test');
+            if (!slug) {
+                setViewingTest(null);
+            } else {
+                const match = safeTests.find((t) => t.slug === slug);
+                setViewingTest(match || null);
+            }
+        };
+        window.addEventListener('popstate', onPopState);
+        return () => window.removeEventListener('popstate', onPopState);
+    }, [safeTests]);
+
+    const currentIndex = viewingTest ? safeTests.findIndex((t) => t.id === viewingTest.id) : -1;
+
+    const goToPrevTest = useCallback(() => {
+        if (currentIndex > 0) {
+            openTestModal(safeTests[currentIndex - 1]);
+        }
+    }, [currentIndex, safeTests, openTestModal]);
+
+    const goToNextTest = useCallback(() => {
+        if (currentIndex >= 0 && currentIndex < safeTests.length - 1) {
+            openTestModal(safeTests[currentIndex + 1]);
+        }
+    }, [currentIndex, safeTests, openTestModal]);
+
+    // Focus trap + Esc close inside theater modal
+    useEffect(() => {
+        if (!viewingTest) return;
+        const prevFocus = document.activeElement;
+        const container = modalRef.current;
+
+        requestAnimationFrame(() => {
+            const firstFocusable = container?.querySelector(
+                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            firstFocusable?.focus();
+        });
+
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeTestModal();
+                return;
+            }
+            if (e.key === 'Tab' && container) {
+                const focusables = Array.from(
+                    container.querySelectorAll(
+                        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                    )
+                );
+                if (focusables.length === 0) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        };
+
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+            window.removeEventListener('keydown', onKeyDown);
+            prevFocus?.focus?.();
+        };
+    }, [viewingTest, closeTestModal]);
+
+    const applyFilters = (region, discipline, search, hasVideo) => {
+        router.get(
+            '/app/tests',
+            {
+                body_region: region !== undefined ? region : selectedRegion,
+                discipline: discipline !== undefined ? discipline : selectedDiscipline,
+                search: search !== undefined ? search : searchTerm,
+                has_video: (hasVideo !== undefined ? hasVideo : hasVideoOnly) ? 1 : undefined,
+            },
+            {
+                preserveState: true,
+                replace: true,
+            }
+        );
     };
 
     const handleSearchSubmit = (e) => {
         e.preventDefault();
-        applyFilters(selectedRegion, selectedDiscipline, searchTerm);
+        applyFilters(selectedRegion, selectedDiscipline, searchTerm, hasVideoOnly);
     };
 
     const handleRegionSelect = (reg) => {
         setSelectedRegion(reg);
-        applyFilters(reg, selectedDiscipline, searchTerm);
+        applyFilters(reg, selectedDiscipline, searchTerm, hasVideoOnly);
     };
 
     const handleDisciplineSelect = (disc) => {
         setSelectedDiscipline(disc);
-        applyFilters(selectedRegion, disc, searchTerm);
+        applyFilters(selectedRegion, disc, searchTerm, hasVideoOnly);
     };
 
-    // Open create custom test modal
+    const handleHasVideoToggle = () => {
+        const next = !hasVideoOnly;
+        setHasVideoOnly(next);
+        applyFilters(selectedRegion, selectedDiscipline, searchTerm, next);
+    };
+
     const openCreateCustom = () => {
         setEditingTest(null);
         setFormData({
@@ -114,7 +514,6 @@ export default function TestsIndex({
         setCustomModalOpen(true);
     };
 
-    // Open edit custom test modal
     const openEditCustom = (test) => {
         setEditingTest(test);
         setFormData({
@@ -131,14 +530,13 @@ export default function TestsIndex({
         setCustomModalOpen(true);
     };
 
-    // Save custom test
     const handleSaveCustom = (e) => {
         e.preventDefault();
         setSaving(true);
 
         const payload = {
             ...formData,
-            aliases: formData.aliases ? formData.aliases.split(',').map(s => s.trim()).filter(Boolean) : [],
+            aliases: formData.aliases ? formData.aliases.split(',').map((s) => s.trim()).filter(Boolean) : [],
         };
 
         if (editingTest) {
@@ -162,11 +560,8 @@ export default function TestsIndex({
         }
     };
 
-    // Delete custom test
     const handleDeleteCustom = (test) => {
-        if (!confirm(`Are you sure you want to remove your clinic's custom test "${test.name}"?`)) {
-            return;
-        }
+        if (!confirm(`Delete custom test "${test.name}"?`)) return;
         setDeletingId(test.id);
         router.delete(`/app/tests/${test.id}`, {
             preserveScroll: true,
@@ -174,38 +569,38 @@ export default function TestsIndex({
         });
     };
 
-    const toggleDisciplineSelection = (val) => {
-        const cur = [...formData.disciplines];
-        if (cur.includes(val)) {
-            if (cur.length > 1) {
-                setFormData({ ...formData, disciplines: cur.filter(d => d !== val) });
-            }
-        } else {
-            setFormData({ ...formData, disciplines: [...cur, val] });
-        }
+    const toggleDisciplineSelection = (discValue) => {
+        setFormData((prev) => {
+            const exists = prev.disciplines.includes(discValue);
+            return {
+                ...prev,
+                disciplines: exists
+                    ? prev.disciplines.filter((d) => d !== discValue)
+                    : [...prev.disciplines, discValue],
+            };
+        });
     };
 
-    const totalVisibleTests = tests?.total ?? safeTests.length;
+    const visibleRegions = safeBodyRegions.filter((r) => (regionCounts?.[r.value] ?? 0) > 0);
+    const totalCount = tests?.total ?? safeTests.length;
 
     return (
-        <AuthenticatedLayout>
+        <AuthenticatedLayout title="Clinical Assessment Test Library">
             <Head title="Clinical Assessment Test Library" />
 
-            <div className="max-w-6xl mx-auto space-y-6 pb-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                        <div className="flex items-center gap-2">
-                            <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.01em] text-slate-900 dark:text-white flex items-center gap-2.5">
-                                <Activity className="w-6 h-6 text-violet-600 dark:text-violet-400" />
-                                <span>Clinical Assessment Test Library</span>
-                            </h1>
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-100 dark:bg-violet-950/60 text-violet-800 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
-                                {totalVisibleTests} Available
-                            </span>
-                        </div>
+                        <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                            <Activity className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+                            <span>Clinical Assessment Test Library</span>
+                        </h1>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                            Evidence-informed special tests & clinical orthopedic maneuvers for assessment and documentation.
+                            Evidence-based orthopedic and special tests with step-by-step procedures and video demonstrations.
+                            <span className="ml-2 font-semibold text-slate-700 dark:text-slate-300">
+                                {libraryStats.total || totalCount} tests · {libraryStats.with_video || 0} with video
+                            </span>
                         </p>
                     </div>
 
@@ -213,339 +608,339 @@ export default function TestsIndex({
                         <button
                             type="button"
                             onClick={openCreateCustom}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-md shadow-violet-600/20 transition self-start sm:self-auto"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-sm transition self-start sm:self-auto"
                         >
                             <Plus className="w-4 h-4" />
-                            <span>Add Clinic Test</span>
+                            <span>Add Custom Test</span>
                         </button>
                     )}
                 </div>
 
-                {/* Alerts */}
                 {flash?.success && (
-                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center gap-3 text-xs font-semibold">
-                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <div className="p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         <span>{flash.success}</span>
                     </div>
                 )}
+
                 {flash?.error && (
-                    <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center gap-3 text-xs font-semibold">
-                        <AlertCircle className="w-4 h-4 shrink-0" />
+                    <div className="p-3.5 rounded-xl border border-rose-500/20 bg-rose-500/10 text-rose-800 dark:text-rose-300 text-xs font-semibold flex items-center gap-2.5">
+                        <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                         <span>{flash.error}</span>
                     </div>
                 )}
 
-                {/* Search & Discipline Filter Bar */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <form onSubmit={handleSearchSubmit} className="sm:col-span-2 relative">
-                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                        <input
-                            type="text"
-                            placeholder="Search by test name, aliases, or purpose (e.g. Hawkins, Lachman, Spurling)..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
-                        />
-                    </form>
+                {/* Sticky Filter Bar + Horizontal Region Chips */}
+                <div className="sticky top-0 z-20 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-3 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 space-y-3">
+                    <form onSubmit={handleSearchSubmit} className="flex flex-wrap items-center gap-2.5">
+                        <div className="relative flex-1 min-w-[200px]">
+                            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <input
+                                type="text"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                placeholder="Search tests by name, alias, or finding..."
+                                aria-label="Search tests"
+                                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            />
+                        </div>
 
-                    <div className="flex items-center gap-2">
-                        <Filter className="w-4 h-4 text-slate-400 shrink-0" />
                         <select
                             value={selectedDiscipline}
                             onChange={(e) => handleDisciplineSelect(e.target.value)}
-                            className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500"
+                            aria-label="Filter by discipline"
+                            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
                         >
                             <option value="all">All Disciplines</option>
                             {safeDisciplines.map((d) => (
                                 <option key={d.value} value={d.value}>{d.label}</option>
                             ))}
                         </select>
-                    </div>
-                </div>
 
-                {/* Body Region Cards / Tabs */}
-                <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5 text-violet-500" />
-                        <span>Browse by Body Area</span>
-                    </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
                         <button
                             type="button"
-                            onClick={() => handleRegionSelect('all')}
-                            className={`p-3 rounded-2xl border text-left transition ${selectedRegion === 'all'
-                                    ? 'bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-600/20'
-                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'
-                                }`}
+                            onClick={handleHasVideoToggle}
+                            aria-pressed={hasVideoOnly}
+                            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                                hasVideoOnly
+                                    ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
+                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-purple-400'
+                            }`}
                         >
-                            <span className="block text-xs font-bold">All Body Regions</span>
-                            <span className={`text-[11px] font-medium mt-0.5 block ${selectedRegion === 'all' ? 'text-violet-200' : 'text-slate-400'}`}>
-                                {(totalTests ?? totalVisibleTests)} {(totalTests ?? totalVisibleTests) === 1 ? 'test' : 'tests'}
-                            </span>
+                            <Video className="w-3.5 h-3.5" />
+                            <span>Has video</span>
                         </button>
 
-                        {safeBodyRegions.map((r) => {
-                            const count = regionCounts[r.value] || 0;
-                            const isSelected = selectedRegion === r.value;
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 ml-auto">
+                            {totalCount} {totalCount === 1 ? 'result' : 'results'}
+                        </span>
+                    </form>
+
+                    {/* Horizontal Scrollable Body Region Chips */}
+                    <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="Filter by body region">
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={selectedRegion === 'all'}
+                            onClick={() => handleRegionSelect('all')}
+                            className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                                selectedRegion === 'all'
+                                    ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
+                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-purple-400'
+                            }`}
+                        >
+                            All ({totalTests ?? totalCount})
+                        </button>
+
+                        {visibleRegions.map((r) => {
+                            const active = selectedRegion === r.value;
                             return (
                                 <button
                                     key={r.value}
                                     type="button"
+                                    role="tab"
+                                    aria-selected={active}
                                     onClick={() => handleRegionSelect(r.value)}
-                                    className={`p-3 rounded-2xl border text-left transition ${isSelected
-                                            ? 'bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-600/20'
-                                            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'
-                                        }`}
+                                    className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                                        active
+                                            ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
+                                            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-purple-400'
+                                    }`}
                                 >
-                                    <span className="block text-xs font-bold">{r.label}</span>
-                                    <span className={`text-[11px] font-medium mt-0.5 block ${isSelected ? 'text-violet-200' : 'text-slate-400'}`}>
-                                        {count} {count === 1 ? 'test' : 'tests'}
-                                    </span>
+                                    {r.label} ({regionCounts[r.value]})
                                 </button>
                             );
                         })}
                     </div>
                 </div>
 
-                {/* Tests Grid */}
-                <div className="space-y-3">
-                    <div className="flex items-center justify-between text-xs text-slate-500">
-                        <span>Showing {totalVisibleTests} {totalVisibleTests === 1 ? 'test' : 'tests'}</span>
-                        {selectedRegion !== 'all' && (
-                            <button
-                                type="button"
-                                onClick={() => handleRegionSelect('all')}
-                                className="text-violet-600 dark:text-violet-400 font-semibold hover:underline"
+                {/* Results Grid */}
+                {loading ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        {Array.from({ length: 6 }).map((_, idx) => (
+                            <div
+                                key={idx}
+                                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden animate-pulse"
                             >
-                                Clear region filter
-                            </button>
-                        )}
-                    </div>
-
-                    {safeTests.length > 0 ? (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {safeTests.map((t) => (
-                                <div
-                                    key={t.id}
-                                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:border-violet-300 dark:hover:border-violet-700 transition flex flex-col justify-between space-y-4"
-                                >
-                                    <div className="space-y-2.5">
-                                        <div className="flex items-start justify-between gap-2">
-                                            <div>
-                                                <div className="flex items-center gap-2 flex-wrap">
-                                                    <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                                                        {t.body_region?.replace('_', ' / ')}
-                                                    </span>
-                                                    {t.is_custom ? (
-                                                        <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center gap-1">
-                                                            <Building2 className="w-3 h-3" />
-                                                            <span>Clinic Custom</span>
-                                                        </span>
-                                                    ) : (
-                                                        <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 flex items-center gap-1">
-                                                            <ShieldCheck className="w-3 h-3" />
-                                                            <span>Reviewed Library</span>
-                                                        </span>
-                                                    )}
-                                                    {t.video_url && (
-                                                        <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center gap-1">
-                                                            <Video className="w-3 h-3" />
-                                                            <span>Video</span>
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1.5">
-                                                    {t.name}
-                                                </h3>
-                                                {normalizeList(t.aliases).length > 0 && (
-                                                    <p className="text-[11px] text-slate-400 mt-0.5">
-                                                        Also: {normalizeList(t.aliases).join(', ')}
-                                                    </p>
-                                                )}
-                                            </div>
-
-                                            {t.is_custom && canManageCustom && (
-                                                <div className="flex items-center gap-1">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => openEditCustom(t)}
-                                                        className="p-1 rounded text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 transition"
-                                                        title="Edit test"
-                                                    >
-                                                        <Edit3 className="w-3.5 h-3.5" />
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        disabled={deletingId === t.id}
-                                                        onClick={() => handleDeleteCustom(t)}
-                                                        className="p-1 rounded text-slate-400 hover:text-rose-600 transition"
-                                                        title="Delete test"
-                                                    >
-                                                        <Trash2 className="w-3.5 h-3.5" />
-                                                    </button>
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
-                                            {t.purpose}
-                                        </p>
-
-                                        {/* Disciplines Chips */}
-                                        {normalizeList(t.disciplines).length > 0 && (
-                                            <div className="flex flex-wrap gap-1 pt-1">
-                                                {normalizeList(t.disciplines).map((d, dIdx) => (
-                                                    <span
-                                                        key={dIdx}
-                                                        className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
-                                                    >
-                                                        {typeof d === 'object' ? (d.label || d.value) : d}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => setViewingTest(t)}
-                                            className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline"
-                                        >
-                                            <BookOpen className="w-3.5 h-3.5" />
-                                            <span>Read Procedure & Findings</span>
-                                        </button>
-                                        {(t.reviewer_display || t.reviewer_name || t.reviewer?.name) && (
-                                            <span className="text-[10px] text-slate-400 dark:text-slate-500 text-right truncate max-w-[180px]" title={`Reviewed by ${t.reviewer_display || t.reviewer_name || t.reviewer?.name}`}>
-                                                Reviewed by <span className="font-semibold text-slate-600 dark:text-slate-300">{t.reviewer_display || t.reviewer_name || t.reviewer?.name}</span>
-                                            </span>
-                                        )}
-                                    </div>
+                                <div className="aspect-video bg-slate-200 dark:bg-slate-800" />
+                                <div className="p-4 space-y-2.5">
+                                    <div className="h-4 w-2/3 bg-slate-200 dark:bg-slate-800 rounded" />
+                                    <div className="h-3 w-full bg-slate-100 dark:bg-slate-800/70 rounded" />
+                                    <div className="h-3 w-1/2 bg-slate-100 dark:bg-slate-800/70 rounded" />
                                 </div>
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
-                            <div className="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center mx-auto">
-                                <Activity className="w-6 h-6" />
                             </div>
-                            <div className="max-w-md mx-auto space-y-1">
-                                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                                    The UMAHZ test library is being prepared. You can add your own clinic tests now.
-                                </h4>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    {selectedRegion !== 'all' || searchTerm
-                                        ? 'No tests matched your current filter criteria. You can clear filters or add a new custom clinic test.'
-                                        : 'Once platform orthopedic and assessment tests are reviewed by clinical directors, they will appear here automatically.'}
-                                </p>
-                            </div>
-                            {canManageCustom && (
-                                <button
-                                    type="button"
-                                    onClick={openCreateCustom}
-                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-md shadow-violet-600/20 transition"
-                                >
-                                    <Plus className="w-4 h-4" />
-                                    <span>Add clinic test</span>
-                                </button>
-                            )}
-                        </div>
-                    )}
-                </div>
+                        ))}
+                    </div>
+                ) : safeTests.length === 0 ? (
+                    <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center space-y-2">
+                        <Layers className="w-8 h-8 text-slate-400 mx-auto" />
+                        <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">No tests match your filters</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                            Try clearing your search or selecting a different body region.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        {safeTests.map((t) => (
+                            <TestCard
+                                key={t.id}
+                                test={t}
+                                canManageCustom={canManageCustom}
+                                onOpen={openTestModal}
+                                onEdit={openEditCustom}
+                                onDelete={handleDeleteCustom}
+                                deletingId={deletingId}
+                                prefersReducedMotion={prefersReducedMotion}
+                                isTouchDevice={isTouchDevice}
+                            />
+                        ))}
+                    </div>
+                )}
+
+                {/* Pagination */}
+                {tests?.links && tests.links.length > 3 && (
+                    <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2">
+                        {tests.links.map((link, idx) => (
+                            <button
+                                key={idx}
+                                type="button"
+                                disabled={!link.url}
+                                onClick={() => link.url && router.visit(link.url, { preserveState: true })}
+                                dangerouslySetInnerHTML={{ __html: link.label }}
+                                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                                    link.active
+                                        ? 'bg-purple-600 text-white border-purple-600'
+                                        : link.url
+                                            ? 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-purple-400'
+                                            : 'opacity-40 cursor-not-allowed border-slate-200 dark:border-slate-800'
+                                }`}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
 
-            {/* Test Details Modal */}
+            {/* Theater Player Modal */}
             {viewingTest && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={() => setViewingTest(null)} />
-                    <div className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-6 space-y-4 z-10 text-xs text-slate-800 dark:text-slate-200">
-                        <div className="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-                            <div>
-                                <span className="text-[10px] uppercase font-bold text-violet-600 dark:text-violet-400 tracking-wider">
-                                    {viewingTest.body_region?.replace('_', ' / ')}
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center sm:p-4 lg:p-6"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={`${viewingTest.name} demonstration and details`}
+                >
+                    <div
+                        className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
+                        onClick={() => closeTestModal()}
+                    />
+
+                    <div
+                        ref={modalRef}
+                        onTouchStart={(e) => {
+                            touchStartXRef.current = e.changedTouches[0]?.clientX ?? null;
+                        }}
+                        onTouchEnd={(e) => {
+                            if (touchStartXRef.current === null) return;
+                            const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartXRef.current;
+                            touchStartXRef.current = null;
+                            if (dx > 60) goToPrevTest();
+                            else if (dx < -60) goToNextTest();
+                        }}
+                        className="relative z-10 w-full h-full sm:h-auto sm:max-h-[92vh] max-w-6xl bg-white dark:bg-slate-900 sm:rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden"
+                    >
+                        {/* Modal Top Bar */}
+                        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 shrink-0">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <span className="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                                    {viewingTest.body_region_label || viewingTest.body_region?.replace('_', ' / ')}
                                 </span>
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white mt-0.5">
+                                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
                                     {viewingTest.name}
-                                </h3>
-                                {normalizeList(viewingTest.aliases).length > 0 && (
-                                    <p className="text-[11px] text-slate-400 mt-0.5">
-                                        Aliases: {normalizeList(viewingTest.aliases).join(', ')}
-                                    </p>
+                                </h2>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                    type="button"
+                                    disabled={currentIndex <= 0}
+                                    onClick={goToPrevTest}
+                                    aria-label="Previous test"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                    <span className="hidden sm:inline">Prev</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={currentIndex < 0 || currentIndex >= safeTests.length - 1}
+                                    onClick={goToNextTest}
+                                    aria-label="Next test"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                                >
+                                    <span className="hidden sm:inline">Next</span>
+                                    <ChevronRight className="w-4 h-4" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => closeTestModal()}
+                                    aria-label="Close modal"
+                                    className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                                >
+                                    <X className="w-5 h-5" />
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Split Theater Content */}
+                        <div className="flex-1 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row">
+                            {/* Left ~65%: Video */}
+                            <div className="lg:w-[65%] bg-slate-950 p-4 sm:p-5 flex flex-col justify-center shrink-0">
+                                {viewingTest.video_url ? (
+                                    <>
+                                        <TestVideoPlayer
+                                            src={viewingTest.video_url}
+                                            poster={viewingTest.poster_url}
+                                            title={viewingTest.name}
+                                        />
+                                        <p className="text-[11px] text-slate-400 mt-2">
+                                            AI-generated demonstration – for reference only.
+                                        </p>
+                                    </>
+                                ) : (
+                                    <div className="aspect-video w-full rounded-xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center gap-2 text-slate-400">
+                                        <Activity className="w-10 h-10 opacity-60" />
+                                        <p className="text-xs font-semibold">Video coming soon</p>
+                                    </div>
                                 )}
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => setViewingTest(null)}
-                                className="text-slate-400 hover:text-slate-600 dark:hover:text-white"
-                            >
-                                <X className="w-5 h-5" />
-                            </button>
-                        </div>
 
-                        <div className="space-y-3.5">
-                            {viewingTest.video_url && (
-                                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-                                    <VideoPlayer
-                                        src={viewingTest.video_url}
-                                        preload="metadata"
-                                        aspect="16:9"
-                                        className="w-full rounded-xl"
-                                    />
-                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
-                                        AI-generated demonstration – for reference only.
-                                    </p>
-                                </div>
-                            )}
-
-                            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-                                <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Purpose</h4>
-                                <p className="leading-relaxed">{viewingTest.purpose || 'N/A'}</p>
-                            </div>
-
-                            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-                                <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Step-by-Step Procedure</h4>
-                                <p className="leading-relaxed whitespace-pre-wrap">{viewingTest.procedure || 'N/A'}</p>
-                            </div>
-
-                            <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 text-emerald-900 dark:text-emerald-200">
-                                <h4 className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider mb-1">Positive Finding Criteria</h4>
-                                <p className="leading-relaxed">{viewingTest.positive_finding || 'N/A'}</p>
-                            </div>
-
-                            {viewingTest.interpretation_notes && (
-                                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-                                    <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Clinical Interpretation & Accuracy</h4>
-                                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{viewingTest.interpretation_notes}</p>
-                                </div>
-                            )}
-
-                            {viewingTest.references && (
-                                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-                                    <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">References</h4>
-                                    <p className="text-slate-500 italic text-[11px]">{viewingTest.references}</p>
-                                </div>
-                            )}
-
-                            {(viewingTest.reviewer_display || viewingTest.reviewer_name || viewingTest.reviewer?.name) && (
-                                <div className="p-3.5 rounded-xl bg-violet-50/60 dark:bg-violet-950/30 border border-violet-100 dark:border-violet-900/40 text-xs flex items-center justify-between text-slate-700 dark:text-slate-300">
-                                    <span>
-                                        Clinical Reviewer: <strong className="text-slate-900 dark:text-white">{viewingTest.reviewer_display || viewingTest.reviewer_name || viewingTest.reviewer?.name}</strong>
-                                    </span>
-                                    {viewingTest.reviewed_at && (
-                                        <span className="text-[11px] text-slate-500">Reviewed {new Date(viewingTest.reviewed_at).toLocaleDateString()}</span>
+                            {/* Right ~35%: Details Panel */}
+                            <div className="lg:w-[35%] lg:overflow-y-auto p-4 sm:p-5 space-y-3.5 text-xs text-slate-700 dark:text-slate-200 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800">
+                                <div>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                        {viewingTest.name}
+                                    </h3>
+                                    {normalizeList(viewingTest.aliases).length > 0 && (
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                            Aliases: {normalizeList(viewingTest.aliases).join(', ')}
+                                        </p>
                                     )}
+                                    <div className="flex flex-wrap gap-1 mt-2">
+                                        {normalizeList(viewingTest.disciplines).map((d, idx) => (
+                                            <span
+                                                key={idx}
+                                                className="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800"
+                                            >
+                                                {typeof d === 'object' ? (d.label || d.value) : d}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
-                            )}
-                        </div>
 
-                        <div className="flex items-center justify-end pt-3 border-t border-slate-200 dark:border-slate-800">
-                            <button
-                                type="button"
-                                onClick={() => setViewingTest(null)}
-                                className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-semibold"
-                            >
-                                Close
-                            </button>
+                                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                                    <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                                        Purpose
+                                    </h4>
+                                    <p className="leading-relaxed">{viewingTest.purpose || 'N/A'}</p>
+                                </div>
+
+                                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                                    <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                                        Step-by-Step Procedure
+                                    </h4>
+                                    <ol className="list-decimal list-inside space-y-1 leading-relaxed">
+                                        {parseProcedureSteps(viewingTest.procedure).map((step, i) => (
+                                            <li key={i}>{step}</li>
+                                        ))}
+                                    </ol>
+                                </div>
+
+                                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 text-emerald-900 dark:text-emerald-200">
+                                    <h4 className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider mb-1">
+                                        Positive Finding Criteria
+                                    </h4>
+                                    <p className="leading-relaxed">{viewingTest.positive_finding || 'N/A'}</p>
+                                </div>
+
+                                {viewingTest.interpretation_notes && (
+                                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                                        <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                                            Clinical Interpretation & Accuracy
+                                        </h4>
+                                        <p className="leading-relaxed">{viewingTest.interpretation_notes}</p>
+                                    </div>
+                                )}
+
+                                {viewingTest.references && (
+                                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                                        <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                                            References
+                                        </h4>
+                                        <p className="text-slate-500 italic text-[11px] break-words">
+                                            {renderReferencesWithLinks(viewingTest.references)}
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -558,7 +953,7 @@ export default function TestsIndex({
                     <div className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-6 space-y-4 z-10 text-xs text-slate-800 dark:text-slate-200">
                         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <Building2 className="w-5 h-5 text-violet-600 dark:text-violet-400" />
+                                <Building2 className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                                 <span>{editingTest ? 'Edit Clinic Custom Test' : 'Add Custom Assessment Test'}</span>
                             </h3>
                             <button
@@ -582,7 +977,7 @@ export default function TestsIndex({
                                         value={formData.name}
                                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                         placeholder="e.g. Modified Thomas Test"
-                                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-purple-500"
                                         required
                                     />
                                 </div>
@@ -593,7 +988,7 @@ export default function TestsIndex({
                                     <select
                                         value={formData.body_region}
                                         onChange={(e) => setFormData({ ...formData, body_region: e.target.value })}
-                                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-purple-500"
                                         required
                                     >
                                         {safeBodyRegions.map((r) => (
@@ -612,14 +1007,12 @@ export default function TestsIndex({
                                     value={formData.aliases}
                                     onChange={(e) => setFormData({ ...formData, aliases: e.target.value })}
                                     placeholder="e.g. Rectus Femoris Tightness Test"
-                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-purple-500"
                                 />
                             </div>
 
                             <div>
-                                <label className="block font-semibold mb-1">
-                                    Target Disciplines
-                                </label>
+                                <label className="block font-semibold mb-1">Target Disciplines</label>
                                 <div className="flex flex-wrap gap-2 pt-1">
                                     {safeDisciplines.map((d) => {
                                         const checked = formData.disciplines.includes(d.value);
@@ -628,10 +1021,11 @@ export default function TestsIndex({
                                                 key={d.value}
                                                 type="button"
                                                 onClick={() => toggleDisciplineSelection(d.value)}
-                                                className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${checked
-                                                        ? 'bg-violet-600 text-white border-violet-600 shadow-xs'
+                                                className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${
+                                                    checked
+                                                        ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
                                                         : 'bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'
-                                                    }`}
+                                                }`}
                                             >
                                                 {d.label}
                                             </button>
@@ -648,8 +1042,7 @@ export default function TestsIndex({
                                     rows="2"
                                     value={formData.purpose}
                                     onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
-                                    placeholder="Assesses hip flexor contracture / psoas and rectus femoris tightness."
-                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-purple-500"
                                     required
                                 />
                             </div>
@@ -662,8 +1055,7 @@ export default function TestsIndex({
                                     rows="3"
                                     value={formData.procedure}
                                     onChange={(e) => setFormData({ ...formData, procedure: e.target.value })}
-                                    placeholder="1. Patient sits at edge of plinth. 2. Patient lies back holding opposite knee to chest..."
-                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-purple-500"
                                     required
                                 />
                             </div>
@@ -676,21 +1068,18 @@ export default function TestsIndex({
                                     rows="2"
                                     value={formData.positive_finding}
                                     onChange={(e) => setFormData({ ...formData, positive_finding: e.target.value })}
-                                    placeholder="Thigh does not reach horizontal or knee extends beyond 90 degrees."
-                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-purple-500"
                                     required
                                 />
                             </div>
 
                             <div>
-                                <label className="block font-semibold mb-1">
-                                    Clinical Notes (Optional)
-                                </label>
+                                <label className="block font-semibold mb-1">Clinical Notes (Optional)</label>
                                 <textarea
                                     rows="2"
                                     value={formData.interpretation_notes}
                                     onChange={(e) => setFormData({ ...formData, interpretation_notes: e.target.value })}
-                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-purple-500"
                                 />
                             </div>
 
@@ -699,16 +1088,17 @@ export default function TestsIndex({
                                     type="button"
                                     disabled={saving}
                                     onClick={() => setCustomModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 font-semibold"
+                                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={saving}
-                                    className="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold transition disabled:opacity-50"
+                                    className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold flex items-center gap-2 shadow-sm transition disabled:opacity-50"
                                 >
-                                    {saving ? 'Saving...' : editingTest ? 'Update Test' : 'Save Test'}
+                                    <Check className="w-4 h-4" />
+                                    <span>{editingTest ? 'Update Test' : 'Save Test'}</span>
                                 </button>
                             </div>
                         </form>

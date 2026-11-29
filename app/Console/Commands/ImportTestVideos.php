@@ -101,6 +101,7 @@ class ImportTestVideos extends Command
 
             $test->update([
                 'video_path' => $result['video_path'],
+                'poster_path' => $result['poster_path'],
                 'video_duration_seconds' => $result['duration_seconds'],
                 'video_updated_at' => now(),
             ]);

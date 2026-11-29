@@ -73,7 +73,9 @@ class AssessmentTestController extends Controller
             'disciplines' => $t->disciplines ?? [],
             'image_path' => $t->image_path,
             'video_path' => $t->video_path,
+            'poster_path' => $t->poster_path,
             'video_url' => $t->video_url,
+            'poster_url' => $t->poster_url,
             'video_duration_seconds' => $t->video_duration_seconds,
             'references' => $t->references,
             'status' => $t->status,
@@ -602,6 +604,7 @@ class AssessmentTestController extends Controller
 
         $test->update([
             'video_path' => $result['video_path'],
+            'poster_path' => $result['poster_path'],
             'video_duration_seconds' => $result['duration_seconds'],
             'video_updated_at' => now(),
         ]);
@@ -629,10 +632,11 @@ class AssessmentTestController extends Controller
     {
         abort_unless($test->isPlatform(), 404);
 
-        $processor->delete($test->video_path);
+        $processor->delete($test->video_path, $test->poster_path);
 
         $test->update([
             'video_path' => null,
+            'poster_path' => null,
             'video_duration_seconds' => null,
             'video_updated_at' => null,
         ]);

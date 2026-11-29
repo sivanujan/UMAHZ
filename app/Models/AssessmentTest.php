@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class AssessmentTest extends Model
 {
@@ -81,6 +82,7 @@ class AssessmentTest extends Model
         'disciplines',
         'image_path',
         'video_path',
+        'poster_path',
         'video_duration_seconds',
         'video_updated_at',
         'video_url',
@@ -96,7 +98,14 @@ class AssessmentTest extends Model
     protected $appends = [
         'reviewer_display',
         'video_url',
+        'poster_url',
+        'slug',
     ];
+
+    public function getSlugAttribute(): string
+    {
+        return Str::slug($this->name);
+    }
 
     public function getVideoUrlAttribute(): ?string
     {
@@ -105,6 +114,15 @@ class AssessmentTest extends Model
         }
 
         return Storage::disk(config('test_library.media_disk', 'public'))->url($this->video_path);
+    }
+
+    public function getPosterUrlAttribute(): ?string
+    {
+        if (empty($this->poster_path)) {
+            return null;
+        }
+
+        return Storage::disk(config('test_library.media_disk', 'public'))->url($this->poster_path);
     }
 
     public function getReviewerDisplayAttribute(): ?string

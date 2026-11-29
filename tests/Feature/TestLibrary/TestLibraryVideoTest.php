@@ -79,19 +79,25 @@ class TestLibraryVideoTest extends TestCase
         ]);
     }
 
-    public function test_video_url_accessor_returns_null_without_video_path_and_url_with_path(): void
+    public function test_video_url_and_poster_url_accessors_return_null_without_path_and_url_with_path(): void
     {
         Storage::fake('public');
         config(['test_library.media_disk' => 'public']);
 
         $test = $this->createPlatformTest();
         $this->assertNull($test->video_url);
+        $this->assertNull($test->poster_url);
 
-        $test->update(['video_path' => 'test-videos/lachman-test.mp4']);
+        $test->update([
+            'video_path' => 'test-videos/lachman-test.mp4',
+            'poster_path' => 'test-videos/posters/lachman-test.jpg',
+        ]);
         $test->refresh();
 
         $this->assertNotNull($test->video_url);
         $this->assertStringContainsString('test-videos/lachman-test.mp4', $test->video_url);
+        $this->assertNotNull($test->poster_url);
+        $this->assertStringContainsString('test-videos/posters/lachman-test.jpg', $test->poster_url);
     }
 
     public function test_platform_admin_can_upload_and_remove_test_video(): void
@@ -213,7 +219,7 @@ class TestLibraryVideoTest extends TestCase
         }
     }
 
-    public function test_clinic_app_tests_page_renders_with_and_without_video(): void
+    public function test_clinic_app_tests_page_renders_with_and_without_video_and_hides_drafts(): void
     {
         Storage::fake('public');
         config(['test_library.media_disk' => 'public']);
@@ -222,10 +228,15 @@ class TestLibraryVideoTest extends TestCase
         $withVideo = $this->createPlatformTest('Lachman Test');
         $withVideo->update([
             'video_path' => 'test-videos/lachman-test.mp4',
+            'poster_path' => 'test-videos/posters/lachman-test.jpg',
             'video_duration_seconds' => 10,
         ]);
 
         $withoutVideo = $this->createPlatformTest('Thompson Test');
+
+        // Draft platform test must never be visible to clinics
+        $draftTest = $this->createPlatformTest('Draft Secret Test');
+        $draftTest->update(['status' => AssessmentTest::STATUS_DRAFT]);
 
         $this->actingAs($practitioner)
             ->withoutVite()
@@ -234,9 +245,35 @@ class TestLibraryVideoTest extends TestCase
             ->assertInertia(fn ($page) => $page
                 ->component('Tests/Index')
                 ->has('tests.data', 2)
+                ->where('tests.data.0.slug', 'lachman-test')
                 ->where('tests.data.0.video_url', fn ($val) => is_string($val) && str_contains($val, 'test-videos/lachman-test.mp4'))
+                ->where('tests.data.0.poster_url', fn ($val) => is_string($val) && str_contains($val, 'test-videos/posters/lachman-test.jpg'))
                 ->where('tests.data.1.video_url', null)
+                ->where('tests.data.1.poster_url', null)
+                ->where('libraryStats.total', 2)
+                ->where('libraryStats.with_video', 1)
             );
+    }
+
+    public function test_generate_posters_command_handles_missing_ffmpeg_gracefully(): void
+    {
+        Storage::fake('public');
+        config([
+            'test_library.media_disk' => 'public',
+            'test_library.ffmpeg_binary' => false,
+            'test_library.ffprobe_binary' => false,
+        ]);
+
+        $test = $this->createPlatformTest('Lachman Test');
+        Storage::disk('public')->put('test-videos/lachman-test.mp4', 'fake-mp4');
+        $test->update(['video_path' => 'test-videos/lachman-test.mp4']);
+
+        $this->artisan('tests:generate-posters')
+            ->assertExitCode(0);
+
+        $test->refresh();
+        $this->assertNull($test->poster_path);
+        $this->assertNull($test->poster_url);
     }
 
     public function test_hawkins_dedup_migration_keeps_referenced_row_and_preserves_tenant_tests(): void

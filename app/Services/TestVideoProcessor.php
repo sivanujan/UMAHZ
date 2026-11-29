@@ -82,6 +82,7 @@ class TestVideoProcessor
         }
 
         $duration = $this->probeDuration($ffprobe, $fileToStore);
+        $posterPath = $this->extractAndStorePoster($ffmpeg, $fileToStore, $testSlug, $duration);
 
         if ($tempOutput !== null && is_file($tempOutput)) {
             @unlink($tempOutput);
@@ -89,20 +90,127 @@ class TestVideoProcessor
 
         return [
             'video_path' => $relativePath,
+            'poster_path' => $posterPath,
             'duration_seconds' => $duration,
         ];
     }
 
-    public function delete(?string $videoPath): void
+    public function generatePosterFromDisk(string $videoPath, string $testSlug): ?string
     {
-        if (empty($videoPath)) {
-            return;
+        $diskName = config('test_library.media_disk', 'public');
+        $disk = Storage::disk($diskName);
+
+        if (! $disk->exists($videoPath)) {
+            return null;
         }
 
-        $disk = Storage::disk(config('test_library.media_disk', 'public'));
-        if ($disk->exists($videoPath)) {
-            $disk->delete($videoPath);
+        $ffmpeg = $this->findBinary('ffmpeg', config('test_library.ffmpeg_binary'));
+        if ($ffmpeg === null) {
+            Log::warning('TestVideoProcessor: ffmpeg binary not found, skipping poster generation.', [
+                'video_path' => $videoPath,
+            ]);
+
+            return null;
         }
+
+        $ffprobe = $this->findBinary('ffprobe', config('test_library.ffprobe_binary'));
+
+        $tempVideo = tempnam(sys_get_temp_dir(), 'umahz_src_').'.mp4';
+        $readStream = $disk->readStream($videoPath);
+        if ($readStream === false) {
+            return null;
+        }
+
+        $writeStream = fopen($tempVideo, 'wb');
+        if ($writeStream === false) {
+            fclose($readStream);
+
+            return null;
+        }
+
+        try {
+            stream_copy_to_stream($readStream, $writeStream);
+        } finally {
+            fclose($readStream);
+            fclose($writeStream);
+        }
+
+        try {
+            $duration = $this->probeDuration($ffprobe, $tempVideo);
+
+            return $this->extractAndStorePoster($ffmpeg, $tempVideo, $testSlug, $duration);
+        } finally {
+            if (is_file($tempVideo)) {
+                @unlink($tempVideo);
+            }
+        }
+    }
+
+    public function delete(?string $videoPath, ?string $posterPath = null): void
+    {
+        $disk = Storage::disk(config('test_library.media_disk', 'public'));
+
+        foreach ([$videoPath, $posterPath] as $path) {
+            if (! empty($path) && $disk->exists($path)) {
+                $disk->delete($path);
+            }
+        }
+    }
+
+    private function extractAndStorePoster(?string $ffmpeg, string $sourceFile, string $testSlug, ?int $duration): ?string
+    {
+        if ($ffmpeg === null || ! is_file($sourceFile)) {
+            return null;
+        }
+
+        $seekSecond = ($duration !== null && $duration < 4) ? 1 : 3;
+        $tempPoster = tempnam(sys_get_temp_dir(), 'umahz_pos_').'.jpg';
+
+        $process = new Process([
+            $ffmpeg,
+            '-y',
+            '-ss',
+            (string) $seekSecond,
+            '-i',
+            $sourceFile,
+            '-frames:v',
+            '1',
+            '-vf',
+            "scale='min(1280,iw)':-2",
+            '-q:v',
+            '4',
+            $tempPoster,
+        ]);
+        $process->setTimeout(60);
+        $process->run();
+
+        if (! $process->isSuccessful() || ! is_file($tempPoster) || filesize($tempPoster) === 0) {
+            if (is_file($tempPoster)) {
+                @unlink($tempPoster);
+            }
+
+            Log::warning('TestVideoProcessor: poster extraction failed.', [
+                'source' => $sourceFile,
+                'exit_code' => $process->getExitCode(),
+            ]);
+
+            return null;
+        }
+
+        $posterPath = "test-videos/posters/{$testSlug}.jpg";
+        $disk = Storage::disk(config('test_library.media_disk', 'public'));
+        $stream = fopen($tempPoster, 'rb');
+        if ($stream !== false) {
+            try {
+                $disk->put($posterPath, $stream, ['visibility' => 'public']);
+            } finally {
+                fclose($stream);
+            }
+        }
+
+        @unlink($tempPoster);
+
+        return $posterPath;
     }
 
     private function findBinary(string $name, mixed $configured): ?string
