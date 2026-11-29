@@ -559,10 +559,15 @@ export default function AdminTestsIndex({
                                                     </span>
                                                 )}
                                                 {t.video_url && (
-                                                    <span className="ml-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setViewingTest(t)}
+                                                        title="Watch demonstration video"
+                                                        className="ml-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/20 transition cursor-pointer"
+                                                    >
                                                         <Video className="w-3 h-3" />
                                                         <span>Video</span>
-                                                    </span>
+                                                    </button>
                                                 )}
                                             </td>
                                             <td className="py-3.5 px-4 whitespace-nowrap">
@@ -952,6 +957,22 @@ export default function AdminTestsIndex({
                         </div>
 
                         <div className="space-y-3">
+                            {viewingTest.video_url && (
+                                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                                    <video
+                                        controls
+                                        muted
+                                        playsInline
+                                        preload="metadata"
+                                        src={viewingTest.video_url}
+                                        className="w-full rounded-xl bg-black aspect-video border border-slate-800"
+                                    />
+                                    <p className="text-[11px] text-slate-400 mt-1.5">
+                                        AI-generated demonstration – for reference only.
+                                    </p>
+                                </div>
+                            )}
+
                             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
                                 <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Purpose</h4>
                                 <p className="text-slate-200 leading-relaxed">{viewingTest.purpose || 'N/A'}</p>
