@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import VideoPlayer from '@/Components/Common/VideoPlayer';
 import {
     Activity, CheckCircle2, AlertCircle, AlertTriangle, Search, Filter,
     Plus, Upload, Download, FileText, Check, Archive, Eye, Edit3, X,
@@ -870,13 +871,11 @@ export default function AdminTestsIndex({
                                     </div>
 
                                     {editingTest.video_url && (
-                                        <video
-                                            controls
-                                            muted
-                                            playsInline
-                                            preload="metadata"
+                                        <VideoPlayer
                                             src={editingTest.video_url}
-                                            className="w-full rounded-xl bg-black aspect-video border border-slate-800"
+                                            preload="metadata"
+                                            aspect="16:9"
+                                            className="w-full rounded-xl border border-slate-800"
                                         />
                                     )}
 
@@ -959,13 +958,11 @@ export default function AdminTestsIndex({
                         <div className="space-y-3">
                             {viewingTest.video_url && (
                                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                                    <video
-                                        controls
-                                        muted
-                                        playsInline
-                                        preload="metadata"
+                                    <VideoPlayer
                                         src={viewingTest.video_url}
-                                        className="w-full rounded-xl bg-black aspect-video border border-slate-800"
+                                        preload="metadata"
+                                        aspect="16:9"
+                                        className="w-full rounded-xl border border-slate-800"
                                     />
                                     <p className="text-[11px] text-slate-400 mt-1.5">
                                         AI-generated demonstration – for reference only.

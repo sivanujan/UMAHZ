@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Head, router, usePage } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import VideoPlayer from '@/Components/Common/VideoPlayer';
 import {
     Activity, Search, Plus, Eye, Edit3, Trash2, CheckCircle2,
     BookOpen, Layers, Filter, Check, X, ChevronRight, AlertCircle,
@@ -484,13 +485,11 @@ export default function TestsIndex({
                         <div className="space-y-3.5">
                             {viewingTest.video_url && (
                                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-                                    <video
-                                        controls
-                                        muted
-                                        playsInline
-                                        preload="metadata"
+                                    <VideoPlayer
                                         src={viewingTest.video_url}
-                                        className="w-full rounded-xl bg-black aspect-video"
+                                        preload="metadata"
+                                        aspect="16:9"
+                                        className="w-full rounded-xl"
                                     />
                                     <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
                                         AI-generated demonstration – for reference only.
