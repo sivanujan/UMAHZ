@@ -4,7 +4,8 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import {
     Activity, CheckCircle2, AlertCircle, AlertTriangle, Search, Filter,
     Plus, Upload, Download, FileText, Check, Archive, Eye, Edit3, X,
-    ChevronDown, ChevronRight, BookOpen, Stethoscope, RefreshCw, Layers
+    ChevronDown, ChevronRight, BookOpen, Stethoscope, RefreshCw, Layers,
+    Video, Trash2
 } from 'lucide-react';
 
 const normalizeOptions = (x) => {
@@ -50,6 +51,10 @@ export default function AdminTestsIndex({
     // Create / Edit modal state
     const [formModalOpen, setFormModalOpen] = useState(false);
     const [editingTest, setEditingTest] = useState(null);
+    const [videoFile, setVideoFile] = useState(null);
+    const [videoUploading, setVideoUploading] = useState(false);
+    const [videoRemoving, setVideoRemoving] = useState(false);
+    const [videoError, setVideoError] = useState('');
     const [formData, setFormData] = useState({
         name: '',
         body_region: 'shoulder',
@@ -133,6 +138,8 @@ export default function AdminTestsIndex({
     // Open edit modal
     const openEditModal = (test) => {
         setEditingTest(test);
+        setVideoFile(null);
+        setVideoError('');
         setFormData({
             name: test.name || '',
             body_region: test.body_region || 'shoulder',
@@ -177,6 +184,43 @@ export default function AdminTestsIndex({
                 onError: () => setSaving(false),
             });
         }
+    };
+
+    const handleUploadVideo = () => {
+        if (!editingTest || !videoFile) return;
+        setVideoUploading(true);
+        setVideoError('');
+        router.post(
+            `/admin/tests/${editingTest.id}/video`,
+            { video: videoFile },
+            {
+                forceFormData: true,
+                preserveScroll: true,
+                onSuccess: (page) => {
+                    const updated = page?.props?.tests?.data?.find((item) => item.id === editingTest.id);
+                    if (updated) setEditingTest(updated);
+                    setVideoFile(null);
+                },
+                onError: (errors) => {
+                    setVideoError(errors?.video || 'Failed to upload video.');
+                },
+                onFinish: () => setVideoUploading(false),
+            }
+        );
+    };
+
+    const handleRemoveVideo = () => {
+        if (!editingTest) return;
+        setVideoRemoving(true);
+        setVideoError('');
+        router.delete(`/admin/tests/${editingTest.id}/video`, {
+            preserveScroll: true,
+            onSuccess: (page) => {
+                const updated = page?.props?.tests?.data?.find((item) => item.id === editingTest.id);
+                setEditingTest(updated || { ...editingTest, video_url: null, video_path: null, video_duration_seconds: null });
+            },
+            onFinish: () => setVideoRemoving(false),
+        });
     };
 
     // Open review modal
@@ -514,6 +558,12 @@ export default function AdminTestsIndex({
                                                         <span>Archived</span>
                                                     </span>
                                                 )}
+                                                {t.video_url && (
+                                                    <span className="ml-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                                                        <Video className="w-3 h-3" />
+                                                        <span>Video</span>
+                                                    </span>
+                                                )}
                                             </td>
                                             <td className="py-3.5 px-4 whitespace-nowrap">
                                                 {t.status === 'reviewed' ? (
@@ -788,6 +838,69 @@ export default function AdminTestsIndex({
                                     <option value="archived">Archived (Deprecated)</option>
                                 </select>
                             </div>
+
+                            {editingTest && (
+                                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                                    <div className="flex items-center justify-between">
+                                        <div>
+                                            <h4 className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                                                <Video className="w-4 h-4 text-purple-400" />
+                                                <span>Demonstration Video</span>
+                                            </h4>
+                                            <p className="text-[11px] text-slate-400">
+                                                Upload MP4, MOV, or WebM (max 50 MB).
+                                            </p>
+                                        </div>
+                                        {editingTest.video_url && (
+                                            <button
+                                                type="button"
+                                                disabled={videoRemoving}
+                                                onClick={handleRemoveVideo}
+                                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 text-[11px] font-semibold transition disabled:opacity-50"
+                                            >
+                                                <Trash2 className="w-3.5 h-3.5" />
+                                                <span>{videoRemoving ? 'Removing...' : 'Remove video'}</span>
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    {editingTest.video_url && (
+                                        <video
+                                            controls
+                                            muted
+                                            playsInline
+                                            preload="metadata"
+                                            src={editingTest.video_url}
+                                            className="w-full rounded-xl bg-black aspect-video border border-slate-800"
+                                        />
+                                    )}
+
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <input
+                                            type="file"
+                                            accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+                                            onChange={(e) => {
+                                                setVideoFile(e.target.files?.[0] || null);
+                                                setVideoError('');
+                                            }}
+                                            className="text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700"
+                                        />
+                                        <button
+                                            type="button"
+                                            disabled={!videoFile || videoUploading}
+                                            onClick={handleUploadVideo}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition disabled:opacity-50"
+                                        >
+                                            <Upload className="w-3.5 h-3.5" />
+                                            <span>{videoUploading ? 'Uploading...' : 'Upload Video'}</span>
+                                        </button>
+                                    </div>
+
+                                    {videoError && (
+                                        <p className="text-xs text-rose-400">{videoError}</p>
+                                    )}
+                                </div>
+                            )}
 
                             <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
                                 <button

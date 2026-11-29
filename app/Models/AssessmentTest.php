@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 
 class AssessmentTest extends Model
 {
@@ -79,6 +80,9 @@ class AssessmentTest extends Model
         'interpretation_notes',
         'disciplines',
         'image_path',
+        'video_path',
+        'video_duration_seconds',
+        'video_updated_at',
         'video_url',
         'references',
         'status',
@@ -91,7 +95,17 @@ class AssessmentTest extends Model
 
     protected $appends = [
         'reviewer_display',
+        'video_url',
     ];
+
+    public function getVideoUrlAttribute(): ?string
+    {
+        if (empty($this->video_path)) {
+            return null;
+        }
+
+        return Storage::disk(config('test_library.media_disk', 'public'))->url($this->video_path);
+    }
 
     public function getReviewerDisplayAttribute(): ?string
     {
@@ -116,6 +130,8 @@ class AssessmentTest extends Model
             'aliases' => 'array',
             'disciplines' => 'array',
             'reviewed_at' => 'datetime',
+            'video_duration_seconds' => 'integer',
+            'video_updated_at' => 'datetime',
             'sort_order' => 'integer',
         ];
     }

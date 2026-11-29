@@ -78,6 +78,7 @@ class AssessmentTestController extends Controller
             'disciplines' => $t->disciplines ?? [],
             'image_path' => $t->image_path,
             'video_url' => $t->video_url,
+            'video_duration_seconds' => $t->video_duration_seconds,
             'references' => $t->references,
             'status' => $t->status,
             'is_custom' => ! $t->isPlatform(),

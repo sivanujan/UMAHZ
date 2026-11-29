@@ -4,7 +4,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import {
     Activity, Search, Plus, Eye, Edit3, Trash2, CheckCircle2,
     BookOpen, Layers, Filter, Check, X, ChevronRight, AlertCircle,
-    Info, ShieldCheck, Sparkles, Building2
+    Info, ShieldCheck, Sparkles, Building2, Video
 } from 'lucide-react';
 
 const normalizeOptions = (x) => {
@@ -346,6 +346,12 @@ export default function TestsIndex({
                                                             <span>Reviewed Library</span>
                                                         </span>
                                                     )}
+                                                    {t.video_url && (
+                                                        <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center gap-1">
+                                                            <Video className="w-3 h-3" />
+                                                            <span>Video</span>
+                                                        </span>
+                                                    )}
                                                 </div>
                                                 <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1.5">
                                                     {t.name}
@@ -476,6 +482,22 @@ export default function TestsIndex({
                         </div>
 
                         <div className="space-y-3.5">
+                            {viewingTest.video_url && (
+                                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                                    <video
+                                        controls
+                                        muted
+                                        playsInline
+                                        preload="metadata"
+                                        src={viewingTest.video_url}
+                                        className="w-full rounded-xl bg-black aspect-video"
+                                    />
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+                                        AI-generated demonstration – for reference only.
+                                    </p>
+                                </div>
+                            )}
+
                             <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
                                 <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Purpose</h4>
                                 <p className="leading-relaxed">{viewingTest.purpose || 'N/A'}</p>
