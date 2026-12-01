@@ -24,12 +24,17 @@ class AssessmentTestController extends Controller
 
         $regionFilter = $request->query('body_region', $request->query('region', 'all'));
         $disciplineFilter = $request->query('discipline', 'all');
+        $hasVideoFilter = filter_var($request->query('has_video', false), FILTER_VALIDATE_BOOLEAN);
         $search = trim((string) $request->query('search', ''));
 
         $baseQuery = AssessmentTest::visibleToPractitioner($tenantId);
 
         if ($disciplineFilter !== 'all' && array_key_exists($disciplineFilter, AssessmentTest::DISCIPLINES)) {
             $baseQuery->whereRaw('CAST(disciplines AS TEXT) ILIKE ?', ["%\"{$disciplineFilter}\"%"]);
+        }
+
+        if ($hasVideoFilter) {
+            $baseQuery->whereNotNull('video_path');
         }
 
         if ($search !== '') {
@@ -65,8 +70,9 @@ class AssessmentTestController extends Controller
             $query->where('body_region', $regionFilter);
         }
 
-        $tests = $query->paginate(24)->through(fn (AssessmentTest $t) => [
+        $tests = $query->paginate(48)->through(fn (AssessmentTest $t) => [
             'id' => $t->id,
+            'slug' => $t->slug,
             'name' => $t->name,
             'body_region' => $t->body_region,
             'body_region_label' => $t->bodyRegionLabel(),
@@ -78,23 +84,35 @@ class AssessmentTestController extends Controller
             'disciplines' => $t->disciplines ?? [],
             'image_path' => $t->image_path,
             'video_url' => $t->video_url,
+            'poster_url' => $t->poster_url,
+            'video_duration_seconds' => $t->video_duration_seconds,
             'references' => $t->references,
             'status' => $t->status,
             'is_custom' => ! $t->isPlatform(),
             'can_edit' => ! $t->isPlatform() && $t->tenant_id === $tenantId,
+            'reviewer_display' => $t->reviewer_display,
         ]);
+
+        $totalVisible = AssessmentTest::visibleToPractitioner($tenantId)->count();
+        $withVideoCount = AssessmentTest::visibleToPractitioner($tenantId)->whereNotNull('video_path')->count();
 
         return Inertia::render('Tests/Index', [
             'tests' => $tests,
             'filters' => [
                 'body_region' => $regionFilter,
                 'discipline' => $disciplineFilter,
+                'has_video' => $hasVideoFilter,
                 'search' => $search,
+                'test' => (string) $request->query('test', ''),
             ],
             'bodyRegions' => AssessmentTest::bodyRegionsList(),
             'regionCounts' => $regionCounts,
             'disciplines' => AssessmentTest::disciplinesList(),
             'totalTests' => $totalTests,
+            'libraryStats' => [
+                'total' => $totalVisible,
+                'with_video' => $withVideoCount,
+            ],
         ]);
     }
 

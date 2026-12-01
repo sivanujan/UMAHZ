@@ -275,6 +275,8 @@ Route::domain($central)->group(function () {
             Route::get('/', [\App\Http\Controllers\Admin\AssessmentTestController::class, 'index'])->name('index');
             Route::post('/', [\App\Http\Controllers\Admin\AssessmentTestController::class, 'store'])->name('store');
             Route::put('/{test}', [\App\Http\Controllers\Admin\AssessmentTestController::class, 'update'])->name('update');
+            Route::post('/{test}/video', [\App\Http\Controllers\Admin\AssessmentTestController::class, 'uploadVideo'])->name('video.upload');
+            Route::delete('/{test}/video', [\App\Http\Controllers\Admin\AssessmentTestController::class, 'removeVideo'])->name('video.destroy');
             Route::post('/{test}/review', [\App\Http\Controllers\Admin\AssessmentTestController::class, 'review'])->name('review');
             Route::post('/{test}/archive', [\App\Http\Controllers\Admin\AssessmentTestController::class, 'archive'])->name('archive');
             Route::post('/import-preview', [\App\Http\Controllers\Admin\AssessmentTestController::class, 'importPreview'])->name('import-preview');

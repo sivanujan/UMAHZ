@@ -34,3 +34,5 @@ coverage.xml
 .scannerwork/
 /test-results/
 /playwright-report/
+/storage/app/test-video-inbox/
+/storage/app/public/test-videos/

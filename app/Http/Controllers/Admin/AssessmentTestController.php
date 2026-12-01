@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AssessmentTest;
 use App\Models\AuditEvent;
+use App\Services\TestVideoProcessor;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -70,7 +72,11 @@ class AssessmentTestController extends Controller
             'interpretation_notes' => $t->interpretation_notes,
             'disciplines' => $t->disciplines ?? [],
             'image_path' => $t->image_path,
+            'video_path' => $t->video_path,
+            'poster_path' => $t->poster_path,
             'video_url' => $t->video_url,
+            'poster_url' => $t->poster_url,
+            'video_duration_seconds' => $t->video_duration_seconds,
             'references' => $t->references,
             'status' => $t->status,
             'reviewed_by' => $t->reviewer ? [
@@ -580,6 +586,73 @@ class AssessmentTestController extends Controller
             'preview' => array_slice($validRows, 0, 10),
             'errors' => $errors,
         ];
+    }
+
+    /**
+     * Upload and process a demonstration video for a platform assessment test.
+     */
+    public function uploadVideo(Request $request, AssessmentTest $test, TestVideoProcessor $processor): RedirectResponse
+    {
+        abort_unless($test->isPlatform(), 404);
+
+        $validated = $request->validate([
+            'video' => ['required', 'file', 'mimes:mp4,mov,webm', 'max:51200'],
+        ]);
+
+        $file = $validated['video'];
+        $result = $processor->process($file->getRealPath(), Str::slug($test->name));
+
+        $test->update([
+            'video_path' => $result['video_path'],
+            'poster_path' => $result['poster_path'],
+            'video_duration_seconds' => $result['duration_seconds'],
+            'video_updated_at' => now(),
+        ]);
+
+        AuditEvent::create([
+            'user_id' => $request->user()->id,
+            'action' => 'assessment_test.video_uploaded',
+            'resource_type' => AssessmentTest::class,
+            'resource_id' => $test->id,
+            'ip_address' => $request->ip(),
+            'metadata' => [
+                'name' => $test->name,
+                'video_path' => $result['video_path'],
+                'duration_seconds' => $result['duration_seconds'],
+            ],
+        ]);
+
+        return back()->with('success', "Demonstration video uploaded for '{$test->name}'.");
+    }
+
+    /**
+     * Remove the demonstration video from a platform assessment test.
+     */
+    public function removeVideo(Request $request, AssessmentTest $test, TestVideoProcessor $processor): RedirectResponse
+    {
+        abort_unless($test->isPlatform(), 404);
+
+        $processor->delete($test->video_path, $test->poster_path);
+
+        $test->update([
+            'video_path' => null,
+            'poster_path' => null,
+            'video_duration_seconds' => null,
+            'video_updated_at' => null,
+        ]);
+
+        AuditEvent::create([
+            'user_id' => $request->user()->id,
+            'action' => 'assessment_test.video_removed',
+            'resource_type' => AssessmentTest::class,
+            'resource_id' => $test->id,
+            'ip_address' => $request->ip(),
+            'metadata' => [
+                'name' => $test->name,
+            ],
+        ]);
+
+        return back()->with('success', "Demonstration video removed from '{$test->name}'.");
     }
 
     /**
