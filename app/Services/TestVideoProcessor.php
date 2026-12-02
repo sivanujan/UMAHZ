@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\AssessmentTest;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
@@ -146,6 +147,44 @@ class TestVideoProcessor
         }
     }
 
+    /**
+     * Remove (and optionally archive) a test's video + poster and clear media columns.
+     *
+     * @return array{video_moved: bool, poster_moved: bool}
+     */
+    public function removeFromTest(AssessmentTest $test, bool $archive = false, ?string $archiveDate = null): array
+    {
+        $disk = Storage::disk(config('test_library.media_disk', 'public'));
+        $date = $archiveDate ?: now()->format('Y-m-d');
+        $archiveRoot = storage_path("app/test-video-archive/{$date}");
+
+        $videoMoved = false;
+        $posterMoved = false;
+
+        if ($archive) {
+            if (! empty($test->video_path) && $disk->exists($test->video_path)) {
+                $videoMoved = $this->moveFromDiskToArchive($disk, $test->video_path, $archiveRoot);
+            }
+            if (! empty($test->poster_path) && $disk->exists($test->poster_path)) {
+                $posterMoved = $this->moveFromDiskToArchive($disk, $test->poster_path, $archiveRoot);
+            }
+        } else {
+            $this->delete($test->video_path, $test->poster_path);
+        }
+
+        $test->update([
+            'video_path' => null,
+            'poster_path' => null,
+            'video_duration_seconds' => null,
+            'video_updated_at' => null,
+        ]);
+
+        return [
+            'video_moved' => $videoMoved,
+            'poster_moved' => $posterMoved,
+        ];
+    }
+
     public function delete(?string $videoPath, ?string $posterPath = null): void
     {
         $disk = Storage::disk(config('test_library.media_disk', 'public'));
@@ -155,6 +194,40 @@ class TestVideoProcessor
                 $disk->delete($path);
             }
         }
+    }
+
+    private function moveFromDiskToArchive($disk, string $relativePath, string $archiveRoot): bool
+    {
+        $subPath = preg_replace('#^test-videos/#', '', ltrim($relativePath, '/'));
+        $targetPath = $archiveRoot.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $subPath);
+        $targetDir = dirname($targetPath);
+
+        if (! is_dir($targetDir)) {
+            mkdir($targetDir, 0775, true);
+        }
+
+        $readStream = $disk->readStream($relativePath);
+        if ($readStream === false) {
+            return false;
+        }
+
+        $writeStream = fopen($targetPath, 'wb');
+        if ($writeStream === false) {
+            fclose($readStream);
+
+            return false;
+        }
+
+        try {
+            stream_copy_to_stream($readStream, $writeStream);
+        } finally {
+            fclose($readStream);
+            fclose($writeStream);
+        }
+
+        $disk->delete($relativePath);
+
+        return true;
     }
 
     private function extractAndStorePoster(?string $ffmpeg, string $sourceFile, string $testSlug, ?int $duration): ?string

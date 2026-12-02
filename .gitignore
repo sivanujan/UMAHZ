@@ -36,3 +36,4 @@ coverage.xml
 /playwright-report/
 /storage/app/test-video-inbox/
 /storage/app/public/test-videos/
+/storage/app/test-video-archive/

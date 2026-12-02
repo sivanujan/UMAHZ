@@ -392,4 +392,125 @@ class TestLibraryVideoTest extends TestCase
         $this->assertNotSoftDeleted('assessment_tests', ['id' => $csv->id]);
         $this->assertSoftDeleted('assessment_tests', ['id' => $legacy->id]);
     }
+
+    public function test_remove_videos_command_archives_files_nulls_fields_and_is_idempotent(): void
+    {
+        Storage::fake('public');
+        config(['test_library.media_disk' => 'public']);
+
+        $test = $this->createPlatformTest('Lachman Test');
+        $test->update([
+            'video_path' => 'test-videos/lachman-test.mp4',
+            'poster_path' => 'test-videos/posters/lachman-test.jpg',
+            'video_duration_seconds' => 10,
+            'video_updated_at' => now(),
+        ]);
+
+        Storage::disk('public')->put('test-videos/lachman-test.mp4', 'video-bytes');
+        Storage::disk('public')->put('test-videos/posters/lachman-test.jpg', 'poster-bytes');
+
+        $date = now()->format('Y-m-d');
+        $archivedVideo = storage_path("app/test-video-archive/{$date}/lachman-test.mp4");
+        $archivedPoster = storage_path("app/test-video-archive/{$date}/posters/lachman-test.jpg");
+
+        try {
+            $this->artisan('tests:remove-videos', ['slugs' => ['lachman-test']])
+                ->expectsOutputToContain('removed')
+                ->assertExitCode(0);
+
+            $test->refresh();
+            $this->assertNull($test->video_path);
+            $this->assertNull($test->poster_path);
+            $this->assertNull($test->video_duration_seconds);
+            $this->assertNull($test->video_updated_at);
+            $this->assertSame(AssessmentTest::STATUS_REVIEWED, $test->status);
+            $this->assertSame('Assess ACL integrity.', $test->purpose);
+
+            Storage::disk('public')->assertMissing('test-videos/lachman-test.mp4');
+            Storage::disk('public')->assertMissing('test-videos/posters/lachman-test.jpg');
+            $this->assertFileExists($archivedVideo);
+            $this->assertFileExists($archivedPoster);
+
+            // Second run is idempotent
+            $this->artisan('tests:remove-videos', ['slugs' => ['lachman-test']])
+                ->expectsOutputToContain('no video')
+                ->assertExitCode(0);
+        } finally {
+            @unlink($archivedVideo);
+            @unlink($archivedPoster);
+            @rmdir(dirname($archivedPoster));
+            @rmdir(dirname($archivedVideo));
+        }
+    }
+
+    public function test_remove_videos_dry_run_unknown_slug_and_tenant_isolation(): void
+    {
+        Storage::fake('public');
+        config(['test_library.media_disk' => 'public']);
+
+        [$tenant] = $this->createClinicPractitioner();
+
+        $platformTest = $this->createPlatformTest('Lachman Test');
+        $platformTest->update([
+            'video_path' => 'test-videos/lachman-test.mp4',
+            'poster_path' => 'test-videos/posters/lachman-test.jpg',
+            'video_duration_seconds' => 10,
+            'video_updated_at' => now(),
+        ]);
+
+        // Tenant-specific test with the exact same name/slug
+        $tenantTest = AssessmentTest::create([
+            'tenant_id' => $tenant->id,
+            'body_region' => 'knee',
+            'name' => 'Lachman Test',
+            'purpose' => 'Clinic custom',
+            'procedure' => 'Clinic custom',
+            'positive_finding' => 'Pain',
+            'video_path' => 'test-videos/clinic-lachman.mp4',
+            'poster_path' => 'test-videos/posters/clinic-lachman.jpg',
+            'video_duration_seconds' => 8,
+            'video_updated_at' => now(),
+            'status' => AssessmentTest::STATUS_REVIEWED,
+        ]);
+
+        Storage::disk('public')->put('test-videos/lachman-test.mp4', 'video-bytes');
+        Storage::disk('public')->put('test-videos/posters/lachman-test.jpg', 'poster-bytes');
+        Storage::disk('public')->put('test-videos/clinic-lachman.mp4', 'clinic-video');
+
+        // Dry run changes nothing
+        $this->artisan('tests:remove-videos', [
+            'slugs' => ['lachman-test', 'does-not-exist'],
+            '--dry-run' => true,
+        ])
+            ->expectsOutputToContain('would remove')
+            ->expectsOutputToContain('not found')
+            ->assertExitCode(0);
+
+        $platformTest->refresh();
+        $this->assertSame('test-videos/lachman-test.mp4', $platformTest->video_path);
+        Storage::disk('public')->assertExists('test-videos/lachman-test.mp4');
+
+        // Real run touches platform test only, leaves tenant test intact and ignores unknown slug
+        $date = now()->format('Y-m-d');
+        $archivedVideo = storage_path("app/test-video-archive/{$date}/lachman-test.mp4");
+        $archivedPoster = storage_path("app/test-video-archive/{$date}/posters/lachman-test.jpg");
+
+        try {
+            $this->artisan('tests:remove-videos', [
+                'slugs' => ['lachman-test', 'does-not-exist'],
+            ])
+                ->expectsOutputToContain('removed')
+                ->expectsOutputToContain('not found')
+                ->assertExitCode(0);
+
+            $tenantTest->refresh();
+            $this->assertSame('test-videos/clinic-lachman.mp4', $tenantTest->video_path);
+            Storage::disk('public')->assertExists('test-videos/clinic-lachman.mp4');
+        } finally {
+            @unlink($archivedVideo);
+            @unlink($archivedPoster);
+            @rmdir(dirname($archivedPoster));
+            @rmdir(dirname($archivedVideo));
+        }
+    }
 }

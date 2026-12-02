@@ -632,14 +632,7 @@ class AssessmentTestController extends Controller
     {
         abort_unless($test->isPlatform(), 404);
 
-        $processor->delete($test->video_path, $test->poster_path);
-
-        $test->update([
-            'video_path' => null,
-            'poster_path' => null,
-            'video_duration_seconds' => null,
-            'video_updated_at' => null,
-        ]);
+        $processor->removeFromTest($test);
 
         AuditEvent::create([
             'user_id' => $request->user()->id,
