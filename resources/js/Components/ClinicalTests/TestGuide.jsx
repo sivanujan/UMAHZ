@@ -17,6 +17,7 @@ const STEP_DURATION_MS = 3500;
 const VOICE_ADVANCE_PAUSE_MS = 600;
 const VOICE_START_WATCHDOG_MS = 1200;
 const VOICE_STORAGE_KEY = 'umahz_test_guide_voice_v2';
+const AUDIO_BASE_PATH = '/test/umahz-clinical-tests/audio';
 const PREFERRED_LANGS = ['en-ca', 'en-us', 'en-gb'];
 const PREFERRED_VOICE_NAMES = [
     'natural',
@@ -50,6 +51,18 @@ const writeVoicePreference = (enabled) => {
     }
 };
 
+/**
+ * Resolve pre-generated neural MP3 URL for UMAHZ library tests, or null for custom clinic tests.
+ */
+const getPreGeneratedAudioUrl = (test, stepIndex) => {
+    if (!test) return null;
+    const rawImage = String(test.image_path || test.image_url || '');
+    const match = rawImage.match(/test\/umahz-clinical-tests\/images\/\d+-([a-z0-9-]+)\.(?:webp|jpg|png)/i);
+    const slug = match ? match[1].toLowerCase() : (rawImage.includes('umahz-clinical-tests') && test.slug ? test.slug : null);
+    if (!slug) return null;
+    return `${AUDIO_BASE_PATH}/${slug}/step-${stepIndex + 1}.mp3`;
+};
+
 const pickEnglishVoice = (voices, excludedVoiceUris = new Set(), requireLocal = false) => {
     if (!Array.isArray(voices) || voices.length === 0) return null;
 
@@ -75,8 +88,6 @@ const pickEnglishVoice = (voices, excludedVoiceUris = new Set(), requireLocal = 
         const langScore = langIdx !== -1 ? (PREFERRED_LANGS.length - langIdx) * 10 : 1;
         const kwIdx = PREFERRED_VOICE_NAMES.findIndex((kw) => name.includes(kw));
         const nameBonus = kwIdx !== -1 ? (PREFERRED_VOICE_NAMES.length - kwIdx) * 20 : 0;
-        // Strongly prefer OS-native localService voices (e.g. Microsoft Zira/David, Samantha)
-        // because remote browser voices (localService: false) frequently hang silently
         const localBonus = voice.localService ? 150 : 0;
         const defaultBonus = voice.default ? 5 : 0;
         return langScore + nameBonus + localBonus + defaultBonus;
@@ -116,6 +127,8 @@ export default function TestGuide({
     );
 
     const speechSupported = useMemo(() => isSpeechSupported(), []);
+    const hasNeuralAudio = useMemo(() => Boolean(getPreGeneratedAudioUrl(test, 0)), [test]);
+    const canNarrate = hasNeuralAudio || speechSupported;
 
     const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
     const [internalStep, setInternalStep] = useState(0);
@@ -128,6 +141,8 @@ export default function TestGuide({
     const step = activeStep !== undefined ? activeStep : internalStep;
     const playing = isPlaying !== undefined ? isPlaying : internalPlaying;
 
+    const audioRef = useRef(null);
+    const failedAudioUrlsRef = useRef(new Set());
     const utteranceRef = useRef(null);
     const speechTokenRef = useRef(0);
     const advanceTimerRef = useRef(null);
@@ -198,11 +213,26 @@ export default function TestGuide({
     const stopSpeech = useCallback(() => {
         speechTokenRef.current += 1;
         clearSpeechTimers();
+
+        if (audioRef.current) {
+            try {
+                audioRef.current.onended = null;
+                audioRef.current.onerror = null;
+                audioRef.current.onplay = null;
+                audioRef.current.pause();
+                audioRef.current.currentTime = 0;
+            } catch {
+                // Ignore audio cleanup errors
+            }
+            audioRef.current = null;
+        }
+
         utteranceRef.current = null;
         if (typeof window !== 'undefined') {
             window.__umahzActiveUtterance = null;
         }
         setIsSpeaking(false);
+
         if (speechSupported) {
             try {
                 const synth = window.speechSynthesis;
@@ -215,7 +245,7 @@ export default function TestGuide({
         }
     }, [clearSpeechTimers, speechSupported]);
 
-    // Load available Web Speech voices
+    // Load available Web Speech voices (used as fallback for custom clinic tests without MP3s)
     useEffect(() => {
         if (!speechSupported) return;
         const synth = window.speechSynthesis;
@@ -240,33 +270,128 @@ export default function TestGuide({
 
     const speakStep = useCallback(
         (stepIndex, options = {}) => {
-            const { forceLocal = false, useDefaultVoice = false } = options;
+            const { forceWebSpeech = false, forceLocal = false, useDefaultVoice = false } = options;
             const currentTest = testRef.current;
             const currentSteps = stepsRef.current;
 
-            if (!speechSupported || !currentTest || currentSteps.length === 0) return;
+            if (!currentTest || currentSteps.length === 0) return;
 
             const idx = ((stepIndex % currentSteps.length) + currentSteps.length) % currentSteps.length;
             const stepText = currentSteps[idx];
             if (!stepText) return;
 
+            // Helper to advance after clip/utterance completes
+            const scheduleNextStep = (token, delayMs = VOICE_ADVANCE_PAUSE_MS) => {
+                if (speechTokenRef.current !== token) return;
+                clearSpeechTimers();
+                setIsSpeaking(false);
+
+                if (
+                    playingRef.current &&
+                    voiceEnabledRef.current &&
+                    stepsRef.current.length > 1
+                ) {
+                    const nextIdx = (idx + 1) % stepsRef.current.length;
+                    advanceTimerRef.current = setTimeout(() => {
+                        if (
+                            speechTokenRef.current !== token ||
+                            !playingRef.current ||
+                            !voiceEnabledRef.current
+                        ) {
+                            return;
+                        }
+                        setStep(nextIdx);
+                        speakStep(nextIdx);
+                    }, delayMs);
+                }
+            };
+
+            // 1. Try pre-generated Neural MP3 first (unless explicitly falling back to Web Speech)
+            const mp3Url = !forceWebSpeech ? getPreGeneratedAudioUrl(currentTest, idx) : null;
+            if (mp3Url && typeof window !== 'undefined' && !failedAudioUrlsRef.current.has(mp3Url)) {
+                stopSpeech();
+                const token = ++speechTokenRef.current;
+
+                try {
+                    const audio = new window.Audio(mp3Url);
+                    audio.preload = 'auto';
+                    audioRef.current = audio;
+
+                    audio.onplay = () => {
+                        if (speechTokenRef.current !== token) return;
+                        setIsSpeaking(true);
+
+                        // Warm browser cache for the next step's MP3 so transition is instant
+                        if (stepsRef.current.length > 1) {
+                            const nextUrl = getPreGeneratedAudioUrl(
+                                currentTest,
+                                (idx + 1) % stepsRef.current.length
+                            );
+                            if (nextUrl) {
+                                const prefetch = new window.Audio();
+                                prefetch.preload = 'auto';
+                                prefetch.src = nextUrl;
+                            }
+                        }
+                    };
+
+                    audio.onended = () => {
+                        if (speechTokenRef.current !== token) return;
+                        audioRef.current = null;
+                        scheduleNextStep(token, VOICE_ADVANCE_PAUSE_MS);
+                    };
+
+                    audio.onerror = () => {
+                        if (speechTokenRef.current !== token) return;
+                        failedAudioUrlsRef.current.add(mp3Url);
+                        audioRef.current = null;
+                        setIsSpeaking(false);
+                        if (speechSupported) {
+                            speakStep(idx, { forceWebSpeech: true });
+                        } else {
+                            scheduleNextStep(token, STEP_DURATION_MS);
+                        }
+                    };
+
+                    const playPromise = audio.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch((err) => {
+                            if (speechTokenRef.current !== token) return;
+                            audioRef.current = null;
+                            setIsSpeaking(false);
+
+                            // Browser blocked autoplay on cold deep-link open with no user click yet
+                            if (err?.name === 'NotAllowedError') {
+                                scheduleNextStep(token, STEP_DURATION_MS);
+                                return;
+                            }
+
+                            failedAudioUrlsRef.current.add(mp3Url);
+                            if (speechSupported) {
+                                speakStep(idx, { forceWebSpeech: true });
+                            } else {
+                                scheduleNextStep(token, STEP_DURATION_MS);
+                            }
+                        });
+                    }
+                    return;
+                } catch {
+                    failedAudioUrlsRef.current.add(mp3Url);
+                }
+            }
+
+            // 2. Fallback: Browser Web Speech API (for custom clinic tests without pre-generated MP3s)
+            if (!speechSupported) return;
+
             const synth = window.speechSynthesis;
             const wasBusy = Boolean(synth.speaking || synth.pending || synth.paused);
 
-            clearSpeechTimers();
-            if (wasBusy) {
-                try {
-                    synth.cancel();
-                } catch {
-                    // Ignore
-                }
-            }
+            stopSpeech();
 
             const prefix = idx === 0 ? `${currentTest.name}. Step 1.` : `Step ${idx + 1}.`;
             const fullText = `${prefix} ${stepText}`;
             const token = ++speechTokenRef.current;
 
-            // Ensure voices are freshly queried if state wasn't populated yet
             let availableVoices = voicesRef.current;
             if (!availableVoices || availableVoices.length === 0) {
                 try {
@@ -299,50 +424,14 @@ export default function TestGuide({
 
                 let hasStarted = false;
 
-                const finishAndAdvance = () => {
-                    if (speechTokenRef.current !== token) return;
-                    clearSpeechTimers();
-                    utteranceRef.current = null;
-                    window.__umahzActiveUtterance = null;
-                    setIsSpeaking(false);
-
-                    if (
-                        playingRef.current &&
-                        voiceEnabledRef.current &&
-                        stepsRef.current.length > 1
-                    ) {
-                        const nextIdx = (idx + 1) % stepsRef.current.length;
-                        advanceTimerRef.current = setTimeout(() => {
-                            if (
-                                speechTokenRef.current !== token ||
-                                !playingRef.current ||
-                                !voiceEnabledRef.current
-                            ) {
-                                return;
-                            }
-                            setStep(nextIdx);
-                            speakStep(nextIdx);
-                        }, VOICE_ADVANCE_PAUSE_MS);
-                    }
-                };
-
                 const retryWithFallbackVoice = () => {
                     if (selectedVoice) {
                         failedVoicesRef.current.add(selectedVoice.voiceURI || selectedVoice.name);
-                        speakStep(idx, { forceLocal: true });
+                        speakStep(idx, { forceWebSpeech: true, forceLocal: true });
                     } else if (!useDefaultVoice) {
-                        speakStep(idx, { useDefaultVoice: true });
+                        speakStep(idx, { forceWebSpeech: true, useDefaultVoice: true });
                     } else {
-                        // All voices failed — fall back to timed step advance
-                        clearSpeechTimers();
-                        setIsSpeaking(false);
-                        if (playingRef.current && stepsRef.current.length > 1) {
-                            const nextIdx = (idx + 1) % stepsRef.current.length;
-                            advanceTimerRef.current = setTimeout(() => {
-                                if (speechTokenRef.current !== token || !playingRef.current) return;
-                                setStep(nextIdx);
-                            }, STEP_DURATION_MS);
-                        }
+                        scheduleNextStep(token, STEP_DURATION_MS);
                     }
                 };
 
@@ -356,7 +445,12 @@ export default function TestGuide({
                     setIsSpeaking(true);
                 };
 
-                utterance.onend = finishAndAdvance;
+                utterance.onend = () => {
+                    if (speechTokenRef.current !== token) return;
+                    utteranceRef.current = null;
+                    window.__umahzActiveUtterance = null;
+                    scheduleNextStep(token, VOICE_ADVANCE_PAUSE_MS);
+                };
 
                 utterance.onerror = (event) => {
                     if (speechTokenRef.current !== token) return;
@@ -368,29 +462,18 @@ export default function TestGuide({
                     window.__umahzActiveUtterance = null;
                     setIsSpeaking(false);
 
-                    // If blocked by browser autoplay policy (no prior click on cold deep-link),
-                    // don't blacklist the voice — just advance on normal timer
                     if (event?.error === 'not-allowed') {
-                        if (playingRef.current && stepsRef.current.length > 1) {
-                            const nextIdx = (idx + 1) % stepsRef.current.length;
-                            advanceTimerRef.current = setTimeout(() => {
-                                if (speechTokenRef.current !== token || !playingRef.current) return;
-                                setStep(nextIdx);
-                                speakStep(nextIdx);
-                            }, STEP_DURATION_MS);
-                        }
+                        scheduleNextStep(token, STEP_DURATION_MS);
                         return;
                     }
 
                     retryWithFallbackVoice();
                 };
 
-                // Strong references prevent Chrome V8 garbage collection before onend
                 utteranceRef.current = utterance;
                 window.__umahzActiveUtterance = utterance;
                 setIsSpeaking(true);
 
-                // Watchdog: if a remote/online voice hangs silently without firing onstart, switch to local OS voice
                 startWatchdogRef.current = setTimeout(() => {
                     if (speechTokenRef.current !== token || hasStarted) return;
                     try {
@@ -401,7 +484,6 @@ export default function TestGuide({
                     retryWithFallbackVoice();
                 }, VOICE_START_WATCHDOG_MS);
 
-                // Safety timeout in case onend never fires on long utterances
                 const wordCount = fullText.trim().split(/\s+/).filter(Boolean).length;
                 const safetyMs = wordCount * 600 + 3000;
                 safetyTimerRef.current = setTimeout(() => {
@@ -413,7 +495,7 @@ export default function TestGuide({
                     } catch {
                         // Ignore
                     }
-                    finishAndAdvance();
+                    scheduleNextStep(token, VOICE_ADVANCE_PAUSE_MS);
                 }, safetyMs);
 
                 try {
@@ -429,8 +511,6 @@ export default function TestGuide({
                 }
             };
 
-            // If we just cancelled an in-progress utterance, give Chrome 60ms to flush before speaking;
-            // otherwise speak synchronously inside the user click handler (required by iOS/Safari).
             if (wasBusy) {
                 speakDelayTimerRef.current = setTimeout(launchUtterance, 60);
             } else {
@@ -468,14 +548,14 @@ export default function TestGuide({
         setInternalStep(0);
         setPosterOpen(false);
 
-        if (speechSupported && voiceEnabledRef.current && playingRef.current) {
+        if (canNarrate && voiceEnabledRef.current && playingRef.current) {
             speakStepRef.current(0);
         }
 
         return () => {
             stopSpeechRef.current();
         };
-    }, [test?.id, speechSupported]);
+    }, [test?.id, canNarrate]);
 
     // Cancel speech if user pauses (including clicking a step in the right panel)
     useEffect(() => {
@@ -496,16 +576,16 @@ export default function TestGuide({
         };
     }, [stopSpeech]);
 
-    // Fixed 3.5s auto-advance timer ONLY when voice is OFF (or speech is unsupported)
+    // Fixed 3.5s auto-advance timer ONLY when voice is OFF (or narration is unavailable)
     useEffect(() => {
         if (!playing || prefersReducedMotion || steps.length <= 1) return;
-        if (voiceEnabled && speechSupported) return;
+        if (voiceEnabled && canNarrate) return;
 
         const timer = setTimeout(() => {
             setStep((s) => (s + 1) % steps.length);
         }, STEP_DURATION_MS);
         return () => clearTimeout(timer);
-    }, [step, playing, prefersReducedMotion, steps.length, setStep, voiceEnabled, speechSupported]);
+    }, [step, playing, prefersReducedMotion, steps.length, setStep, voiceEnabled, canNarrate]);
 
     const goPrev = useCallback(() => {
         if (steps.length === 0) return;
@@ -579,7 +659,7 @@ export default function TestGuide({
             setPlaying(false);
         } else {
             setPlaying(true);
-            if (speechSupported && voiceEnabledRef.current) {
+            if (canNarrate && voiceEnabledRef.current) {
                 speakStep(safeStep);
             }
         }
@@ -596,7 +676,7 @@ export default function TestGuide({
             return;
         }
 
-        if (speechSupported) {
+        if (canNarrate) {
             if (!playingRef.current) {
                 setPlaying(true);
             }
@@ -742,7 +822,7 @@ export default function TestGuide({
                             </button>
                         )}
 
-                        {speechSupported && (
+                        {canNarrate && (
                             <button
                                 type="button"
                                 onClick={handleVoiceToggleClick}

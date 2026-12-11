@@ -27,13 +27,14 @@ if ($uri !== '/' && file_exists($publicPath.$uri) && ! is_dir($publicPath.$uri))
         'ico' => 'image/x-icon',
         'mp4' => 'video/mp4',
         'webm' => 'video/webm',
+        'mp3' => 'audio/mpeg',
         'vtt' => 'text/vtt',
     ];
 
     $fileSize = filesize($filePath);
     $contentType = $mimes[$ext] ?? (function_exists('mime_content_type') ? mime_content_type($filePath) : 'application/octet-stream');
 
-    if (isset($_SERVER['HTTP_RANGE']) && in_array($ext, ['mp4', 'webm'])) {
+    if (isset($_SERVER['HTTP_RANGE']) && in_array($ext, ['mp4', 'webm', 'mp3'])) {
         $rangeParts = explode('=', $_SERVER['HTTP_RANGE'], 2);
         if (count($rangeParts) === 2 && strtolower(trim($rangeParts[0])) === 'bytes') {
             $range = explode('-', $rangeParts[1]);
