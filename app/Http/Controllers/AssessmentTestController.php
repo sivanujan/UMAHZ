@@ -27,7 +27,13 @@ class AssessmentTestController extends Controller
         $hasVideoFilter = filter_var($request->query('has_video', false), FILTER_VALIDATE_BOOLEAN);
         $search = trim((string) $request->query('search', ''));
 
+        $onlyWithImages = (bool) config('clinical_tests.only_with_images', true);
+
         $baseQuery = AssessmentTest::visibleToPractitioner($tenantId);
+
+        if ($onlyWithImages) {
+            $baseQuery->whereNotNull('image_path');
+        }
 
         if ($disciplineFilter !== 'all' && array_key_exists($disciplineFilter, AssessmentTest::DISCIPLINES)) {
             $baseQuery->whereRaw('CAST(disciplines AS TEXT) ILIKE ?', ["%\"{$disciplineFilter}\"%"]);
@@ -42,6 +48,7 @@ class AssessmentTestController extends Controller
                 $lower = mb_strtolower($search);
                 $q->whereRaw('LOWER(name) LIKE ?', ["%{$lower}%"])
                     ->orWhereRaw('LOWER(purpose) LIKE ?', ["%{$lower}%"])
+                    ->orWhereRaw('LOWER(COALESCE(assesses, \'\')) LIKE ?', ["%{$lower}%"])
                     ->orWhereRaw('LOWER(positive_finding) LIKE ?', ["%{$lower}%"])
                     ->orWhereRaw('CAST(aliases AS TEXT) ILIKE ?', ["%{$search}%"]);
             });
@@ -76,15 +83,23 @@ class AssessmentTestController extends Controller
             'name' => $t->name,
             'body_region' => $t->body_region,
             'body_region_label' => $t->bodyRegionLabel(),
+            'region' => $t->region,
             'aliases' => $t->aliases ?? [],
             'purpose' => $t->purpose,
+            'assesses' => $t->assesses,
             'procedure' => $t->procedure,
+            'steps' => $t->steps ?? [],
             'positive_finding' => $t->positive_finding,
+            'negative_finding' => $t->negative_finding,
             'interpretation_notes' => $t->interpretation_notes,
+            'clinical_tip' => $t->clinical_tip,
             'disciplines' => $t->disciplines ?? [],
             'image_path' => $t->image_path,
+            'image_url' => $t->image_url,
             'video_url' => $t->video_url,
             'poster_url' => $t->poster_url,
+            'poster_png_url' => $t->poster_png_url,
+            'hotspots' => $t->hotspots ?? [],
             'video_duration_seconds' => $t->video_duration_seconds,
             'references' => $t->references,
             'status' => $t->status,
@@ -93,8 +108,13 @@ class AssessmentTestController extends Controller
             'reviewer_display' => $t->reviewer_display,
         ]);
 
-        $totalVisible = AssessmentTest::visibleToPractitioner($tenantId)->count();
-        $withVideoCount = AssessmentTest::visibleToPractitioner($tenantId)->whereNotNull('video_path')->count();
+        $libraryScope = AssessmentTest::visibleToPractitioner($tenantId);
+        if ($onlyWithImages) {
+            $libraryScope->whereNotNull('image_path');
+        }
+
+        $totalVisible = (clone $libraryScope)->count();
+        $withVideoCount = (clone $libraryScope)->whereNotNull('video_path')->count();
 
         return Inertia::render('Tests/Index', [
             'tests' => $tests,
@@ -113,6 +133,7 @@ class AssessmentTestController extends Controller
                 'total' => $totalVisible,
                 'with_video' => $withVideoCount,
             ],
+            'showVideos' => (bool) config('clinical_tests.show_videos', false),
         ]);
     }
 

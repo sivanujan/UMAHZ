@@ -1,0 +1,522 @@
+[
+  {
+    "id": 1,
+    "slug": "valgus-stress-test",
+    "name": "Valgus Stress Test",
+    "region": "Knee",
+    "assesses": "Medial collateral ligament (MCL) injury",
+    "steps": [
+      "Patient lies supine with the leg relaxed near the edge of the table.",
+      "Flex the knee to 20–30° to unlock it (repeat at 0° full extension).",
+      "Stabilise the outer side of the knee with one hand and hold the ankle with the other.",
+      "Apply a gentle valgus force: push the knee inward while moving the ankle outward. Compare with the other side."
+    ],
+    "positive": "Pain and/or increased gapping on the inner side of the knee compared with the other side. Suggests an MCL injury.",
+    "negative": "No pain and a firm end feel with minimal gapping, equal to the other knee.",
+    "tip": "Laxity at 0° (full extension) may indicate injury to other structures as well, such as the cruciate ligaments or capsule.",
+    "poster": "posters-webp/01-valgus-stress-test.webp",
+    "poster_png": "posters/01-valgus-stress-test.png",
+    "image": "images/01-valgus-stress-test.webp",
+    "image_jpg": "images/01-valgus-stress-test.jpg"
+  },
+  {
+    "id": 2,
+    "slug": "lachman-test",
+    "name": "Lachman Test",
+    "region": "Knee",
+    "assesses": "Anterior cruciate ligament (ACL) tear",
+    "steps": [
+      "Patient lies supine with the knee flexed to about 20–30°.",
+      "Stabilise the distal thigh with one hand.",
+      "Grip the proximal tibia with the other hand, thumb on the joint line.",
+      "Pull the tibia forward quickly and gently while keeping the thigh still. Compare with the other side."
+    ],
+    "positive": "Increased forward movement of the tibia and/or a soft or absent end feel compared with the other side. Suggests an ACL tear.",
+    "negative": "Minimal forward movement with a firm end feel, equal to the other knee.",
+    "tip": "Make sure the hamstrings are relaxed. Muscle guarding can give a false negative result.",
+    "poster": "posters-webp/02-lachman-test.webp",
+    "poster_png": "posters/02-lachman-test.png",
+    "image": "images/02-lachman-test.webp",
+    "image_jpg": "images/02-lachman-test.jpg"
+  },
+  {
+    "id": 3,
+    "slug": "anterior-drawer-test-knee",
+    "name": "Anterior Drawer Test (Knee)",
+    "region": "Knee",
+    "assesses": "Anterior cruciate ligament (ACL) tear",
+    "steps": [
+      "Patient lies supine with the hip flexed to 45° and the knee flexed to 90°, foot flat on the table.",
+      "Sit lightly on the patient's foot to stabilise it.",
+      "Hold the proximal tibia with both hands, thumbs on the joint line and fingers behind the knee.",
+      "Pull the tibia forward. Compare with the other side."
+    ],
+    "positive": "Increased forward movement of the tibia compared with the other side. Suggests an ACL tear.",
+    "negative": "Minimal forward movement with a firm end feel, equal to the other knee.",
+    "tip": "Check the hamstrings are relaxed before pulling. Less sensitive than the Lachman test in acute injuries.",
+    "poster": "posters-webp/03-anterior-drawer-test-knee.webp",
+    "poster_png": "posters/03-anterior-drawer-test-knee.png",
+    "image": "images/03-anterior-drawer-test-knee.webp",
+    "image_jpg": "images/03-anterior-drawer-test-knee.jpg"
+  },
+  {
+    "id": 4,
+    "slug": "posterior-drawer-test",
+    "name": "Posterior Drawer Test",
+    "region": "Knee",
+    "assesses": "Posterior cruciate ligament (PCL) tear",
+    "steps": [
+      "Patient lies supine with the hip flexed to 45° and the knee flexed to 90°, foot flat on the table.",
+      "Sit lightly on the patient's foot to stabilise it.",
+      "Place both hands on the proximal tibia, thumbs on the front of the knee.",
+      "Push the tibia backward. Compare with the other side."
+    ],
+    "positive": "Increased backward movement of the tibia compared with the other side. Suggests a PCL tear.",
+    "negative": "Minimal backward movement with a firm end feel, equal to the other knee.",
+    "tip": "Look for a posterior sag of the tibia before testing, so you do not confuse it with a positive anterior drawer.",
+    "poster": "posters-webp/04-posterior-drawer-test.webp",
+    "poster_png": "posters/04-posterior-drawer-test.png",
+    "image": "images/04-posterior-drawer-test.webp",
+    "image_jpg": "images/04-posterior-drawer-test.jpg"
+  },
+  {
+    "id": 5,
+    "slug": "mcmurray-test",
+    "name": "McMurray Test",
+    "region": "Knee",
+    "assesses": "Meniscus tear",
+    "steps": [
+      "Patient lies supine. Fully flex the hip and knee.",
+      "Hold the heel with one hand and place the other hand on the knee joint line.",
+      "Medial meniscus: externally rotate the tibia and slowly extend the knee.",
+      "Lateral meniscus: internally rotate the tibia and slowly extend the knee."
+    ],
+    "positive": "A painful click or clunk felt or heard along the joint line during extension. Suggests a meniscus tear.",
+    "negative": "Smooth movement with no click, clunk or joint-line pain.",
+    "tip": "Pain without a click is less specific. Combine with other tests such as the Thessaly test.",
+    "poster": "posters-webp/05-mcmurray-test.webp",
+    "poster_png": "posters/05-mcmurray-test.png",
+    "image": "images/05-mcmurray-test.webp",
+    "image_jpg": "images/05-mcmurray-test.jpg"
+  },
+  {
+    "id": 6,
+    "slug": "anterior-drawer-test-ankle",
+    "name": "Anterior Drawer Test (Ankle)",
+    "region": "Ankle & Foot",
+    "assesses": "Anterior talofibular ligament (ATFL) injury",
+    "steps": [
+      "Patient sits or lies supine with the foot relaxed in slight plantarflexion (about 10–20°).",
+      "Stabilise the distal tibia and fibula with one hand.",
+      "Cup the back of the heel with the other hand.",
+      "Draw the heel and foot forward and compare with the other side."
+    ],
+    "positive": "Increased forward movement of the foot and/or pain compared with the other side. Suggests an ATFL injury (lateral ankle sprain).",
+    "negative": "Minimal forward movement with a firm end feel, equal to the other ankle.",
+    "tip": "Keep the calf muscles relaxed. Testing 4–5 days after injury is more accurate than testing straight away.",
+    "poster": "posters-webp/06-anterior-drawer-test-ankle.webp",
+    "poster_png": "posters/06-anterior-drawer-test-ankle.png",
+    "image": "images/06-anterior-drawer-test-ankle.webp",
+    "image_jpg": "images/06-anterior-drawer-test-ankle.jpg"
+  },
+  {
+    "id": 7,
+    "slug": "talar-tilt-test",
+    "name": "Talar Tilt Test",
+    "region": "Ankle & Foot",
+    "assesses": "Calcaneofibular ligament (CFL) injury",
+    "steps": [
+      "Patient sits or lies with the foot relaxed and the ankle in a neutral position.",
+      "Stabilise the distal tibia and fibula with one hand.",
+      "Hold the heel (calcaneus) firmly with the other hand.",
+      "Tilt the heel inward (inversion) and compare with the other side. Tilt outward (eversion) to test the deltoid ligament."
+    ],
+    "positive": "Increased tilting of the talus and/or pain compared with the other side. Inversion suggests a calcaneofibular ligament injury.",
+    "negative": "Minimal tilt with a firm end feel, equal to the other ankle.",
+    "tip": "Keep the ankle in neutral. Plantarflexion shifts the stress toward the anterior talofibular ligament (ATFL).",
+    "poster": "posters-webp/07-talar-tilt-test.webp",
+    "poster_png": "posters/07-talar-tilt-test.png",
+    "image": "images/07-talar-tilt-test.webp",
+    "image_jpg": "images/07-talar-tilt-test.jpg"
+  },
+  {
+    "id": 8,
+    "slug": "squeeze-test-syndesmosis",
+    "name": "Squeeze Test",
+    "region": "Ankle & Foot",
+    "assesses": "High ankle sprain (syndesmosis injury)",
+    "steps": [
+      "Patient lies supine or sits with the knee slightly bent and the leg relaxed.",
+      "Place both hands around the middle of the calf.",
+      "Squeeze the tibia and fibula together firmly, then release.",
+      "Repeat, moving the squeeze closer to the ankle."
+    ],
+    "positive": "Pain felt in the lower leg or ankle (distal tibiofibular area), away from where you squeeze. Suggests a syndesmosis injury.",
+    "negative": "No pain at the ankle when the calf is squeezed.",
+    "tip": "Pain only under your hands is not a positive test. Rule out a fibula fracture before testing after trauma.",
+    "poster": "posters-webp/08-squeeze-test-syndesmosis.webp",
+    "poster_png": "posters/08-squeeze-test-syndesmosis.png",
+    "image": "images/08-squeeze-test-syndesmosis.webp",
+    "image_jpg": "images/08-squeeze-test-syndesmosis.jpg"
+  },
+  {
+    "id": 9,
+    "slug": "thompson-test",
+    "name": "Thompson Test",
+    "region": "Ankle & Foot",
+    "assesses": "Achilles tendon rupture",
+    "steps": [
+      "Patient lies prone with both feet hanging relaxed over the end of the table.",
+      "Grip the middle of the calf muscle with one hand.",
+      "Squeeze the calf firmly and watch the foot.",
+      "Repeat and compare with the other leg."
+    ],
+    "positive": "No plantarflexion of the foot when the calf is squeezed. Suggests a complete Achilles tendon rupture.",
+    "negative": "The foot plantarflexes (points down) when the calf is squeezed. Achilles tendon intact.",
+    "tip": "Make sure the patient's foot is fully relaxed. Kneeling on a chair is an alternative position.",
+    "poster": "posters-webp/09-thompson-test.webp",
+    "poster_png": "posters/09-thompson-test.png",
+    "image": "images/09-thompson-test.webp",
+    "image_jpg": "images/09-thompson-test.jpg"
+  },
+  {
+    "id": 10,
+    "slug": "windlass-test",
+    "name": "Windlass Test",
+    "region": "Ankle & Foot",
+    "assesses": "Plantar fasciitis",
+    "steps": [
+      "Patient sits or stands (weight-bearing version) with the foot relaxed.",
+      "Stabilise the heel and ankle with one hand.",
+      "Hold the big toe with the other hand.",
+      "Slowly bend the big toe upward (dorsiflexion) to its end range and hold."
+    ],
+    "positive": "Pain at the heel or along the arch (plantar fascia) when the big toe is bent up. Suggests plantar fasciitis.",
+    "negative": "No heel or arch pain at full big toe extension.",
+    "tip": "The standing (weight-bearing) version is more sensitive. Watch for the arch rising as the toe is extended.",
+    "poster": "posters-webp/10-windlass-test.webp",
+    "poster_png": "posters/10-windlass-test.png",
+    "image": "images/10-windlass-test.webp",
+    "image_jpg": "images/10-windlass-test.jpg"
+  },
+  {
+    "id": 11,
+    "slug": "spurling-test",
+    "name": "Spurling Test",
+    "region": "Cervical Spine",
+    "assesses": "Cervical radiculopathy (nerve root compression)",
+    "steps": [
+      "Patient sits upright with the shoulders relaxed.",
+      "Stand behind the patient.",
+      "Extend the neck and side-bend (and slightly rotate) the head toward the symptomatic side.",
+      "Place your hands on top of the head and apply gentle downward pressure."
+    ],
+    "positive": "Reproduction of the patient's arm pain, tingling or numbness on the side the head is tilted toward. Suggests cervical radiculopathy.",
+    "negative": "No arm symptoms. Neck pain alone is not a positive test.",
+    "tip": "Apply pressure gently and stop as soon as arm symptoms appear. Avoid if instability or fracture is suspected.",
+    "poster": "posters-webp/11-spurling-test.webp",
+    "poster_png": "posters/11-spurling-test.png",
+    "image": "images/11-spurling-test.webp",
+    "image_jpg": "images/11-spurling-test.jpg"
+  },
+  {
+    "id": 12,
+    "slug": "cervical-distraction-test",
+    "name": "Cervical Distraction Test",
+    "region": "Cervical Spine",
+    "assesses": "Cervical radiculopathy (nerve root compression)",
+    "steps": [
+      "Patient lies supine and relaxed (can also be done in sitting).",
+      "Stand at the head end of the table.",
+      "Cradle the back of the head (occiput) with one hand and support under the chin with the other.",
+      "Gently pull the head toward you along the line of the spine and hold for a few seconds."
+    ],
+    "positive": "Reduction or relief of the patient's neck and arm symptoms during distraction. Suggests cervical radiculopathy.",
+    "negative": "No change in symptoms, or increased pain (which may point to a muscle or ligament problem).",
+    "tip": "Often used after a positive Spurling test. Apply traction slowly and keep the head level, without flexing or extending the neck.",
+    "poster": "posters-webp/12-cervical-distraction-test.webp",
+    "poster_png": "posters/12-cervical-distraction-test.png",
+    "image": "images/12-cervical-distraction-test.webp",
+    "image_jpg": "images/12-cervical-distraction-test.jpg"
+  },
+  {
+    "id": 13,
+    "slug": "cervical-flexion-rotation-test",
+    "name": "Cervical Flexion-Rotation Test",
+    "region": "Cervical Spine",
+    "assesses": "Upper cervical (C1–C2) dysfunction / cervicogenic headache",
+    "steps": [
+      "Patient lies supine and relaxed. Stand at the head of the table.",
+      "Hold the patient's head with both hands.",
+      "Flex the neck fully (chin toward chest) to lock the lower cervical spine.",
+      "Keeping full flexion, slowly rotate the head to the left and to the right. Compare range."
+    ],
+    "positive": "Rotation range reduced to about 32° or less, or a difference of more than 10° between sides, often with familiar headache. Suggests C1–C2 dysfunction.",
+    "negative": "About 40–45° of rotation to each side, equal on both sides and pain-free.",
+    "tip": "The neck must stay in full flexion during rotation, otherwise the lower cervical spine will add movement and give a false result.",
+    "poster": "posters-webp/13-cervical-flexion-rotation-test.webp",
+    "poster_png": "posters/13-cervical-flexion-rotation-test.png",
+    "image": "images/13-cervical-flexion-rotation-test.webp",
+    "image_jpg": "images/13-cervical-flexion-rotation-test.jpg"
+  },
+  {
+    "id": 14,
+    "slug": "upper-limb-tension-test-1",
+    "name": "Upper Limb Tension Test 1 (ULTT1)",
+    "region": "Cervical Spine",
+    "assesses": "Median nerve tension / cervical radiculopathy",
+    "steps": [
+      "Patient lies supine. Depress the shoulder girdle and keep it down.",
+      "Abduct the shoulder to about 90–110° with the elbow bent.",
+      "Supinate the forearm and extend the wrist and fingers, then externally rotate the shoulder.",
+      "Slowly extend the elbow. Then ask the patient to side-bend the neck away (and toward) the tested side."
+    ],
+    "positive": "Reproduction of the patient's arm symptoms, a side-to-side difference of more than 10° of elbow extension, or symptoms that change with neck side-bending.",
+    "negative": "Only a mild stretch in the front of the elbow or forearm, equal on both sides, with no change from neck movement.",
+    "tip": "Keep the shoulder depressed throughout. Neck side-bending that changes symptoms confirms a neural (nerve) source.",
+    "poster": "posters-webp/14-upper-limb-tension-test-1.webp",
+    "poster_png": "posters/14-upper-limb-tension-test-1.png",
+    "image": "images/14-upper-limb-tension-test-1.webp",
+    "image_jpg": "images/14-upper-limb-tension-test-1.jpg"
+  },
+  {
+    "id": 15,
+    "slug": "slump-test",
+    "name": "Slump Test",
+    "region": "Lumbar Spine",
+    "assesses": "Neural tension / lumbar nerve root irritation",
+    "steps": [
+      "Patient sits at the edge of the table with hands clasped behind the back.",
+      "Patient slumps the trunk forward; hold the slump with gentle overpressure.",
+      "Patient flexes the neck (chin to chest) and you maintain it.",
+      "Extend the knee, then dorsiflex the foot. Release neck flexion and note any change in symptoms."
+    ],
+    "positive": "Reproduction of the patient's back or leg symptoms that ease when neck flexion is released. Suggests increased neural tension.",
+    "negative": "Only a stretch behind the knee or thigh, unchanged when the neck is released, and equal on both sides.",
+    "tip": "Add one component at a time and ask about symptoms at each step. Compare with the other leg.",
+    "poster": "posters-webp/15-slump-test.webp",
+    "poster_png": "posters/15-slump-test.png",
+    "image": "images/15-slump-test.webp",
+    "image_jpg": "images/15-slump-test.jpg"
+  },
+  {
+    "id": 16,
+    "slug": "straight-leg-raise",
+    "name": "Straight Leg Raise (SLR)",
+    "region": "Lumbar Spine",
+    "assesses": "Lumbar nerve root irritation / disc herniation (sciatica)",
+    "steps": [
+      "Patient lies supine with both legs straight and relaxed.",
+      "Hold the heel or lower leg with one hand and place the other above the knee to keep it straight.",
+      "Slowly lift the straight leg until symptoms appear or end range is reached.",
+      "Lower slightly, then dorsiflex the foot (or flex the neck) to see if symptoms return."
+    ],
+    "positive": "Reproduction of the patient's leg pain below the knee between about 30° and 70° of hip flexion, made worse by ankle dorsiflexion or neck flexion. Suggests lumbar nerve root irritation.",
+    "negative": "Only a stretch or tightness in the back of the thigh (hamstrings), with no radiating leg pain.",
+    "tip": "Pain only in the back or hamstring is not a positive test. Compare with the other leg and note the angle where symptoms start.",
+    "poster": "posters-webp/16-straight-leg-raise.webp",
+    "poster_png": "posters/16-straight-leg-raise.png",
+    "image": "images/16-straight-leg-raise.webp",
+    "image_jpg": "images/16-straight-leg-raise.jpg"
+  },
+  {
+    "id": 17,
+    "slug": "crossed-straight-leg-raise",
+    "name": "Crossed Straight Leg Raise",
+    "region": "Lumbar Spine",
+    "assesses": "Lumbar disc herniation (large / central)",
+    "steps": [
+      "Patient lies supine with both legs straight and relaxed.",
+      "Choose the patient's healthy (pain-free) leg.",
+      "Hold the heel or lower leg and keep the knee straight with your other hand above the knee.",
+      "Slowly lift the healthy leg and ask about pain in the opposite (painful) leg."
+    ],
+    "positive": "Pain in the opposite, symptomatic leg when the healthy leg is raised. Highly suggestive of a lumbar disc herniation.",
+    "negative": "No symptoms in the painful leg when the healthy leg is raised.",
+    "tip": "Less sensitive than the standard SLR but much more specific. A positive result strongly supports a disc herniation.",
+    "poster": "posters-webp/17-crossed-straight-leg-raise.webp",
+    "poster_png": "posters/17-crossed-straight-leg-raise.png",
+    "image": "images/17-crossed-straight-leg-raise.webp",
+    "image_jpg": "images/17-crossed-straight-leg-raise.jpg"
+  },
+  {
+    "id": 18,
+    "slug": "faber-test",
+    "name": "FABER Test (Patrick's Test)",
+    "region": "Hip",
+    "assesses": "Hip joint or sacroiliac joint (SIJ) dysfunction",
+    "steps": [
+      "Patient lies supine.",
+      "Place the tested leg in a figure-4: hip Flexed, ABducted and Externally Rotated, with the foot resting on the opposite knee.",
+      "Stabilise the opposite pelvis (ASIS) with one hand.",
+      "Gently press the bent knee down toward the table and compare with the other side."
+    ],
+    "positive": "Pain in the groin (suggests hip joint) or pain at the back of the pelvis (suggests SIJ), or reduced range compared with the other side.",
+    "negative": "No pain, and the knee lowers close to the table, equal on both sides.",
+    "tip": "Ask exactly where the pain is felt: front/groin points to the hip, back of the pelvis points to the sacroiliac joint.",
+    "poster": "posters-webp/18-faber-test.webp",
+    "poster_png": "posters/18-faber-test.png",
+    "image": "images/18-faber-test.webp",
+    "image_jpg": "images/18-faber-test.jpg"
+  },
+  {
+    "id": 19,
+    "slug": "fadir-test",
+    "name": "FADIR Test",
+    "region": "Hip",
+    "assesses": "Femoroacetabular impingement (FAI) / labral tear",
+    "steps": [
+      "Patient lies supine.",
+      "Flex the tested hip and knee to 90°.",
+      "Bring the knee across the body (ADduction).",
+      "Rotate the hip inward by moving the foot outward (Internal Rotation)."
+    ],
+    "positive": "Reproduction of the patient's familiar groin or anterior hip pain. Suggests femoroacetabular impingement or a labral tear.",
+    "negative": "No groin pain, with full and comfortable range of movement.",
+    "tip": "Very sensitive but not specific: a negative test makes FAI less likely, while a positive test needs further assessment or imaging.",
+    "poster": "posters-webp/19-fadir-test.webp",
+    "poster_png": "posters/19-fadir-test.png",
+    "image": "images/19-fadir-test.webp",
+    "image_jpg": "images/19-fadir-test.jpg"
+  },
+  {
+    "id": 20,
+    "slug": "thomas-test",
+    "name": "Thomas Test (Modified)",
+    "region": "Hip",
+    "assesses": "Hip flexor (iliopsoas / rectus femoris) tightness",
+    "steps": [
+      "Patient sits at the end of the table and holds one knee against the chest.",
+      "Holding the knee, the patient rolls back to lie supine, so the lower back flattens on the table.",
+      "The other (tested) leg hangs off the end of the table with the knee bent.",
+      "Observe the hanging thigh and knee angle without touching the patient."
+    ],
+    "positive": "The thigh lifts above the table level (iliopsoas tightness), and/or the knee straightens to less than about 80° of bend (rectus femoris tightness).",
+    "negative": "The thigh rests flat on the table and the knee stays bent to about 80–90°.",
+    "tip": "This is an active test: the patient performs it themselves. Keep the lower back flat on the table, otherwise the pelvis tilts and hides real hip flexor tightness.",
+    "poster": "posters-webp/20-thomas-test.webp",
+    "poster_png": "posters/20-thomas-test.png",
+    "image": "images/20-thomas-test.webp",
+    "image_jpg": "images/20-thomas-test.jpg"
+  },
+  {
+    "id": 22,
+    "slug": "ober-test",
+    "name": "Ober Test",
+    "region": "Hip",
+    "assesses": "Iliotibial band (ITB) / tensor fasciae latae tightness",
+    "steps": [
+      "Patient lies on the side, with the bottom hip and knee bent for stability.",
+      "Stand behind the patient and stabilise the pelvis with one hand.",
+      "Lift the top leg into abduction and slight extension (knee straight for the modified version).",
+      "Slowly release the leg and let it lower toward the table."
+    ],
+    "positive": "The top leg stays raised and does not drop to the level of the table (or below horizontal). Suggests ITB / TFL tightness.",
+    "negative": "The leg lowers smoothly to the table level or below.",
+    "tip": "Keep the pelvis still: if it rolls backward, the hip flexes and the leg may drop falsely, giving a false negative.",
+    "poster": "posters-webp/22-ober-test.webp",
+    "poster_png": "posters/22-ober-test.png",
+    "image": "images/22-ober-test.webp",
+    "image_jpg": "images/22-ober-test.jpg"
+  },
+  {
+    "id": 23,
+    "slug": "empty-can-test",
+    "name": "Empty Can Test (Jobe's Test)",
+    "region": "Shoulder",
+    "assesses": "Supraspinatus tear or tendinopathy",
+    "steps": [
+      "Patient stands or sits with both arms raised to 90° in the scapular plane (about 30° forward of straight out to the side).",
+      "Elbows are straight and the thumbs point down (like emptying a can).",
+      "Place your hands on top of the patient's forearms, just above the wrists.",
+      "Press downward while the patient resists. Compare both sides."
+    ],
+    "positive": "Pain and/or weakness on the tested side compared with the other side. Suggests a supraspinatus tear or tendinopathy.",
+    "negative": "Strong, pain-free resistance equal on both sides.",
+    "tip": "Weakness is more meaningful than pain alone. The full can position (thumbs up) can be less painful and just as accurate.",
+    "poster": "posters-webp/23-empty-can-test.webp",
+    "poster_png": "posters/23-empty-can-test.png",
+    "image": "images/23-empty-can-test.webp",
+    "image_jpg": "images/23-empty-can-test.jpg"
+  },
+  {
+    "id": 24,
+    "slug": "hawkins-kennedy-test",
+    "name": "Hawkins-Kennedy Test",
+    "region": "Shoulder",
+    "assesses": "Subacromial (shoulder) impingement",
+    "steps": [
+      "Patient sits or stands with the arm relaxed.",
+      "Flex the shoulder forward to 90° with the elbow bent to 90°.",
+      "Stabilise the shoulder with one hand and hold the wrist with the other.",
+      "Rotate the forearm downward to internally rotate the shoulder."
+    ],
+    "positive": "Pain at the front or side of the shoulder during internal rotation. Suggests subacromial impingement.",
+    "negative": "No pain through the movement.",
+    "tip": "Combine with the Neer and Painful Arc tests: several positive tests together make impingement more likely.",
+    "poster": "posters-webp/24-hawkins-kennedy-test.webp",
+    "poster_png": "posters/24-hawkins-kennedy-test.png",
+    "image": "images/24-hawkins-kennedy-test.webp",
+    "image_jpg": "images/24-hawkins-kennedy-test.jpg"
+  },
+  {
+    "id": 25,
+    "slug": "drop-arm-test",
+    "name": "Drop Arm Test",
+    "region": "Shoulder",
+    "assesses": "Rotator cuff tear (especially supraspinatus)",
+    "steps": [
+      "Patient stands or sits with the arm relaxed at the side.",
+      "Passively lift the straight arm out to the side to about 90° (or higher).",
+      "Let go of the arm.",
+      "Ask the patient to slowly and smoothly lower the arm back to the side."
+    ],
+    "positive": "The patient cannot lower the arm slowly and smoothly: the arm drops suddenly, or there is severe pain. Suggests a rotator cuff (supraspinatus) tear.",
+    "negative": "The arm lowers slowly and under control without dropping.",
+    "tip": "A positive test is quite specific for a full-thickness tear, but a negative test does not rule a tear out.",
+    "poster": "posters-webp/25-drop-arm-test.webp",
+    "poster_png": "posters/25-drop-arm-test.png",
+    "image": "images/25-drop-arm-test.webp",
+    "image_jpg": "images/25-drop-arm-test.jpg"
+  },
+  {
+    "id": 26,
+    "slug": "cozens-test",
+    "name": "Cozen's Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Lateral epicondylalgia (tennis elbow)",
+    "steps": [
+      "Patient sits with the forearm resting on the table, palm down.",
+      "Place your thumb on the lateral epicondyle (outer bony point of the elbow).",
+      "Patient makes a fist and lifts the wrist up (extension), slightly toward the thumb side.",
+      "Resist the movement by pressing down on the back of the fist."
+    ],
+    "positive": "Sudden, sharp pain at the lateral epicondyle (outer elbow). Suggests lateral epicondylalgia (tennis elbow).",
+    "negative": "No pain at the outer elbow during resisted wrist extension.",
+    "tip": "Compare with Mill's test. Pain felt only in the forearm muscles, not at the epicondyle, is less specific.",
+    "poster": "posters-webp/26-cozens-test.webp",
+    "poster_png": "posters/26-cozens-test.png",
+    "image": "images/26-cozens-test.webp",
+    "image_jpg": "images/26-cozens-test.jpg"
+  },
+  {
+    "id": 27,
+    "slug": "mills-test",
+    "name": "Mill's Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Lateral epicondylalgia (tennis elbow)",
+    "steps": [
+      "Patient stands or sits with the arm relaxed.",
+      "Palpate the lateral epicondyle (outer elbow) with one hand.",
+      "With the other hand, pronate the forearm (palm down) and fully flex the wrist.",
+      "Slowly extend (straighten) the elbow while keeping the wrist flexed."
+    ],
+    "positive": "Pain at or near the lateral epicondyle (outer elbow). Suggests lateral epicondylalgia (tennis elbow).",
+    "negative": "No pain at the outer elbow; only a mild stretch in the forearm, equal on both sides.",
+    "tip": "This is a passive stretch of the wrist extensors. Combine with Cozen's test for a clearer picture.",
+    "poster": "posters-webp/27-mills-test.webp",
+    "poster_png": "posters/27-mills-test.png",
+    "image": "images/27-mills-test.webp",
+    "image_jpg": "images/27-mills-test.jpg"
+  }
+]

@@ -73,16 +73,24 @@ class AssessmentTest extends Model
     protected $fillable = [
         'tenant_id',
         'body_region',
+        'region',
         'name',
+        'slug',
         'aliases',
         'purpose',
+        'assesses',
         'procedure',
+        'steps',
         'positive_finding',
+        'negative_finding',
         'interpretation_notes',
+        'clinical_tip',
         'disciplines',
         'image_path',
         'video_path',
         'poster_path',
+        'poster_png_path',
+        'hotspots',
         'video_duration_seconds',
         'video_updated_at',
         'video_url',
@@ -99,12 +107,31 @@ class AssessmentTest extends Model
         'reviewer_display',
         'video_url',
         'poster_url',
+        'poster_png_url',
+        'image_url',
         'slug',
     ];
 
-    public function getSlugAttribute(): string
+    public function getSlugAttribute(?string $value = null): string
     {
-        return Str::slug($this->name);
+        return ! empty($value) ? $value : Str::slug($this->name ?? '');
+    }
+
+    protected function resolveMediaUrl(?string $path): ?string
+    {
+        if (empty($path)) {
+            return null;
+        }
+
+        if (Str::startsWith($path, ['http://', 'https://', '/'])) {
+            return $path;
+        }
+
+        if (Str::startsWith($path, 'test/')) {
+            return '/' . ltrim($path, '/');
+        }
+
+        return Storage::disk(config('test_library.media_disk', 'public'))->url($path);
     }
 
     public function getVideoUrlAttribute(): ?string
@@ -118,11 +145,17 @@ class AssessmentTest extends Model
 
     public function getPosterUrlAttribute(): ?string
     {
-        if (empty($this->poster_path)) {
-            return null;
-        }
+        return $this->resolveMediaUrl($this->poster_path);
+    }
 
-        return Storage::disk(config('test_library.media_disk', 'public'))->url($this->poster_path);
+    public function getPosterPngUrlAttribute(): ?string
+    {
+        return $this->resolveMediaUrl($this->poster_png_path);
+    }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->resolveMediaUrl($this->image_path);
     }
 
     public function getReviewerDisplayAttribute(): ?string
@@ -147,6 +180,8 @@ class AssessmentTest extends Model
         return [
             'aliases' => 'array',
             'disciplines' => 'array',
+            'steps' => 'array',
+            'hotspots' => 'array',
             'reviewed_at' => 'datetime',
             'video_duration_seconds' => 'integer',
             'video_updated_at' => 'datetime',
