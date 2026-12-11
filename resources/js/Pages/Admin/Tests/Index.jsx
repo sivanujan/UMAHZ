@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import TestVideoPlayer from '@/Components/TestVideoPlayer';
+import HotspotEditor from '@/Components/ClinicalTests/HotspotEditor';
 import {
     Activity, CheckCircle2, AlertCircle, AlertTriangle, Search, Filter,
     Plus, Upload, Download, FileText, Check, Archive, Eye, Edit3, X,
@@ -56,14 +57,23 @@ export default function AdminTestsIndex({
     const [videoUploading, setVideoUploading] = useState(false);
     const [videoRemoving, setVideoRemoving] = useState(false);
     const [videoError, setVideoError] = useState('');
+    const [guideImageFile, setGuideImageFile] = useState(null);
+    const [guidePosterFile, setGuidePosterFile] = useState(null);
+    const [mediaUploading, setMediaUploading] = useState(false);
+    const [mediaError, setMediaError] = useState('');
     const [formData, setFormData] = useState({
         name: '',
         body_region: 'shoulder',
         aliases: '',
         purpose: '',
+        assesses: '',
         procedure: '',
+        stepsText: '',
         positive_finding: '',
+        negative_finding: '',
         interpretation_notes: '',
+        clinical_tip: '',
+        hotspots: [],
         disciplines: ['physio'],
         references: '',
         status: 'draft',
@@ -121,14 +131,22 @@ export default function AdminTestsIndex({
     // Open create modal
     const openCreateModal = () => {
         setEditingTest(null);
+        setGuideImageFile(null);
+        setGuidePosterFile(null);
+        setMediaError('');
         setFormData({
             name: '',
             body_region: 'shoulder',
             aliases: '',
             purpose: '',
+            assesses: '',
             procedure: '',
+            stepsText: '',
             positive_finding: '',
+            negative_finding: '',
             interpretation_notes: '',
+            clinical_tip: '',
+            hotspots: [],
             disciplines: ['physio'],
             references: '',
             status: 'draft',
@@ -141,14 +159,22 @@ export default function AdminTestsIndex({
         setEditingTest(test);
         setVideoFile(null);
         setVideoError('');
+        setGuideImageFile(null);
+        setGuidePosterFile(null);
+        setMediaError('');
         setFormData({
             name: test.name || '',
             body_region: test.body_region || 'shoulder',
             aliases: normalizeList(test.aliases).join(', '),
             purpose: test.purpose || '',
+            assesses: test.assesses || '',
             procedure: test.procedure || '',
+            stepsText: Array.isArray(test.steps) ? test.steps.join('\n') : '',
             positive_finding: test.positive_finding || '',
+            negative_finding: test.negative_finding || '',
             interpretation_notes: test.interpretation_notes || '',
+            clinical_tip: test.clinical_tip || '',
+            hotspots: Array.isArray(test.hotspots) ? test.hotspots : [],
             disciplines: normalizeList(test.disciplines).length > 0 ? normalizeList(test.disciplines) : ['physio'],
             references: test.references || '',
             status: test.status || 'draft',
@@ -161,10 +187,16 @@ export default function AdminTestsIndex({
         e.preventDefault();
         setSaving(true);
 
+        const stepsArray = formData.stepsText
+            ? formData.stepsText.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+            : [];
+
         const payload = {
             ...formData,
             aliases: formData.aliases ? formData.aliases.split(',').map(s => s.trim()).filter(Boolean) : [],
+            steps: stepsArray,
         };
+        delete payload.stepsText;
 
         if (editingTest) {
             router.put(`/admin/tests/${editingTest.id}`, payload, {
@@ -222,6 +254,34 @@ export default function AdminTestsIndex({
             },
             onFinish: () => setVideoRemoving(false),
         });
+    };
+
+    const handleUploadGuideMedia = () => {
+        if (!editingTest || (!guideImageFile && !guidePosterFile)) return;
+        setMediaUploading(true);
+        setMediaError('');
+        const data = {};
+        if (guideImageFile) data.image = guideImageFile;
+        if (guidePosterFile) data.poster = guidePosterFile;
+
+        router.post(
+            `/admin/tests/${editingTest.id}/media`,
+            data,
+            {
+                forceFormData: true,
+                preserveScroll: true,
+                onSuccess: (page) => {
+                    const updated = page?.props?.tests?.data?.find((item) => item.id === editingTest.id);
+                    if (updated) setEditingTest(updated);
+                    setGuideImageFile(null);
+                    setGuidePosterFile(null);
+                },
+                onError: (errs) => {
+                    setMediaError(errs?.image || errs?.poster || 'Failed to upload guide media.');
+                },
+                onFinish: () => setMediaUploading(false),
+            }
+        );
     };
 
     // Open review modal
@@ -792,15 +852,56 @@ export default function AdminTestsIndex({
 
                             <div>
                                 <label className="block font-semibold text-slate-300 mb-1">
-                                    Positive Finding Criteria <span className="text-rose-400">*</span>
+                                    Animated Guide Steps (one step per line)
+                                </label>
+                                <textarea
+                                    rows="4"
+                                    value={formData.stepsText}
+                                    onChange={(e) => setFormData({ ...formData, stepsText: e.target.value })}
+                                    placeholder={"Step 1...\nStep 2...\nStep 3...\nStep 4..."}
+                                    className="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 font-sans"
+                                />
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block font-semibold text-slate-300 mb-1">
+                                        Positive Finding Criteria <span className="text-rose-400">*</span>
+                                    </label>
+                                    <textarea
+                                        rows="2"
+                                        value={formData.positive_finding}
+                                        onChange={(e) => setFormData({ ...formData, positive_finding: e.target.value })}
+                                        placeholder="Reproduction of concordant shoulder pain..."
+                                        className="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                        required
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block font-semibold text-slate-300 mb-1">
+                                        Normal / Negative Finding (Optional)
+                                    </label>
+                                    <textarea
+                                        rows="2"
+                                        value={formData.negative_finding}
+                                        onChange={(e) => setFormData({ ...formData, negative_finding: e.target.value })}
+                                        placeholder="No pain and a firm end feel..."
+                                        className="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="block font-semibold text-slate-300 mb-1">
+                                    Clinical Tip (Optional)
                                 </label>
                                 <textarea
                                     rows="2"
-                                    value={formData.positive_finding}
-                                    onChange={(e) => setFormData({ ...formData, positive_finding: e.target.value })}
-                                    placeholder="Reproduction of concordant shoulder pain in the subacromial region upon internal rotation."
+                                    value={formData.clinical_tip}
+                                    onChange={(e) => setFormData({ ...formData, clinical_tip: e.target.value })}
+                                    placeholder="Key pearl or precaution when performing this test..."
                                     className="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
-                                    required
                                 />
                             </div>
 
@@ -905,6 +1006,78 @@ export default function AdminTestsIndex({
                                         <p className="text-xs text-rose-400">{videoError}</p>
                                     )}
                                 </div>
+                            )}
+
+                            {editingTest && (
+                                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                                    <div>
+                                        <h4 className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                                            <Upload className="w-4 h-4 text-purple-400" />
+                                            <span>Picture Guide Image & Poster</span>
+                                        </h4>
+                                        <p className="text-[11px] text-slate-400">
+                                            Replace the guide photo or poster (JPG, PNG, WebP).
+                                        </p>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                                                Guide Image
+                                            </label>
+                                            <input
+                                                type="file"
+                                                accept="image/jpeg,image/png,image/webp"
+                                                onChange={(e) => {
+                                                    setGuideImageFile(e.target.files?.[0] || null);
+                                                    setMediaError('');
+                                                }}
+                                                className="w-full text-xs text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                                                Poster Image
+                                            </label>
+                                            <input
+                                                type="file"
+                                                accept="image/jpeg,image/png,image/webp"
+                                                onChange={(e) => {
+                                                    setGuidePosterFile(e.target.files?.[0] || null);
+                                                    setMediaError('');
+                                                }}
+                                                className="w-full text-xs text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        disabled={(!guideImageFile && !guidePosterFile) || mediaUploading}
+                                        onClick={handleUploadGuideMedia}
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition disabled:opacity-50"
+                                    >
+                                        <Upload className="w-3.5 h-3.5" />
+                                        <span>{mediaUploading ? 'Uploading...' : 'Upload Image / Poster'}</span>
+                                    </button>
+
+                                    {mediaError && (
+                                        <p className="text-xs text-rose-400">{mediaError}</p>
+                                    )}
+                                </div>
+                            )}
+
+                            {editingTest && (
+                                <HotspotEditor
+                                    imageUrl={editingTest.image_url}
+                                    steps={
+                                        formData.stepsText
+                                            ? formData.stepsText.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+                                            : []
+                                    }
+                                    hotspots={formData.hotspots}
+                                    onChange={(nextHotspots) => setFormData({ ...formData, hotspots: nextHotspots })}
+                                />
                             )}
 
                             <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">

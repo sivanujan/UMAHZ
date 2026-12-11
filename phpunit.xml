@@ -48,5 +48,6 @@
         <env name="ASSEMBLYAI_API_KEY" value="dummy_assemblyai_key"/>
         <env name="RESEND_API_KEY" value="dummy_resend_key"/>
         <env name="OPENROUTER_API_KEY" value="dummy_openrouter_key"/>
+        <env name="CLINICAL_TESTS_ONLY_WITH_IMAGES" value="false"/>
     </php>
 </phpunit>

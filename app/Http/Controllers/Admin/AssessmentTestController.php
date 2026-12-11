@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -62,20 +63,30 @@ class AssessmentTestController extends Controller
 
         $tests = $query->paginate(25)->through(fn (AssessmentTest $t) => [
             'id' => $t->id,
+            'slug' => $t->slug,
             'name' => $t->name,
             'body_region' => $t->body_region,
             'body_region_label' => $t->bodyRegionLabel(),
+            'region' => $t->region,
             'aliases' => $t->aliases ?? [],
             'purpose' => $t->purpose,
+            'assesses' => $t->assesses,
             'procedure' => $t->procedure,
+            'steps' => $t->steps ?? [],
             'positive_finding' => $t->positive_finding,
+            'negative_finding' => $t->negative_finding,
             'interpretation_notes' => $t->interpretation_notes,
+            'clinical_tip' => $t->clinical_tip,
             'disciplines' => $t->disciplines ?? [],
             'image_path' => $t->image_path,
+            'image_url' => $t->image_url,
             'video_path' => $t->video_path,
             'poster_path' => $t->poster_path,
+            'poster_png_path' => $t->poster_png_path,
             'video_url' => $t->video_url,
             'poster_url' => $t->poster_url,
+            'poster_png_url' => $t->poster_png_url,
+            'hotspots' => $t->hotspots ?? [],
             'video_duration_seconds' => $t->video_duration_seconds,
             'references' => $t->references,
             'status' => $t->status,
@@ -118,9 +129,21 @@ class AssessmentTestController extends Controller
             'aliases' => ['nullable', 'array'],
             'aliases.*' => ['string', 'max:255'],
             'purpose' => ['required', 'string', 'max:5000'],
+            'assesses' => ['nullable', 'string', 'max:1000'],
             'procedure' => ['required', 'string', 'max:10000'],
+            'steps' => ['nullable', 'array'],
+            'steps.*' => ['string', 'max:2000'],
             'positive_finding' => ['required', 'string', 'max:5000'],
+            'negative_finding' => ['nullable', 'string', 'max:5000'],
             'interpretation_notes' => ['nullable', 'string', 'max:5000'],
+            'clinical_tip' => ['nullable', 'string', 'max:2000'],
+            'hotspots' => ['nullable', 'array'],
+            'hotspots.*.step' => ['required', 'integer', 'min:1'],
+            'hotspots.*.x' => ['required', 'numeric', 'min:0', 'max:100'],
+            'hotspots.*.y' => ['required', 'numeric', 'min:0', 'max:100'],
+            'hotspots.*.type' => ['required', 'string', Rule::in(['pulse', 'arrow'])],
+            'hotspots.*.angle' => ['nullable', 'numeric', 'min:-360', 'max:360'],
+            'hotspots.*.label' => ['nullable', 'string', 'max:120'],
             'disciplines' => ['nullable', 'array'],
             'references' => ['nullable', 'string', 'max:5000'],
             'video_url' => ['nullable', 'url', 'max:500'],
@@ -142,9 +165,14 @@ class AssessmentTestController extends Controller
             'name' => trim($validated['name']),
             'aliases' => array_values(array_filter($validated['aliases'] ?? [])),
             'purpose' => trim($validated['purpose']),
+            'assesses' => ! empty($validated['assesses']) ? trim($validated['assesses']) : null,
             'procedure' => trim($validated['procedure']),
+            'steps' => array_values(array_filter(array_map('trim', $validated['steps'] ?? []))),
             'positive_finding' => trim($validated['positive_finding']),
+            'negative_finding' => ! empty($validated['negative_finding']) ? trim($validated['negative_finding']) : null,
             'interpretation_notes' => ! empty($validated['interpretation_notes']) ? trim($validated['interpretation_notes']) : null,
+            'clinical_tip' => ! empty($validated['clinical_tip']) ? trim($validated['clinical_tip']) : null,
+            'hotspots' => array_values($validated['hotspots'] ?? []),
             'disciplines' => array_values(array_filter($validated['disciplines'] ?? [])),
             'references' => ! empty($validated['references']) ? trim($validated['references']) : null,
             'video_url' => ! empty($validated['video_url']) ? trim($validated['video_url']) : null,
@@ -182,9 +210,21 @@ class AssessmentTestController extends Controller
             'aliases' => ['nullable', 'array'],
             'aliases.*' => ['string', 'max:255'],
             'purpose' => ['required', 'string', 'max:5000'],
+            'assesses' => ['nullable', 'string', 'max:1000'],
             'procedure' => ['required', 'string', 'max:10000'],
+            'steps' => ['nullable', 'array'],
+            'steps.*' => ['string', 'max:2000'],
             'positive_finding' => ['required', 'string', 'max:5000'],
+            'negative_finding' => ['nullable', 'string', 'max:5000'],
             'interpretation_notes' => ['nullable', 'string', 'max:5000'],
+            'clinical_tip' => ['nullable', 'string', 'max:2000'],
+            'hotspots' => ['nullable', 'array'],
+            'hotspots.*.step' => ['required', 'integer', 'min:1'],
+            'hotspots.*.x' => ['required', 'numeric', 'min:0', 'max:100'],
+            'hotspots.*.y' => ['required', 'numeric', 'min:0', 'max:100'],
+            'hotspots.*.type' => ['required', 'string', Rule::in(['pulse', 'arrow'])],
+            'hotspots.*.angle' => ['nullable', 'numeric', 'min:-360', 'max:360'],
+            'hotspots.*.label' => ['nullable', 'string', 'max:120'],
             'disciplines' => ['nullable', 'array'],
             'references' => ['nullable', 'string', 'max:5000'],
             'video_url' => ['nullable', 'url', 'max:500'],
@@ -209,9 +249,14 @@ class AssessmentTestController extends Controller
             'name' => trim($validated['name']),
             'aliases' => array_values(array_filter($validated['aliases'] ?? [])),
             'purpose' => trim($validated['purpose']),
+            'assesses' => ! empty($validated['assesses']) ? trim($validated['assesses']) : null,
             'procedure' => trim($validated['procedure']),
+            'steps' => array_values(array_filter(array_map('trim', $validated['steps'] ?? []))),
             'positive_finding' => trim($validated['positive_finding']),
+            'negative_finding' => ! empty($validated['negative_finding']) ? trim($validated['negative_finding']) : null,
             'interpretation_notes' => ! empty($validated['interpretation_notes']) ? trim($validated['interpretation_notes']) : null,
+            'clinical_tip' => ! empty($validated['clinical_tip']) ? trim($validated['clinical_tip']) : null,
+            'hotspots' => array_values($validated['hotspots'] ?? []),
             'disciplines' => array_values(array_filter($validated['disciplines'] ?? [])),
             'references' => ! empty($validated['references']) ? trim($validated['references']) : null,
             'video_url' => ! empty($validated['video_url']) ? trim($validated['video_url']) : null,
@@ -646,6 +691,56 @@ class AssessmentTestController extends Controller
         ]);
 
         return back()->with('success', "Demonstration video removed from '{$test->name}'.");
+    }
+
+    /**
+     * Upload or replace the guide image and/or poster for a platform assessment test.
+     */
+    public function uploadMedia(Request $request, AssessmentTest $test): RedirectResponse
+    {
+        abort_unless($test->isPlatform(), 404);
+
+        $validated = $request->validate([
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+            'poster' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:15360'],
+        ]);
+
+        if (! $request->hasFile('image') && ! $request->hasFile('poster')) {
+            return back()->withErrors(['image' => 'Please select an image or poster file to upload.']);
+        }
+
+        $disk = config('test_library.media_disk', 'public');
+        $updates = [];
+
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('test-images', $disk);
+            $updates['image_path'] = $path;
+        }
+
+        if ($request->hasFile('poster')) {
+            $posterFile = $request->file('poster');
+            $path = $posterFile->store('test-posters', $disk);
+            $updates['poster_path'] = $path;
+            if (strtolower($posterFile->getClientOriginalExtension()) === 'png') {
+                $updates['poster_png_path'] = $path;
+            }
+        }
+
+        $test->update($updates);
+
+        AuditEvent::create([
+            'user_id' => $request->user()->id,
+            'action' => 'assessment_test.media_uploaded',
+            'resource_type' => AssessmentTest::class,
+            'resource_id' => $test->id,
+            'ip_address' => $request->ip(),
+            'metadata' => [
+                'name' => $test->name,
+                'updated' => array_keys($updates),
+            ],
+        ]);
+
+        return back()->with('success', "Guide media updated for '{$test->name}'.");
     }
 
     /**

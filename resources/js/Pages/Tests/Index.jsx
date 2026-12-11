@@ -2,10 +2,11 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Head, router, usePage } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import TestVideoPlayer from '@/Components/TestVideoPlayer';
+import TestGuide, { parseTestSteps } from '@/Components/ClinicalTests/TestGuide';
 import {
     Activity, Search, Plus, Edit3, Trash2, CheckCircle2,
     Layers, Check, X, ChevronLeft, ChevronRight, AlertCircle,
-    ShieldCheck, Building2, Video, Play
+    ShieldCheck, Building2, Video, Play, BookOpen, Lightbulb
 } from 'lucide-react';
 
 const normalizeOptions = (x) => {
@@ -68,6 +69,7 @@ const renderReferencesWithLinks = (text) => {
 
 function TestCard({
     test,
+    showVideos = false,
     canManageCustom,
     onOpen,
     onEdit,
@@ -81,7 +83,7 @@ function TestCard({
     const [hovering, setHovering] = useState(false);
 
     useEffect(() => {
-        if (!test.video_url || isTouchDevice || prefersReducedMotion) return;
+        if (!showVideos || !test.video_url || isTouchDevice || prefersReducedMotion) return;
         const el = cardRef.current;
         if (!el || typeof IntersectionObserver === 'undefined') return;
 
@@ -98,10 +100,10 @@ function TestCard({
         );
         observer.observe(el);
         return () => observer.disconnect();
-    }, [test.video_url, isTouchDevice, prefersReducedMotion]);
+    }, [showVideos, test.video_url, isTouchDevice, prefersReducedMotion]);
 
     const handleMouseEnter = () => {
-        if (!test.video_url || isTouchDevice || prefersReducedMotion) return;
+        if (!showVideos || !test.video_url || isTouchDevice || prefersReducedMotion) return;
         setHovering(true);
         requestAnimationFrame(() => {
             const v = previewVideoRef.current;
@@ -113,7 +115,7 @@ function TestCard({
     };
 
     const handleMouseLeave = () => {
-        if (!test.video_url) return;
+        if (!showVideos || !test.video_url) return;
         setHovering(false);
         const v = previewVideoRef.current;
         if (v) {
@@ -136,13 +138,13 @@ function TestCard({
             }}
             tabIndex={0}
             role="button"
-            aria-label={`Open ${test.name} details${test.video_url ? ' and demonstration video' : ''}`}
+            aria-label={`Open ${test.name} details`}
             className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs hover:shadow-md hover:border-purple-300 dark:hover:border-purple-700 transition cursor-pointer flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
         >
             <div>
                 {/* 16:9 Thumbnail / Preview */}
                 <div className="relative aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                    {test.video_url ? (
+                    {showVideos && test.video_url ? (
                         <>
                             {test.poster_url ? (
                                 <img
@@ -188,16 +190,33 @@ function TestCard({
                                 {formatDuration(test.video_duration_seconds)}
                             </span>
                         </>
+                    ) : test.image_url ? (
+                        <>
+                            <img
+                                src={test.image_url}
+                                alt={test.name}
+                                width={1376}
+                                height={768}
+                                loading="lazy"
+                                className={`w-full h-full object-cover ${
+                                    prefersReducedMotion ? '' : 'transition-transform duration-500 group-hover:scale-105'
+                                }`}
+                            />
+                            <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-[#5B2EFF]/90 text-white text-[10px] font-bold inline-flex items-center gap-1 shadow-xs">
+                                <BookOpen className="w-3 h-3" />
+                                <span>Guide</span>
+                            </span>
+                        </>
                     ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/70">
                             <Activity className="w-7 h-7 opacity-60" />
-                            <span className="text-[11px] font-semibold">Video coming soon</span>
+                            <span className="text-[11px] font-semibold">Picture guide coming soon</span>
                         </div>
                     )}
 
                     {/* Region badge top-left */}
                     <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider">
-                        {test.body_region_label || test.body_region?.replace('_', ' / ') || 'Other'}
+                        {test.region || test.body_region_label || test.body_region?.replace('_', ' / ') || 'Other'}
                     </span>
                 </div>
 
@@ -242,7 +261,7 @@ function TestCard({
                     </div>
 
                     <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1">
-                        {test.purpose}
+                        {test.assesses || test.purpose}
                     </p>
                 </div>
             </div>
@@ -284,6 +303,7 @@ export default function TestsIndex({
     libraryStats = { total: 0, with_video: 0 },
     filters = { body_region: 'all', search: '', discipline: 'all', has_video: false, test: '' },
     canManageCustom = false,
+    showVideos = false,
 }) {
     const { flash } = usePage().props;
 
@@ -308,6 +328,8 @@ export default function TestsIndex({
     const [loading, setLoading] = useState(false);
 
     const [viewingTest, setViewingTest] = useState(null);
+    const [guideStep, setGuideStep] = useState(0);
+    const [guidePlaying, setGuidePlaying] = useState(true);
     const modalRef = useRef(null);
     const touchStartXRef = useRef(null);
 
@@ -368,14 +390,17 @@ export default function TestsIndex({
 
     const openTestModal = useCallback((test) => {
         setViewingTest(test);
+        setGuideStep(0);
+        setGuidePlaying(!prefersReducedMotion);
         if (typeof window !== 'undefined' && test?.slug) {
             const url = new URL(window.location.href);
             url.searchParams.set('test', test.slug);
             window.history.pushState({ testSlug: test.slug }, '', url.toString());
         }
-    }, []);
+    }, [prefersReducedMotion]);
 
     const closeTestModal = useCallback((fromPopState = false) => {
+        setGuidePlaying(false);
         setViewingTest(null);
         if (!fromPopState && typeof window !== 'undefined') {
             const url = new URL(window.location.href);
@@ -597,9 +622,10 @@ export default function TestsIndex({
                             <span>Clinical Assessment Test Library</span>
                         </h1>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                            Evidence-based orthopedic and special tests with step-by-step procedures and video demonstrations.
+                            Evidence-based orthopedic and special tests with step-by-step animated guides and clinical criteria.
                             <span className="ml-2 font-semibold text-slate-700 dark:text-slate-300">
-                                {libraryStats.total || totalCount} tests · {libraryStats.with_video || 0} with video
+                                {libraryStats.total || totalCount} tests
+                                {showVideos ? ` · ${libraryStats.with_video || 0} with video` : ''}
                             </span>
                         </p>
                     </div>
@@ -657,19 +683,21 @@ export default function TestsIndex({
                             ))}
                         </select>
 
-                        <button
-                            type="button"
-                            onClick={handleHasVideoToggle}
-                            aria-pressed={hasVideoOnly}
-                            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
-                                hasVideoOnly
-                                    ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
-                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-purple-400'
-                            }`}
-                        >
-                            <Video className="w-3.5 h-3.5" />
-                            <span>Has video</span>
-                        </button>
+                        {showVideos && (
+                            <button
+                                type="button"
+                                onClick={handleHasVideoToggle}
+                                aria-pressed={hasVideoOnly}
+                                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+                                    hasVideoOnly
+                                        ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
+                                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-purple-400'
+                                }`}
+                            >
+                                <Video className="w-3.5 h-3.5" />
+                                <span>Has video</span>
+                            </button>
+                        )}
 
                         <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 ml-auto">
                             {totalCount} {totalCount === 1 ? 'result' : 'results'}
@@ -745,6 +773,7 @@ export default function TestsIndex({
                             <TestCard
                                 key={t.id}
                                 test={t}
+                                showVideos={showVideos}
                                 canManageCustom={canManageCustom}
                                 onOpen={openTestModal}
                                 onEdit={openEditCustom}
@@ -852,24 +881,22 @@ export default function TestsIndex({
 
                         {/* Split Theater Content */}
                         <div className="flex-1 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row">
-                            {/* Left ~65%: Video */}
-                            <div className="lg:w-[65%] bg-slate-950 p-4 sm:p-5 flex flex-col justify-center shrink-0">
-                                {viewingTest.video_url ? (
-                                    <>
-                                        <TestVideoPlayer
-                                            src={viewingTest.video_url}
-                                            poster={viewingTest.poster_url}
-                                            title={viewingTest.name}
-                                        />
-                                        <p className="text-[11px] text-slate-400 mt-2">
-                                            AI-generated demonstration – for reference only.
-                                        </p>
-                                    </>
+                            {/* Left ~65%: Animated Picture Guide (or Video only if showVideos flag is enabled) */}
+                            <div className="lg:w-[65%] bg-slate-950 p-4 sm:p-5 flex flex-col justify-center shrink-0 lg:overflow-y-auto">
+                                {showVideos && viewingTest.video_url ? (
+                                    <TestVideoPlayer
+                                        src={viewingTest.video_url}
+                                        poster={viewingTest.poster_url}
+                                        title={viewingTest.name}
+                                    />
                                 ) : (
-                                    <div className="aspect-video w-full rounded-xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center gap-2 text-slate-400">
-                                        <Activity className="w-10 h-10 opacity-60" />
-                                        <p className="text-xs font-semibold">Video coming soon</p>
-                                    </div>
+                                    <TestGuide
+                                        test={viewingTest}
+                                        activeStep={guideStep}
+                                        onStepChange={setGuideStep}
+                                        isPlaying={guidePlaying}
+                                        onPlayingChange={setGuidePlaying}
+                                    />
                                 )}
                             </div>
 
@@ -900,26 +927,76 @@ export default function TestsIndex({
                                     <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                                         Purpose
                                     </h4>
-                                    <p className="leading-relaxed">{viewingTest.purpose || 'N/A'}</p>
+                                    <p className="leading-relaxed">
+                                        {viewingTest.assesses || viewingTest.purpose || 'N/A'}
+                                    </p>
                                 </div>
 
                                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-                                    <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                                    <h4 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
                                         Step-by-Step Procedure
                                     </h4>
-                                    <ol className="list-decimal list-inside space-y-1 leading-relaxed">
-                                        {parseProcedureSteps(viewingTest.procedure).map((step, i) => (
-                                            <li key={i}>{step}</li>
-                                        ))}
+                                    <ol className="space-y-1.5">
+                                        {parseTestSteps(viewingTest).map((step, i) => {
+                                            const isActive = i === guideStep;
+                                            return (
+                                                <li key={i}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setGuideStep(i);
+                                                            setGuidePlaying(false);
+                                                        }}
+                                                        className={`w-full text-left flex items-start gap-2 px-2.5 py-1.5 rounded-lg transition leading-relaxed ${
+                                                            isActive
+                                                                ? 'bg-[#EFE9FF] dark:bg-purple-950/70 text-[#1E0B3C] dark:text-white font-semibold'
+                                                                : 'hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300'
+                                                        }`}
+                                                    >
+                                                        <span
+                                                            className={`shrink-0 w-5 h-5 rounded-full text-[10px] font-bold grid place-items-center mt-0.5 ${
+                                                                isActive
+                                                                    ? 'bg-[#5B2EFF] text-white'
+                                                                    : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                                                            }`}
+                                                        >
+                                                            {i + 1}
+                                                        </span>
+                                                        <span>{step}</span>
+                                                    </button>
+                                                </li>
+                                            );
+                                        })}
                                     </ol>
                                 </div>
 
-                                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 text-emerald-900 dark:text-emerald-200">
-                                    <h4 className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider mb-1">
+                                <div className="p-3 rounded-xl bg-[#DB2777]/5 dark:bg-[#DB2777]/10 border border-[#DB2777]/25 border-l-4 border-l-[#DB2777] text-slate-800 dark:text-slate-100">
+                                    <h4 className="text-[11px] font-bold text-[#DB2777] uppercase tracking-wider mb-1">
                                         Positive Finding Criteria
                                     </h4>
                                     <p className="leading-relaxed">{viewingTest.positive_finding || 'N/A'}</p>
                                 </div>
+
+                                {viewingTest.negative_finding && (
+                                    <div className="p-3 rounded-xl bg-[#0D9488]/5 dark:bg-[#0D9488]/10 border border-[#0D9488]/25 border-l-4 border-l-[#0D9488] text-slate-800 dark:text-slate-100">
+                                        <h4 className="text-[11px] font-bold text-[#0D9488] uppercase tracking-wider mb-1">
+                                            Normal / Negative Finding
+                                        </h4>
+                                        <p className="leading-relaxed">{viewingTest.negative_finding}</p>
+                                    </div>
+                                )}
+
+                                {viewingTest.clinical_tip && (
+                                    <div className="p-3 rounded-xl border border-dashed border-[#5B2EFF]/40 bg-[#F7F4FF] dark:bg-purple-950/20 text-[#1E0B3C] dark:text-purple-100 flex items-start gap-2">
+                                        <Lightbulb className="w-4 h-4 text-[#8200db] dark:text-purple-400 shrink-0 mt-0.5" />
+                                        <div>
+                                            <h4 className="text-[11px] font-bold text-[#8200db] dark:text-purple-300 uppercase tracking-wider mb-0.5">
+                                                Clinical Tip
+                                            </h4>
+                                            <p className="leading-relaxed">{viewingTest.clinical_tip}</p>
+                                        </div>
+                                    </div>
+                                )}
 
                                 {viewingTest.interpretation_notes && (
                                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
