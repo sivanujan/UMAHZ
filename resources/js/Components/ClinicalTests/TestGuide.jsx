@@ -16,7 +16,7 @@ import './TestGuide.css';
 const STEP_DURATION_MS = 3500;
 const VOICE_ADVANCE_PAUSE_MS = 600;
 const VOICE_START_WATCHDOG_MS = 1200;
-const VOICE_STORAGE_KEY = 'umahz_test_guide_voice';
+const VOICE_STORAGE_KEY = 'umahz_test_guide_voice_v2';
 const PREFERRED_LANGS = ['en-ca', 'en-us', 'en-gb'];
 const PREFERRED_VOICE_NAMES = [
     'natural',
@@ -35,9 +35,10 @@ const isSpeechSupported = () =>
 
 const readVoicePreference = () => {
     try {
-        return window.localStorage?.getItem(VOICE_STORAGE_KEY) === 'true';
+        // Default to ON (true) unless the user explicitly turned voice off
+        return window.localStorage?.getItem(VOICE_STORAGE_KEY) !== 'false';
     } catch {
-        return false;
+        return true;
     }
 };
 
@@ -134,7 +135,6 @@ export default function TestGuide({
     const startWatchdogRef = useRef(null);
     const speakDelayTimerRef = useRef(null);
     const failedVoicesRef = useRef(new Set());
-    const voiceActivatedRef = useRef(false);
 
     const stepRef = useRef(step);
     const playingRef = useRef(playing);
@@ -367,6 +367,21 @@ export default function TestGuide({
                     utteranceRef.current = null;
                     window.__umahzActiveUtterance = null;
                     setIsSpeaking(false);
+
+                    // If blocked by browser autoplay policy (no prior click on cold deep-link),
+                    // don't blacklist the voice — just advance on normal timer
+                    if (event?.error === 'not-allowed') {
+                        if (playingRef.current && stepsRef.current.length > 1) {
+                            const nextIdx = (idx + 1) % stepsRef.current.length;
+                            advanceTimerRef.current = setTimeout(() => {
+                                if (speechTokenRef.current !== token || !playingRef.current) return;
+                                setStep(nextIdx);
+                                speakStep(nextIdx);
+                            }, STEP_DURATION_MS);
+                        }
+                        return;
+                    }
+
                     retryWithFallbackVoice();
                 };
 
@@ -447,20 +462,20 @@ export default function TestGuide({
         return () => mq.removeEventListener?.('change', onChange);
     }, [setPlaying]);
 
-    // Cancel speech when test changes or modal unmounts; if user already activated voice in this modal session, speak step 1 of the new test
+    // Auto-speak Step 1 immediately when a test opens (or changes via Prev/Next), and cancel on close/unmount
     useEffect(() => {
         stopSpeechRef.current();
         setInternalStep(0);
         setPosterOpen(false);
 
-        if (voiceActivatedRef.current && voiceEnabledRef.current && playingRef.current) {
+        if (speechSupported && voiceEnabledRef.current && playingRef.current) {
             speakStepRef.current(0);
         }
 
         return () => {
             stopSpeechRef.current();
         };
-    }, [test?.id]);
+    }, [test?.id, speechSupported]);
 
     // Cancel speech if user pauses (including clicking a step in the right panel)
     useEffect(() => {
@@ -481,23 +496,23 @@ export default function TestGuide({
         };
     }, [stopSpeech]);
 
-    // Fixed 3.5s auto-advance timer ONLY when voice is OFF (or not yet activated by user gesture)
+    // Fixed 3.5s auto-advance timer ONLY when voice is OFF (or speech is unsupported)
     useEffect(() => {
         if (!playing || prefersReducedMotion || steps.length <= 1) return;
-        if (voiceEnabled && voiceActivatedRef.current) return;
+        if (voiceEnabled && speechSupported) return;
 
         const timer = setTimeout(() => {
             setStep((s) => (s + 1) % steps.length);
         }, STEP_DURATION_MS);
         return () => clearTimeout(timer);
-    }, [step, playing, prefersReducedMotion, steps.length, setStep, voiceEnabled]);
+    }, [step, playing, prefersReducedMotion, steps.length, setStep, voiceEnabled, speechSupported]);
 
     const goPrev = useCallback(() => {
         if (steps.length === 0) return;
         stopSpeech();
         const prevIdx = (stepRef.current - 1 + steps.length) % steps.length;
         setStep(prevIdx);
-        if (playingRef.current && voiceEnabledRef.current && voiceActivatedRef.current) {
+        if (playingRef.current && voiceEnabledRef.current) {
             speakStep(prevIdx);
         }
     }, [steps.length, setStep, stopSpeech, speakStep]);
@@ -507,7 +522,7 @@ export default function TestGuide({
         stopSpeech();
         const nextIdx = (stepRef.current + 1) % steps.length;
         setStep(nextIdx);
-        if (playingRef.current && voiceEnabledRef.current && voiceActivatedRef.current) {
+        if (playingRef.current && voiceEnabledRef.current) {
             speakStep(nextIdx);
         }
     }, [steps.length, setStep, stopSpeech, speakStep]);
@@ -565,7 +580,6 @@ export default function TestGuide({
         } else {
             setPlaying(true);
             if (speechSupported && voiceEnabledRef.current) {
-                voiceActivatedRef.current = true;
                 speakStep(safeStep);
             }
         }
@@ -578,13 +592,11 @@ export default function TestGuide({
         writeVoicePreference(next);
 
         if (!next) {
-            voiceActivatedRef.current = false;
             stopSpeech();
             return;
         }
 
         if (speechSupported) {
-            voiceActivatedRef.current = true;
             if (!playingRef.current) {
                 setPlaying(true);
             }
