@@ -11,6 +11,7 @@ export default defineConfig({
         react(),
     ],
     server: {
+        host: '127.0.0.1',
         watch: {
             ignored: [
                 '**/storage/**',
@@ -25,7 +26,7 @@ export default defineConfig({
         // and connect to HMR, or the subdomain pages load blank in dev.
         // Production is unaffected — it serves built assets, not the dev server.
         cors: {
-            origin: /^https?:\/\/(?:[a-z0-9-]+\.)?(?:lvh\.me|localhost)(?::\d+)?$/,
+            origin: /^https?:\/\/(?:[a-z0-9-]+\.)?(?:lvh\.me|localhost|127\.0\.0\.1)(?::\d+)?$/,
         },
     },
 });
