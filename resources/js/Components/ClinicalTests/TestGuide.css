@@ -108,6 +108,14 @@
     animation-delay: 0.3s;
 }
 
+.umahz-sound-wave--positive span {
+    background-color: #DB2777;
+}
+
+.umahz-sound-wave--negative span {
+    background-color: #0D9488;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .umahz-ken-burns,
     .umahz-slide-up,

@@ -266,7 +266,7 @@ function TestCard({
                 </div>
             </div>
 
-            <div className="px-4 pb-3.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+            <div className="px-4 pb-3.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-1 min-w-0">
                     {normalizeList(test.disciplines).slice(0, 3).map((d, idx) => (
                         <span
@@ -332,6 +332,8 @@ export default function TestsIndex({
     const [guidePlaying, setGuidePlaying] = useState(true);
     const modalRef = useRef(null);
     const touchStartXRef = useRef(null);
+    const positiveCardRef = useRef(null);
+    const negativeCardRef = useRef(null);
 
     const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
     const [isTouchDevice, setIsTouchDevice] = useState(false);
@@ -410,6 +412,25 @@ export default function TestsIndex({
             }
         }
     }, []);
+
+    const viewingSteps = useMemo(() => parseTestSteps(viewingTest), [viewingTest]);
+    const hasPositiveFinding = Boolean(String(viewingTest?.positive_finding || viewingTest?.positive || '').trim());
+    const hasNegativeFinding = Boolean(String(viewingTest?.negative_finding || viewingTest?.negative || '').trim());
+    const positiveSlideIndex = hasPositiveFinding ? viewingSteps.length : -1;
+    const negativeSlideIndex = hasNegativeFinding
+        ? viewingSteps.length + (hasPositiveFinding ? 1 : 0)
+        : -1;
+    const isPositiveActive = positiveSlideIndex !== -1 && guideStep === positiveSlideIndex;
+    const isNegativeActive = negativeSlideIndex !== -1 && guideStep === negativeSlideIndex;
+
+    useEffect(() => {
+        if (!viewingTest) return;
+        if (isPositiveActive && positiveCardRef.current) {
+            positiveCardRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else if (isNegativeActive && negativeCardRef.current) {
+            negativeCardRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }, [viewingTest, isPositiveActive, isNegativeActive]);
 
     // Handle browser Back button to close modal
     useEffect(() => {
@@ -613,17 +634,17 @@ export default function TestsIndex({
         <AuthenticatedLayout title="Clinical Assessment Test Library">
             <Head title="Clinical Assessment Test Library" />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+            <div className="max-w-7xl mx-auto w-full min-w-0 px-0 sm:px-2 lg:px-4 py-1 sm:py-4 space-y-4 sm:space-y-5">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
-                        <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-                            <Activity className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                    <div className="min-w-0">
+                        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-start sm:items-center gap-2.5">
+                            <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5 sm:mt-0" />
                             <span>Clinical Assessment Test Library</span>
                         </h1>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                             Evidence-based orthopedic and special tests with step-by-step animated guides and clinical criteria.
-                            <span className="ml-2 font-semibold text-slate-700 dark:text-slate-300">
+                            <span className="ml-1.5 sm:ml-2 font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                                 {libraryStats.total || totalCount} tests
                                 {showVideos ? ` · ${libraryStats.with_video || 0} with video` : ''}
                             </span>
@@ -657,9 +678,9 @@ export default function TestsIndex({
                 )}
 
                 {/* Sticky Filter Bar + Horizontal Region Chips */}
-                <div className="sticky top-0 z-20 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-3 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 space-y-3">
-                    <form onSubmit={handleSearchSubmit} className="flex flex-wrap items-center gap-2.5">
-                        <div className="relative flex-1 min-w-[200px]">
+                <div className="sticky top-0 z-20 -mx-4 px-4 sm:mx-0 sm:px-4 py-3 bg-slate-50/95 dark:bg-slate-950/95 sm:rounded-2xl backdrop-blur-md border-b sm:border border-slate-200/80 dark:border-slate-800/80 space-y-3">
+                    <form onSubmit={handleSearchSubmit} className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                        <div className="relative w-full sm:w-auto sm:flex-1 sm:min-w-[220px]">
                             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
@@ -675,7 +696,7 @@ export default function TestsIndex({
                             value={selectedDiscipline}
                             onChange={(e) => handleDisciplineSelect(e.target.value)}
                             aria-label="Filter by discipline"
-                            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            className="min-w-0 max-w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
                         >
                             <option value="all">All Disciplines</option>
                             {safeDisciplines.map((d) => (
@@ -699,13 +720,13 @@ export default function TestsIndex({
                             </button>
                         )}
 
-                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 ml-auto">
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 ml-auto shrink-0">
                             {totalCount} {totalCount === 1 ? 'result' : 'results'}
                         </span>
                     </form>
 
                     {/* Horizontal Scrollable Body Region Chips */}
-                    <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="Filter by body region">
+                    <div className="w-full max-w-full flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar" role="tablist" aria-label="Filter by body region">
                         <button
                             type="button"
                             role="tab"
@@ -937,7 +958,7 @@ export default function TestsIndex({
                                         Step-by-Step Procedure
                                     </h4>
                                     <ol className="space-y-1.5">
-                                        {parseTestSteps(viewingTest).map((step, i) => {
+                                        {viewingSteps.map((step, i) => {
                                             const isActive = i === guideStep;
                                             return (
                                                 <li key={i}>
@@ -970,7 +991,14 @@ export default function TestsIndex({
                                     </ol>
                                 </div>
 
-                                <div className="p-3 rounded-xl bg-[#DB2777]/5 dark:bg-[#DB2777]/10 border border-[#DB2777]/25 border-l-4 border-l-[#DB2777] text-slate-800 dark:text-slate-100">
+                                <div
+                                    ref={positiveCardRef}
+                                    className={`p-3 rounded-xl border border-l-4 border-l-[#DB2777] text-slate-800 dark:text-slate-100 transition-all duration-300 ${
+                                        isPositiveActive
+                                            ? 'bg-[#DB2777]/15 dark:bg-[#DB2777]/25 border-[#DB2777] ring-2 ring-[#DB2777]/45 shadow-[0_0_20px_rgba(219,39,119,0.28)]'
+                                            : 'bg-[#DB2777]/5 dark:bg-[#DB2777]/10 border-[#DB2777]/25'
+                                    }`}
+                                >
                                     <h4 className="text-[11px] font-bold text-[#DB2777] uppercase tracking-wider mb-1">
                                         Positive Finding Criteria
                                     </h4>
@@ -978,7 +1006,14 @@ export default function TestsIndex({
                                 </div>
 
                                 {viewingTest.negative_finding && (
-                                    <div className="p-3 rounded-xl bg-[#0D9488]/5 dark:bg-[#0D9488]/10 border border-[#0D9488]/25 border-l-4 border-l-[#0D9488] text-slate-800 dark:text-slate-100">
+                                    <div
+                                        ref={negativeCardRef}
+                                        className={`p-3 rounded-xl border border-l-4 border-l-[#0D9488] text-slate-800 dark:text-slate-100 transition-all duration-300 ${
+                                            isNegativeActive
+                                                ? 'bg-[#0D9488]/15 dark:bg-[#0D9488]/25 border-[#0D9488] ring-2 ring-[#0D9488]/45 shadow-[0_0_20px_rgba(13,148,136,0.28)]'
+                                                : 'bg-[#0D9488]/5 dark:bg-[#0D9488]/10 border-[#0D9488]/25'
+                                        }`}
+                                    >
                                         <h4 className="text-[11px] font-bold text-[#0D9488] uppercase tracking-wider mb-1">
                                             Normal / Negative Finding
                                         </h4>
