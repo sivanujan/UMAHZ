@@ -14,6 +14,7 @@ import {
 import './TestGuide.css';
 
 const STEP_DURATION_MS = 3500;
+const FINDING_DURATION_MS = 5000;
 const VOICE_ADVANCE_PAUSE_MS = 600;
 const VOICE_START_WATCHDOG_MS = 1200;
 const VOICE_STORAGE_KEY = 'umahz_test_guide_voice_v2';
@@ -54,13 +55,23 @@ const writeVoicePreference = (enabled) => {
 /**
  * Resolve pre-generated neural MP3 URL for UMAHZ library tests, or null for custom clinic tests.
  */
-const getPreGeneratedAudioUrl = (test, stepIndex) => {
+const getPreGeneratedAudioUrl = (test, slideOrStepIndex) => {
     if (!test) return null;
     const rawImage = String(test.image_path || test.image_url || '');
     const match = rawImage.match(/test\/umahz-clinical-tests\/images\/\d+-([a-z0-9-]+)\.(?:webp|jpg|png)/i);
     const slug = match ? match[1].toLowerCase() : (rawImage.includes('umahz-clinical-tests') && test.slug ? test.slug : null);
     if (!slug) return null;
-    return `${AUDIO_BASE_PATH}/${slug}/step-${stepIndex + 1}.mp3`;
+    if (typeof slideOrStepIndex === 'number') {
+        return `${AUDIO_BASE_PATH}/${slug}/step-${slideOrStepIndex + 1}.mp3`;
+    }
+    if (!slideOrStepIndex) return null;
+    if (slideOrStepIndex.kind === 'positive') {
+        return `${AUDIO_BASE_PATH}/${slug}/positive.mp3`;
+    }
+    if (slideOrStepIndex.kind === 'negative') {
+        return `${AUDIO_BASE_PATH}/${slug}/negative.mp3`;
+    }
+    return `${AUDIO_BASE_PATH}/${slug}/step-${slideOrStepIndex.stepIndex + 1}.mp3`;
 };
 
 const pickEnglishVoice = (voices, excludedVoiceUris = new Set(), requireLocal = false) => {
@@ -121,6 +132,30 @@ export default function TestGuide({
     className = '',
 }) {
     const steps = useMemo(() => parseTestSteps(test), [test]);
+    const slides = useMemo(() => {
+        const items = steps.map((text, idx) => ({
+            kind: 'step',
+            stepIndex: idx,
+            text,
+        }));
+        const positive = String(test?.positive_finding || test?.positive || '').trim();
+        const negative = String(test?.negative_finding || test?.negative || '').trim();
+        if (positive) {
+            items.push({
+                kind: 'positive',
+                text: positive,
+                speakText: `Positive test: ${positive}`,
+            });
+        }
+        if (negative) {
+            items.push({
+                kind: 'negative',
+                text: negative,
+                speakText: `Normal finding: ${negative}`,
+            });
+        }
+        return items;
+    }, [steps, test?.positive_finding, test?.positive, test?.negative_finding, test?.negative]);
     const hotspots = useMemo(
         () => (Array.isArray(test?.hotspots) ? test.hotspots : []),
         [test?.hotspots]
@@ -155,14 +190,14 @@ export default function TestGuide({
     const playingRef = useRef(playing);
     const voiceEnabledRef = useRef(voiceEnabled);
     const voicesRef = useRef(voices);
-    const stepsRef = useRef(steps);
+    const slidesRef = useRef(slides);
     const testRef = useRef(test);
 
     stepRef.current = step;
     playingRef.current = playing;
     voiceEnabledRef.current = voiceEnabled;
     voicesRef.current = voices;
-    stepsRef.current = steps;
+    slidesRef.current = slides;
     testRef.current = test;
 
     const setStep = useCallback(
@@ -272,13 +307,15 @@ export default function TestGuide({
         (stepIndex, options = {}) => {
             const { forceWebSpeech = false, forceLocal = false, useDefaultVoice = false } = options;
             const currentTest = testRef.current;
-            const currentSteps = stepsRef.current;
+            const currentSlides = slidesRef.current;
 
-            if (!currentTest || currentSteps.length === 0) return;
+            if (!currentTest || currentSlides.length === 0) return;
 
-            const idx = ((stepIndex % currentSteps.length) + currentSteps.length) % currentSteps.length;
-            const stepText = currentSteps[idx];
-            if (!stepText) return;
+            const idx = ((stepIndex % currentSlides.length) + currentSlides.length) % currentSlides.length;
+            const slide = currentSlides[idx];
+            if (!slide || !slide.text) return;
+
+            const fallbackDelayMs = slide.kind !== 'step' ? FINDING_DURATION_MS : STEP_DURATION_MS;
 
             // Helper to advance after clip/utterance completes
             const scheduleNextStep = (token, delayMs = VOICE_ADVANCE_PAUSE_MS) => {
@@ -289,9 +326,9 @@ export default function TestGuide({
                 if (
                     playingRef.current &&
                     voiceEnabledRef.current &&
-                    stepsRef.current.length > 1
+                    slidesRef.current.length > 1
                 ) {
-                    const nextIdx = (idx + 1) % stepsRef.current.length;
+                    const nextIdx = (idx + 1) % slidesRef.current.length;
                     advanceTimerRef.current = setTimeout(() => {
                         if (
                             speechTokenRef.current !== token ||
@@ -307,7 +344,7 @@ export default function TestGuide({
             };
 
             // 1. Try pre-generated Neural MP3 first (unless explicitly falling back to Web Speech)
-            const mp3Url = !forceWebSpeech ? getPreGeneratedAudioUrl(currentTest, idx) : null;
+            const mp3Url = !forceWebSpeech ? getPreGeneratedAudioUrl(currentTest, slide) : null;
             if (mp3Url && typeof window !== 'undefined' && !failedAudioUrlsRef.current.has(mp3Url)) {
                 stopSpeech();
                 const token = ++speechTokenRef.current;
@@ -321,12 +358,12 @@ export default function TestGuide({
                         if (speechTokenRef.current !== token) return;
                         setIsSpeaking(true);
 
-                        // Warm browser cache for the next step's MP3 so transition is instant
-                        if (stepsRef.current.length > 1) {
-                            const nextUrl = getPreGeneratedAudioUrl(
-                                currentTest,
-                                (idx + 1) % stepsRef.current.length
-                            );
+                        // Warm browser cache for the next slide's MP3 so transition is instant
+                        if (slidesRef.current.length > 1) {
+                            const nextSlide = slidesRef.current[(idx + 1) % slidesRef.current.length];
+                            const nextUrl = nextSlide
+                                ? getPreGeneratedAudioUrl(currentTest, nextSlide)
+                                : null;
                             if (nextUrl) {
                                 const prefetch = new window.Audio();
                                 prefetch.preload = 'auto';
@@ -349,7 +386,7 @@ export default function TestGuide({
                         if (speechSupported) {
                             speakStep(idx, { forceWebSpeech: true });
                         } else {
-                            scheduleNextStep(token, STEP_DURATION_MS);
+                            scheduleNextStep(token, fallbackDelayMs);
                         }
                     };
 
@@ -362,7 +399,7 @@ export default function TestGuide({
 
                             // Browser blocked autoplay on cold deep-link open with no user click yet
                             if (err?.name === 'NotAllowedError') {
-                                scheduleNextStep(token, STEP_DURATION_MS);
+                                scheduleNextStep(token, fallbackDelayMs);
                                 return;
                             }
 
@@ -370,7 +407,7 @@ export default function TestGuide({
                             if (speechSupported) {
                                 speakStep(idx, { forceWebSpeech: true });
                             } else {
-                                scheduleNextStep(token, STEP_DURATION_MS);
+                                scheduleNextStep(token, fallbackDelayMs);
                             }
                         });
                     }
@@ -380,7 +417,7 @@ export default function TestGuide({
                 }
             }
 
-            // 2. Fallback: Browser Web Speech API (for custom clinic tests without pre-generated MP3s)
+            // 2. Fallback / Finding Slides: Browser Web Speech API
             if (!speechSupported) return;
 
             const synth = window.speechSynthesis;
@@ -388,8 +425,10 @@ export default function TestGuide({
 
             stopSpeech();
 
-            const prefix = idx === 0 ? `${currentTest.name}. Step 1.` : `Step ${idx + 1}.`;
-            const fullText = `${prefix} ${stepText}`;
+            const fullText =
+                slide.kind === 'step'
+                    ? `${slide.stepIndex === 0 ? `${currentTest.name}. Step 1.` : `Step ${slide.stepIndex + 1}.`} ${slide.text}`
+                    : slide.speakText;
             const token = ++speechTokenRef.current;
 
             let availableVoices = voicesRef.current;
@@ -431,7 +470,7 @@ export default function TestGuide({
                     } else if (!useDefaultVoice) {
                         speakStep(idx, { forceWebSpeech: true, useDefaultVoice: true });
                     } else {
-                        scheduleNextStep(token, STEP_DURATION_MS);
+                        scheduleNextStep(token, fallbackDelayMs);
                     }
                 };
 
@@ -463,7 +502,7 @@ export default function TestGuide({
                     setIsSpeaking(false);
 
                     if (event?.error === 'not-allowed') {
-                        scheduleNextStep(token, STEP_DURATION_MS);
+                        scheduleNextStep(token, fallbackDelayMs);
                         return;
                     }
 
@@ -576,36 +615,44 @@ export default function TestGuide({
         };
     }, [stopSpeech]);
 
-    // Fixed 3.5s auto-advance timer ONLY when voice is OFF (or narration is unavailable)
+    const safeStep = slides.length > 0 ? ((step % slides.length) + slides.length) % slides.length : 0;
+    const activeSlide = slides[safeStep] || null;
+
+    // Fixed auto-advance timer (3.5s for steps, 5s for findings) ONLY when voice is OFF (or narration is unavailable)
     useEffect(() => {
-        if (!playing || prefersReducedMotion || steps.length <= 1) return;
+        if (!playing || prefersReducedMotion || slides.length <= 1) return;
         if (voiceEnabled && canNarrate) return;
 
+        const duration =
+            activeSlide && activeSlide.kind !== 'step'
+                ? FINDING_DURATION_MS
+                : STEP_DURATION_MS;
+
         const timer = setTimeout(() => {
-            setStep((s) => (s + 1) % steps.length);
-        }, STEP_DURATION_MS);
+            setStep((s) => (s + 1) % slides.length);
+        }, duration);
         return () => clearTimeout(timer);
-    }, [step, playing, prefersReducedMotion, steps.length, setStep, voiceEnabled, canNarrate]);
+    }, [safeStep, activeSlide, playing, prefersReducedMotion, slides.length, setStep, voiceEnabled, canNarrate]);
 
     const goPrev = useCallback(() => {
-        if (steps.length === 0) return;
+        if (slides.length === 0) return;
         stopSpeech();
-        const prevIdx = (stepRef.current - 1 + steps.length) % steps.length;
+        const prevIdx = (stepRef.current - 1 + slides.length) % slides.length;
         setStep(prevIdx);
         if (playingRef.current && voiceEnabledRef.current) {
             speakStep(prevIdx);
         }
-    }, [steps.length, setStep, stopSpeech, speakStep]);
+    }, [slides.length, setStep, stopSpeech, speakStep]);
 
     const goNext = useCallback(() => {
-        if (steps.length === 0) return;
+        if (slides.length === 0) return;
         stopSpeech();
-        const nextIdx = (stepRef.current + 1) % steps.length;
+        const nextIdx = (stepRef.current + 1) % slides.length;
         setStep(nextIdx);
         if (playingRef.current && voiceEnabledRef.current) {
             speakStep(nextIdx);
         }
-    }, [steps.length, setStep, stopSpeech, speakStep]);
+    }, [slides.length, setStep, stopSpeech, speakStep]);
 
     // Left / Right arrow keys change steps while guide is open
     useEffect(() => {
@@ -650,8 +697,10 @@ export default function TestGuide({
         test.poster_png_url ||
         (test.poster_png_path ? `/${test.poster_png_path.replace(/^\/+/, '')}` : null);
 
-    const safeStep = steps.length > 0 ? step % steps.length : 0;
-    const activeHotspots = hotspots.filter((h) => Number(h?.step) === safeStep + 1);
+    const activeHotspots =
+        activeSlide?.kind === 'step'
+            ? hotspots.filter((h) => Number(h?.step) === activeSlide.stepIndex + 1)
+            : [];
 
     const handlePlayPauseClick = () => {
         if (playing) {
@@ -768,21 +817,43 @@ export default function TestGuide({
                     );
                 })}
 
-                {/* Slide-up Step Caption */}
-                {steps.length > 0 && (
+                {/* Slide-up Step / Finding Caption */}
+                {activeSlide && (
                     <div
                         key={prefersReducedMotion ? 'caption-static' : `caption-${test.id}-${safeStep}`}
                         aria-live="polite"
-                        className={`absolute left-2.5 right-2.5 bottom-2.5 sm:left-4 sm:right-4 sm:bottom-4 bg-white/95 backdrop-blur-sm rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 flex items-center gap-2.5 sm:gap-3 shadow-lg border border-[#5B2EFF]/20 ${
-                            prefersReducedMotion ? '' : 'umahz-slide-up'
-                        }`}
+                        className={`absolute left-2.5 right-2.5 bottom-2.5 sm:left-4 sm:right-4 sm:bottom-4 bg-white/95 backdrop-blur-sm rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 flex items-center gap-2.5 sm:gap-3 shadow-lg border ${
+                            activeSlide.kind === 'positive'
+                                ? 'border-[#DB2777]/35'
+                                : activeSlide.kind === 'negative'
+                                  ? 'border-[#0D9488]/35'
+                                  : 'border-[#5B2EFF]/20'
+                        } ${prefersReducedMotion ? '' : 'umahz-slide-up'}`}
                     >
-                        <span className="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#5B2EFF] text-white font-bold text-xs sm:text-sm grid place-items-center shadow-xs">
-                            {safeStep + 1}
+                        <span
+                            className={`shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full text-white font-bold text-xs sm:text-sm grid place-items-center shadow-xs ${
+                                activeSlide.kind === 'positive'
+                                    ? 'bg-[#DB2777]'
+                                    : activeSlide.kind === 'negative'
+                                      ? 'bg-[#0D9488]'
+                                      : 'bg-[#5B2EFF]'
+                            }`}
+                        >
+                            {activeSlide.kind === 'positive'
+                                ? '+'
+                                : activeSlide.kind === 'negative'
+                                  ? '✓'
+                                  : activeSlide.stepIndex + 1}
                         </span>
                         {isSpeaking && (
                             <span
-                                className="umahz-sound-wave shrink-0 inline-flex items-end gap-[2px] h-3.5"
+                                className={`umahz-sound-wave shrink-0 inline-flex items-end gap-[2px] h-3.5 ${
+                                    activeSlide.kind === 'positive'
+                                        ? 'umahz-sound-wave--positive'
+                                        : activeSlide.kind === 'negative'
+                                          ? 'umahz-sound-wave--negative'
+                                          : ''
+                                }`}
                                 aria-hidden="true"
                             >
                                 <span />
@@ -791,7 +862,13 @@ export default function TestGuide({
                             </span>
                         )}
                         <p className="text-xs sm:text-sm font-medium text-[#1E0B3C] leading-snug">
-                            {steps[safeStep]}
+                            {activeSlide.kind === 'positive' && (
+                                <span className="font-bold text-[#DB2777]">Positive test: </span>
+                            )}
+                            {activeSlide.kind === 'negative' && (
+                                <span className="font-bold text-[#0D9488]">Normal finding: </span>
+                            )}
+                            {activeSlide.text}
                         </p>
                     </div>
                 )}
@@ -799,8 +876,8 @@ export default function TestGuide({
 
             {/* Dark-theme Playback Controls + Voice Toggle + Poster Actions */}
             <div className="flex flex-wrap items-center justify-between gap-2.5">
-                {steps.length > 0 && (
-                    <div className="flex items-center gap-2">
+                {slides.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 min-w-0">
                         <button
                             type="button"
                             onClick={goPrev}
@@ -810,7 +887,7 @@ export default function TestGuide({
                             <ChevronLeft className="w-4 h-4" />
                         </button>
 
-                        {steps.length > 1 && (
+                        {slides.length > 1 && (
                             <button
                                 type="button"
                                 onClick={handlePlayPauseClick}
@@ -849,27 +926,60 @@ export default function TestGuide({
                             <ChevronRight className="w-4 h-4" />
                         </button>
 
-                        {/* Progress Dots */}
+                        {/* Progress Dots (Steps + Positive + Normal) */}
                         <div className="flex items-center gap-1.5 ml-1" role="tablist" aria-label="Step progress">
-                            {steps.map((_, i) => (
-                                <button
-                                    key={i}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={i === safeStep}
-                                    aria-label={`Go to step ${i + 1}`}
-                                    onClick={() => {
-                                        stopSpeech();
-                                        setStep(i);
-                                        setPlaying(false);
-                                    }}
-                                    className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B2EFF] ${
-                                        i === safeStep
-                                            ? 'w-6 bg-[#5B2EFF]'
-                                            : 'w-2 bg-slate-700 hover:bg-slate-500'
-                                    }`}
-                                />
-                            ))}
+                            {slides.map((slideItem, i) => {
+                                const isActive = i === safeStep;
+                                const isPositive = slideItem.kind === 'positive';
+                                const isNegative = slideItem.kind === 'negative';
+
+                                const dotLabel = isPositive
+                                    ? 'Go to positive finding'
+                                    : isNegative
+                                      ? 'Go to normal finding'
+                                      : `Go to step ${i + 1}`;
+
+                                const dotClass = isPositive
+                                    ? isActive
+                                        ? 'w-6 bg-[#DB2777]'
+                                        : 'w-2 bg-[#DB2777]/45 hover:bg-[#DB2777]/80'
+                                    : isNegative
+                                      ? isActive
+                                          ? 'w-6 bg-[#0D9488]'
+                                          : 'w-2 bg-[#0D9488]/45 hover:bg-[#0D9488]/80'
+                                      : isActive
+                                        ? 'w-6 bg-[#5B2EFF]'
+                                        : 'w-2 bg-slate-700 hover:bg-slate-500';
+
+                                const focusRingClass = isPositive
+                                    ? 'focus-visible:ring-[#DB2777]'
+                                    : isNegative
+                                      ? 'focus-visible:ring-[#0D9488]'
+                                      : 'focus-visible:ring-[#5B2EFF]';
+
+                                return (
+                                    <button
+                                        key={isPositive ? 'positive' : isNegative ? 'negative' : `step-${i}`}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={isActive}
+                                        aria-label={dotLabel}
+                                        title={
+                                            isPositive
+                                                ? 'Positive test'
+                                                : isNegative
+                                                  ? 'Normal finding'
+                                                  : `Step ${i + 1}`
+                                        }
+                                        onClick={() => {
+                                            stopSpeech();
+                                            setStep(i);
+                                            setPlaying(false);
+                                        }}
+                                        className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 ${focusRingClass} ${dotClass}`}
+                                    />
+                                );
+                            })}
                         </div>
                     </div>
                 )}
