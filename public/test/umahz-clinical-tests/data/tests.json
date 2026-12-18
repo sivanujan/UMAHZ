@@ -746,10 +746,10 @@
     "region": "Cervical Spine",
     "assesses": "Ulnar nerve tension / cervical radiculopathy",
     "steps": [
-      "Patient lies supine. Press down on the top of the shoulder (shoulder depression) and keep it down.",
+      "Patient lies supine. Stand at the side of the table, below the shoulder, and press down on the top of the shoulder (shoulder depression).",
       "Abduct the shoulder to about 90° and rotate it outward.",
       "Fully bend the elbow and supinate the forearm, bringing the palm up beside the ear.",
-      "Extend the wrist and fingers. Then ask the patient to side-bend the neck away from the tested side."
+      "With your other hand, extend the patient's wrist and fingers. Then ask the patient to side-bend the neck away from the tested side."
     ],
     "positive": "Reproduction of the patient's arm symptoms (often along the inner forearm into the ring and little fingers), or symptoms that change with neck side-bending.",
     "negative": "Only a mild stretch at the inner elbow or forearm, equal on both sides, with no change from neck movement.",
