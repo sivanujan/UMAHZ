@@ -325,7 +325,7 @@ function TopNavShell({ children, title }) {
 
     return (
         <div
-            className={`umahz-app min-h-screen antialiased transition-colors duration-300 relative ${isDark ? 'dark' : ''}`}
+            className={`umahz-app min-h-screen w-full max-w-full overflow-x-clip isolate antialiased transition-colors duration-300 relative ${isDark ? 'dark' : ''}`}
             style={{
                 caretColor: 'transparent',
                 color: 'var(--umahz-text-primary)',
@@ -380,13 +380,13 @@ function TopNavShell({ children, title }) {
                     borderBottom: isDark ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(139,124,246,0.14)',
                 }}
             >
-                <div className="py-3.5 sm:py-4">
-                    <div className="flex items-center justify-between min-h-[48px] gap-4 sm:gap-6">
+                <div className="py-3 sm:py-4">
+                    <div className="flex items-center justify-between min-h-[44px] sm:min-h-[48px] gap-2 sm:gap-4 lg:gap-6">
                         {/* ── LEFT ZONE: Logo + Clinic Identity + Subtle Status Pill ── */}
-                        <div className="flex items-center gap-3 shrink-0 min-w-0">
+                        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 xl:flex-initial">
                             <Link
                                 href="/app/dashboard"
-                                className="flex items-center gap-3 group"
+                                className="flex items-center gap-2 sm:gap-3 group min-w-0"
                                 style={{ caretColor: 'transparent' }}
                             >
                                 <div className="relative flex items-center justify-center shrink-0">
@@ -401,7 +401,7 @@ function TopNavShell({ children, title }) {
                                     />
                                 </div>
                                 <div className="min-w-0">
-                                    <div className="flex items-center gap-1.5 min-w-0">
+                                    <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
                                         <span className="font-bold text-sm sm:text-base tracking-normal text-slate-900 dark:text-white shrink-0">
                                             UMAHZ
                                         </span>
@@ -411,9 +411,10 @@ function TopNavShell({ children, title }) {
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-1.5 mt-0.5">
-                                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 leading-4">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                            Active {app?.isLocal ? '· Scoped' : ''}
+                                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 leading-4 whitespace-nowrap">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                                            <span>Active</span>
+                                            {app?.isLocal && <span className="hidden sm:inline">· Scoped</span>}
                                         </span>
                                     </div>
                                 </div>
@@ -541,7 +542,7 @@ function TopNavShell({ children, title }) {
                         </nav>
 
                         {/* ── RIGHT ZONE: Evenly-spaced Rounded Icon Buttons (~40px) + Profile Pill ── */}
-                        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                        <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 shrink-0">
                             {/* 1. Compact Rounded Search Button/Pill */}
                             <button
                                 type="button"
@@ -551,7 +552,7 @@ function TopNavShell({ children, title }) {
                                     caretColor: 'transparent',
                                     backdropFilter: 'blur(12px)',
                                 }}
-                                className="h-10 px-3 sm:px-3.5 rounded-full border flex items-center gap-2 text-xs transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/[0.16] shadow-[0_1px_3px_rgba(0,0,0,0.03)] text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white group"
+                                className="w-9 h-9 sm:w-10 sm:h-10 md:w-auto md:px-3.5 rounded-full border flex items-center justify-center gap-2 text-xs transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/[0.16] shadow-[0_1px_3px_rgba(0,0,0,0.03)] text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white group"
                             >
                                 <Search className="w-4 h-4 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors shrink-0" />
                                 <span className="font-medium text-xs hidden md:inline">Search…</span>
@@ -560,7 +561,7 @@ function TopNavShell({ children, title }) {
                                 </kbd>
                             </button>
 
-                            {/* 2. Calendar Icon Button (~40px Rounded Circle) */}
+                            {/* 2. Calendar Icon Button (~40px Rounded Circle; accessible via top drawer CTA on mobile) */}
                             <Link
                                 href="/app/calendar"
                                 title="Calendar & Appointments"
@@ -569,7 +570,7 @@ function TopNavShell({ children, title }) {
                                     caretColor: 'transparent',
                                     backdropFilter: 'blur(12px)',
                                 }}
-                                className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/[0.16] shadow-[0_1px_3px_rgba(0,0,0,0.03)] text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                                className="hidden sm:flex w-10 h-10 rounded-full border items-center justify-center transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/[0.16] shadow-[0_1px_3px_rgba(0,0,0,0.03)] text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                             >
                                 <Calendar className="w-4 h-4" />
                             </Link>
@@ -589,7 +590,7 @@ function TopNavShell({ children, title }) {
                                         caretColor: 'transparent',
                                         backdropFilter: 'blur(12px)',
                                     }}
-                                    className="relative w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/[0.16] shadow-[0_1px_3px_rgba(0,0,0,0.03)] text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                                    className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/[0.16] shadow-[0_1px_3px_rgba(0,0,0,0.03)] text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                                 >
                                     <Bell className="w-4 h-4" />
                                     {unreadCount > 0 && (
@@ -601,7 +602,7 @@ function TopNavShell({ children, title }) {
 
                                 {notificationsOpen && (
                                     <div
-                                        className="absolute right-0 top-full mt-2.5 w-80 sm:w-96 rounded-2xl border p-3.5 z-50 animate-in fade-in duration-150 shadow-2xl"
+                                        className="fixed left-3 right-3 top-[68px] sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-96 rounded-2xl border p-3.5 z-50 animate-in fade-in duration-150 shadow-2xl"
                                         style={{
                                             background: isDark ? 'rgba(15,23,42,0.96)' : 'rgba(255,255,255,0.98)',
                                             backdropFilter: 'blur(24px)',
@@ -798,7 +799,7 @@ function TopNavShell({ children, title }) {
                                         caretColor: 'transparent',
                                         backdropFilter: 'blur(12px)',
                                     }}
-                                    className="h-10 p-1 pl-1.5 pr-3 rounded-full border flex items-center gap-2.5 transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/[0.16] shadow-[0_1px_3px_rgba(0,0,0,0.03)] cursor-pointer group"
+                                    className="h-9 sm:h-10 p-1 pl-1 pr-2 sm:pl-1.5 sm:pr-3 rounded-full border flex items-center gap-1.5 sm:gap-2.5 transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/[0.16] shadow-[0_1px_3px_rgba(0,0,0,0.03)] cursor-pointer group"
                                 >
                                     <div className="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-2xs shrink-0">
                                         {getAvatarInitial(user?.name, 'U')}
@@ -811,7 +812,7 @@ function TopNavShell({ children, title }) {
 
                                 {userDropdownOpen && (
                                     <div
-                                        className="absolute right-0 top-full mt-2.5 w-64 rounded-2xl border p-2 z-50 animate-in fade-in duration-150"
+                                        className="absolute right-0 top-full mt-2.5 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl border p-2 z-50 animate-in fade-in duration-150"
                                         style={{
                                             background: isDark ? 'rgba(15,23,42,0.95)' : 'rgba(255,255,255,0.96)',
                                             backdropFilter: 'blur(20px)',
@@ -887,7 +888,7 @@ function TopNavShell({ children, title }) {
                                     caretColor: 'transparent',
                                     backdropFilter: 'blur(12px)',
                                 }}
-                                className="w-10 h-10 rounded-full border xl:hidden flex items-center justify-center transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-300"
+                                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border xl:hidden flex items-center justify-center transition-all duration-200 bg-white/70 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-300"
                                 aria-label="Toggle navigation menu"
                             >
                                 {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -1287,7 +1288,7 @@ function TopNavShell({ children, title }) {
             )}
 
             {/* ── MAIN CONTENT AREA inside shell ─────────────────────── */}
-            <main className="px-5 sm:px-7 py-6 sm:py-8" style={{ background: 'transparent' }}>
+            <main className="px-0 sm:px-5 lg:px-7 py-4 sm:py-8 min-w-0" style={{ background: 'transparent' }}>
                 {children}
             </main>
 

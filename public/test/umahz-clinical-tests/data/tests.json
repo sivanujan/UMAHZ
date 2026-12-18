@@ -186,8 +186,8 @@
     "region": "Ankle & Foot",
     "assesses": "Plantar fasciitis",
     "steps": [
-      "Patient sits or stands (weight-bearing version) with the foot relaxed.",
-      "Stabilise the heel and ankle with one hand.",
+      "Patient stands on the table with weight evenly on both feet (weight-bearing version).",
+      "Stabilise the ankle and midfoot with one hand.",
       "Hold the big toe with the other hand.",
       "Slowly bend the big toe upward (dorsiflexion) to its end range and hold."
     ],
@@ -400,6 +400,26 @@
     "image_jpg": "images/20-thomas-test.jpg"
   },
   {
+    "id": 21,
+    "slug": "trendelenburg-test",
+    "name": "Trendelenburg Test",
+    "region": "Hip",
+    "assesses": "Hip abductor (gluteus medius) weakness",
+    "steps": [
+      "Patient stands upright, weight on both feet. Stand behind the patient to observe.",
+      "Look at the level of both hip bones (iliac crests) and the trunk.",
+      "Ask the patient to stand on the tested leg and bend the other knee to lift that foot off the floor.",
+      "Patient holds for about 30 seconds while you watch, without touching, whether the pelvis stays level."
+    ],
+    "positive": "The pelvis drops on the side of the LIFTED leg (or the patient leans the trunk over the standing leg). Suggests weakness of the hip abductors (gluteus medius) on the STANDING leg.",
+    "negative": "The pelvis stays level, or rises slightly on the lifted side, for 30 seconds.",
+    "tip": "This is an active test: the patient does it on their own. Watch for trunk lean, which can hide a pelvic drop. Test both sides.",
+    "poster": "posters-webp/21-trendelenburg-test.webp",
+    "poster_png": "posters/21-trendelenburg-test.png",
+    "image": "images/21-trendelenburg-test.webp",
+    "image_jpg": "images/21-trendelenburg-test.jpg"
+  },
+  {
     "id": 22,
     "slug": "ober-test",
     "name": "Ober Test",
@@ -518,5 +538,225 @@
     "poster_png": "posters/27-mills-test.png",
     "image": "images/27-mills-test.webp",
     "image_jpg": "images/27-mills-test.jpg"
+  },
+  {
+    "id": 28,
+    "slug": "golfers-elbow-test",
+    "name": "Golfer's Elbow Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Medial epicondylalgia (golfer's elbow)",
+    "steps": [
+      "Patient stands or sits with the elbow slightly bent and the palm facing up.",
+      "Place your fingers on the medial epicondyle (inner bony point of the elbow).",
+      "With your other hand on the patient's palm, ask the patient to curl the wrist up (wrist flexion) against your resistance.",
+      "Alternative passive version: fully straighten the elbow while stretching the wrist and fingers back."
+    ],
+    "positive": "Pain at the medial epicondyle (inner elbow) during resisted wrist flexion or the passive stretch. Suggests medial epicondylalgia (golfer's elbow).",
+    "negative": "No inner elbow pain; full strength without pain.",
+    "tip": "Compare both sides. Check for ulnar nerve symptoms (tingling in the little finger), which can occur with medial elbow pain.",
+    "poster": "posters-webp/28-golfers-elbow-test.webp",
+    "poster_png": "posters/28-golfers-elbow-test.png",
+    "image": "images/28-golfers-elbow-test.webp",
+    "image_jpg": "images/28-golfers-elbow-test.jpg"
+  },
+  {
+    "id": 29,
+    "slug": "phalens-test",
+    "name": "Phalen's Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Carpal tunnel syndrome (median nerve at the wrist)",
+    "steps": [
+      "Patient sits upright with the forearms raised horizontally in front of the chest.",
+      "Patient bends both wrists fully down (wrist flexion).",
+      "Patient presses the backs of both hands together, fingers pointing down.",
+      "Hold the position for up to 60 seconds and ask about any tingling or numbness."
+    ],
+    "positive": "Tingling or numbness in the thumb, index, middle and half of the ring finger within 60 seconds. Suggests carpal tunnel syndrome.",
+    "negative": "No tingling or numbness after 60 seconds; only a mild stretch at the back of the wrists.",
+    "tip": "Note how many seconds it takes for symptoms to start. Combine with Tinel's sign at the wrist for a stronger picture.",
+    "poster": "posters-webp/29-phalens-test.webp",
+    "poster_png": "posters/29-phalens-test.png",
+    "image": "images/29-phalens-test.webp",
+    "image_jpg": "images/29-phalens-test.jpg"
+  },
+  {
+    "id": 30,
+    "slug": "tinels-test-wrist",
+    "name": "Tinel's Test (Wrist)",
+    "region": "Elbow & Wrist",
+    "assesses": "Carpal tunnel syndrome (median nerve at the wrist)",
+    "steps": [
+      "Patient sits with the forearm resting on the table, palm facing up and relaxed.",
+      "Find the centre of the wrist crease on the palm side (over the carpal tunnel).",
+      "Tap firmly over this point 4–6 times with your index and middle fingertips.",
+      "Ask the patient what they feel in the hand and fingers."
+    ],
+    "positive": "Tingling or pins and needles spreading into the thumb, index, middle or half of the ring finger. Suggests median nerve irritation (carpal tunnel syndrome).",
+    "negative": "Only local pressure at the tap point, with no tingling into the fingers.",
+    "tip": "Compare with the other wrist. Combine with Phalen's test: two positive tests make carpal tunnel syndrome more likely.",
+    "poster": "posters-webp/30-tinels-test-wrist.webp",
+    "poster_png": "posters/30-tinels-test-wrist.png",
+    "image": "images/30-tinels-test-wrist.webp",
+    "image_jpg": "images/30-tinels-test-wrist.jpg"
+  },
+  {
+    "id": 31,
+    "slug": "finkelstein-test",
+    "name": "Finkelstein Test",
+    "region": "Elbow & Wrist",
+    "assesses": "De Quervain's tenosynovitis (thumb-side wrist tendons)",
+    "steps": [
+      "Patient sits or stands with the forearm resting on the table edge, thumb side up.",
+      "Patient folds the thumb into the palm and closes the fingers over it to make a fist.",
+      "Place your hand over the patient's hand and passively bend the fist down toward the little-finger side (ulnar deviation).",
+      "Hold briefly and ask about pain on the thumb side of the wrist."
+    ],
+    "positive": "Sharp pain over the thumb side of the wrist (radial styloid). Suggests De Quervain's tenosynovitis.",
+    "negative": "No pain, or only a mild stretch equal to the other side.",
+    "tip": "This is a passive test: the practitioner moves the wrist. It is often mildly uncomfortable even in healthy people, so compare with the other wrist and look for sharp, localised pain.",
+    "poster": "posters-webp/31-finkelstein-test.webp",
+    "poster_png": "posters/31-finkelstein-test.png",
+    "image": "images/31-finkelstein-test.webp",
+    "image_jpg": "images/31-finkelstein-test.jpg"
+  },
+  {
+    "id": 32,
+    "slug": "frozen-shoulder-test",
+    "name": "Frozen Shoulder Test (Passive External Rotation)",
+    "region": "Shoulder",
+    "assesses": "Adhesive capsulitis (frozen shoulder)",
+    "steps": [
+      "Patient lies supine with the upper arm by the side and the elbow bent to 90°.",
+      "Stabilise the front of the shoulder with one hand.",
+      "Hold the forearm near the wrist and slowly rotate it outward (passive external rotation).",
+      "Note the range and the end feel, and compare with the other shoulder."
+    ],
+    "positive": "Clearly reduced external rotation (often less than half of the other side) with a firm, stiff end feel. Suggests frozen shoulder (adhesive capsulitis).",
+    "negative": "Full external rotation, similar to the other side, with a normal end feel.",
+    "tip": "Loss of passive external rotation is the key sign of frozen shoulder. Check active range too: in frozen shoulder both active and passive movement are limited.",
+    "poster": "posters-webp/32-frozen-shoulder-test.webp",
+    "poster_png": "posters/32-frozen-shoulder-test.png",
+    "image": "images/32-frozen-shoulder-test.webp",
+    "image_jpg": "images/32-frozen-shoulder-test.jpg"
+  },
+  {
+    "id": 33,
+    "slug": "coracoid-pain-test",
+    "name": "Coracoid Pain Test",
+    "region": "Shoulder",
+    "assesses": "Adhesive capsulitis (frozen shoulder) – rotator interval inflammation",
+    "steps": [
+      "Patient lies supine (or sits) with the arm relaxed by the side.",
+      "Find the coracoid process: just below the outer third of the collarbone, in the front of the shoulder.",
+      "Press firmly on the coracoid process with your fingertips or thumb.",
+      "Repeat on the acromioclavicular (AC) joint and the front of the shoulder, then compare with the other side."
+    ],
+    "positive": "Clearly more pain when pressing the coracoid than other shoulder points (AC joint, front of shoulder), and more than on the other side. Suggests frozen shoulder (adhesive capsulitis).",
+    "negative": "Similar mild tenderness at all points and on both sides.",
+    "tip": "Pressing the coracoid is uncomfortable for most people, so always compare it with other shoulder points and the other side. Use together with the passive external rotation test.",
+    "poster": "posters-webp/33-coracoid-pain-test.webp",
+    "poster_png": "posters/33-coracoid-pain-test.png",
+    "image": "images/33-coracoid-pain-test.webp",
+    "image_jpg": "images/33-coracoid-pain-test.jpg"
+  },
+  {
+    "id": 34,
+    "slug": "adsons-test",
+    "name": "Adson's Test",
+    "region": "Cervical Spine",
+    "assesses": "Thoracic outlet syndrome (scalene compression of the subclavian artery)",
+    "steps": [
+      "Patient sits upright. Find the radial pulse at the wrist of the tested arm.",
+      "Keep the arm straight and move it slightly out to the side and back (abduct and extend).",
+      "Ask the patient to turn the head toward the tested side and tilt the chin up (neck extension and rotation).",
+      "Ask the patient to take a deep breath and hold it while you feel for any change in the pulse."
+    ],
+    "positive": "The radial pulse becomes much weaker or disappears, often with the patient's arm symptoms (tingling, numbness). Suggests thoracic outlet syndrome.",
+    "negative": "The radial pulse stays the same and no arm symptoms appear.",
+    "tip": "A weaker pulse can also happen in healthy people. Compare both sides and consider symptoms, not the pulse alone.",
+    "poster": "posters-webp/34-adsons-test.webp",
+    "poster_png": "posters/34-adsons-test.png",
+    "image": "images/34-adsons-test.webp",
+    "image_jpg": "images/34-adsons-test.jpg"
+  },
+  {
+    "id": 35,
+    "slug": "scalene-cramp-test",
+    "name": "Scalene Cramp Test",
+    "region": "Cervical Spine",
+    "assesses": "Scalene muscle trigger points / thoracic outlet irritation",
+    "steps": [
+      "Patient sits upright on the table with the hands relaxed in the lap.",
+      "Patient turns the head toward the painful side.",
+      "Patient pulls the chin down into the hollow just above the collarbone (supraclavicular fossa).",
+      "Hold for a few seconds while you observe, without touching, and ask about pain."
+    ],
+    "positive": "Local pain in the neck or pain referred into the shoulder, arm, chest or upper back. Suggests scalene muscle trigger points.",
+    "negative": "No pain or only a mild stretch on the opposite side of the neck.",
+    "tip": "This is an active test: the patient does it on their own. Follow up with the Scalene Relief test (arm raised over the head), which often eases the pain.",
+    "poster": "posters-webp/35-scalene-cramp-test.webp",
+    "poster_png": "posters/35-scalene-cramp-test.png",
+    "image": "images/35-scalene-cramp-test.webp",
+    "image_jpg": "images/35-scalene-cramp-test.jpg"
+  },
+  {
+    "id": 36,
+    "slug": "upper-limb-tension-test-2",
+    "name": "Upper Limb Tension Test 2 (B)",
+    "region": "Cervical Spine",
+    "assesses": "Median nerve tension / cervical radiculopathy",
+    "steps": [
+      "Patient lies supine. Depress the shoulder girdle (often with your thigh) and keep it down.",
+      "Keep the arm close to the side, slightly abducted (about 10–20°), and fully extend the elbow.",
+      "Externally rotate the shoulder and supinate the forearm (palm facing up).",
+      "Extend the wrist, fingers and thumb. Then ask the patient to side-bend the neck away from the tested side."
+    ],
+    "positive": "Reproduction of the patient's arm symptoms (often along the front of the forearm into the thumb, index and middle fingers), or symptoms that change with neck side-bending.",
+    "negative": "Only a mild stretch over the front of the elbow or forearm, equal on both sides, with no change from neck movement.",
+    "tip": "Like ULTT1 this tests the median nerve, but with shoulder depression and the arm close to the side. Compare with the other side.",
+    "poster": "posters-webp/36-upper-limb-tension-test-2.webp",
+    "poster_png": "posters/36-upper-limb-tension-test-2.png",
+    "image": "images/36-upper-limb-tension-test-2.webp",
+    "image_jpg": "images/36-upper-limb-tension-test-2.jpg"
+  },
+  {
+    "id": 37,
+    "slug": "upper-limb-tension-test-3",
+    "name": "Upper Limb Tension Test 3 (C)",
+    "region": "Cervical Spine",
+    "assesses": "Radial nerve tension / cervical radiculopathy",
+    "steps": [
+      "Patient lies supine. Depress the shoulder girdle (often with your thigh) and keep it down.",
+      "Keep the arm close to the side, slightly abducted (about 10–20°), and fully extend the elbow.",
+      "Internally rotate the shoulder and pronate the forearm (palm facing down/back).",
+      "Flex the wrist, fingers and thumb. Then ask the patient to side-bend the neck away from the tested side."
+    ],
+    "positive": "Reproduction of the patient's arm symptoms (often along the back of the forearm and the thumb side of the hand), or symptoms that change with neck side-bending.",
+    "negative": "Only a mild stretch over the back of the forearm or wrist, equal on both sides, with no change from neck movement.",
+    "tip": "Keep the shoulder depressed throughout. Palm faces down and the wrist is flexed. Compare with the other side and with ULTT1, 2 and 4 to identify which nerve is involved.",
+    "poster": "posters-webp/37-upper-limb-tension-test-3.webp",
+    "poster_png": "posters/37-upper-limb-tension-test-3.png",
+    "image": "images/37-upper-limb-tension-test-3.webp",
+    "image_jpg": "images/37-upper-limb-tension-test-3.jpg"
+  },
+  {
+    "id": 38,
+    "slug": "upper-limb-tension-test-4",
+    "name": "Upper Limb Tension Test 4 (D)",
+    "region": "Cervical Spine",
+    "assesses": "Ulnar nerve tension / cervical radiculopathy",
+    "steps": [
+      "Patient lies supine. Press down on the top of the shoulder (shoulder depression) and keep it down.",
+      "Abduct the shoulder to about 90° and rotate it outward.",
+      "Fully bend the elbow and supinate the forearm, bringing the palm up beside the ear.",
+      "Extend the wrist and fingers. Then ask the patient to side-bend the neck away from the tested side."
+    ],
+    "positive": "Reproduction of the patient's arm symptoms (often along the inner forearm into the ring and little fingers), or symptoms that change with neck side-bending.",
+    "negative": "Only a mild stretch at the inner elbow or forearm, equal on both sides, with no change from neck movement.",
+    "tip": "The hand ends up beside the ear like a waiter's tray. Compare with the other side and with ULTT1, 2 and 3 to identify which nerve is involved.",
+    "poster": "posters-webp/38-upper-limb-tension-test-4.webp",
+    "poster_png": "posters/38-upper-limb-tension-test-4.png",
+    "image": "images/38-upper-limb-tension-test-4.webp",
+    "image_jpg": "images/38-upper-limb-tension-test-4.jpg"
   }
 ]
