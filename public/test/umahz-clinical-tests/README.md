@@ -9,8 +9,8 @@ All images are original UMAHZ content (no YouTube or third‑party photos).
 - data/tests.json All text for every test: name, region, assesses, 4 steps, positive, negative, clinical tip, file paths
 - component/      React component (TestGuide.jsx + .css) – animated step‑by‑step viewer using tests.json
 
-## Included (38 tests)
-All tests 1–38, including ULTT 1–4 (A–D).
+## Included (94 tests)
+Tests 1–38 are the original set. Tests 39–94 are new: ankle, elbow and wrist, hip, lumbar spine and cervical spine.
 
 ## Laravel / Inertia setup
 1. Copy posters-webp/, posters/, images/ to  public/clinical-tests/  (or storage + `php artisan storage:link`).

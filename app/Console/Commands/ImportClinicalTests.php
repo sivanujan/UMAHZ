@@ -14,7 +14,7 @@ class ImportClinicalTests extends Command
      *
      * @var string
      */
-    protected $signature = 'clinical-tests:import {--dry-run : Preview matches without writing to the database}';
+    protected $signature = 'clinical-tests:import {--dry-run : Preview matches without writing to the database} {--json= : Optional path to tests.json}';
 
     /**
      * The console command description.
@@ -33,11 +33,26 @@ class ImportClinicalTests extends Command
         'Elbow & Wrist' => 'elbow',
     ];
 
+    /**
+     * Slugs in the "Elbow & Wrist" region that belong under the Wrist & Hand filter.
+     */
+    private const WRIST_HAND_SLUGS = [
+        'phalens-test',
+        'tinels-test-wrist',
+        'finkelstein-test',
+        'murphys-sign-wrist',
+        'ulnomeniscotriquetral-dorsal-glide-test',
+        'watson-test-scaphoid-shift',
+        'allen-test',
+        'froments-paper-sign',
+        'pinch-grip-test',
+    ];
+
     private const ASSET_PREFIX = 'test/umahz-clinical-tests/';
 
     public function handle(): int
     {
-        $jsonPath = public_path('test/umahz-clinical-tests/data/tests.json');
+        $jsonPath = $this->option('json') ?: public_path('test/umahz-clinical-tests/data/tests.json');
 
         if (! File::exists($jsonPath)) {
             $this->error("JSON file not found at: {$jsonPath}");
@@ -74,14 +89,13 @@ class ImportClinicalTests extends Command
                 continue;
             }
 
-            $bodyRegion = self::REGION_MAP[$region] ?? 'other';
+            $bodyRegion = $this->resolveBodyRegion($region, $slug);
             $match = $this->findMatchingTest($existingTests, $name, $slug, $bodyRegion, $aliasMap);
 
             if ($match && isset($matchedDbIds[$match->id])) {
-                $this->warn("Collision detected: '{$name}' ({$slug}) matched DB test '{$match->name}' ({$match->id}) which was already matched by '{$matchedDbIds[$match->id]}'. Skipping.");
-                $skipped++;
-                $rows[] = [($item['id'] ?? '-') . ' ' . $name, "SKIPPED (collision with {$matchedDbIds[$match->id]})", '-'];
-                continue;
+                $this->error("Collision detected: '{$name}' ({$slug}) matched DB test '{$match->name}' ({$match->id}) which was already matched by '{$matchedDbIds[$match->id]}'. Aborting.");
+
+                return self::FAILURE;
             }
 
             $imagePath = $this->prefixPath($item['image'] ?? null);
@@ -91,6 +105,7 @@ class ImportClinicalTests extends Command
 
             $payload = [
                 'slug' => $slug,
+                'body_region' => $bodyRegion,
                 'region' => $region,
                 'assesses' => trim((string) ($item['assesses'] ?? '')),
                 'steps' => $steps,
@@ -180,6 +195,15 @@ class ImportClinicalTests extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    private function resolveBodyRegion(string $region, string $slug): string
+    {
+        if ($region === 'Elbow & Wrist' && in_array($slug, self::WRIST_HAND_SLUGS, true)) {
+            return 'wrist_hand';
+        }
+
+        return self::REGION_MAP[$region] ?? 'other';
     }
 
     private function prefixPath(?string $relativePath): ?string

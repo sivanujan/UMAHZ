@@ -286,6 +286,11 @@ Route::domain($central)->group(function () {
             Route::get('/export', [\App\Http\Controllers\Admin\AssessmentTestController::class, 'export'])->name('export');
         });
 
+        Route::prefix('acupuncture')->name('acupuncture.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\AcupunctureController::class, 'index'])->name('index');
+            Route::post('/{point}/toggle-publish', [\App\Http\Controllers\Admin\AcupunctureController::class, 'togglePublish'])->name('toggle-publish');
+        });
+
         Route::prefix('audit-logs')->name('audit-logs.')->group(function () {
             Route::get('/', [AuditLogController::class, 'index'])->name('index');
         });
@@ -477,6 +482,11 @@ Route::domain('{tenant}.' . $central)->where(['tenant' => '[a-z0-9-]+'])->group(
             Route::put('/tests/{test}', [\App\Http\Controllers\AssessmentTestController::class, 'update'])->name('tests.update');
             Route::delete('/tests/{test}', [\App\Http\Controllers\AssessmentTestController::class, 'destroy'])->name('tests.destroy');
         });
+
+        // Acupuncture Point Library
+        Route::get('/acupuncture', [\App\Http\Controllers\AcupunctureController::class, 'index'])->name('acupuncture.index');
+        Route::get('/acupuncture/meridians/{slug}', [\App\Http\Controllers\AcupunctureController::class, 'meridian'])->name('acupuncture.meridian');
+        Route::get('/acupuncture/points/{slug}', [\App\Http\Controllers\AcupunctureController::class, 'point'])->name('acupuncture.point');
 
         Route::middleware('staff.role:practitioner,clinic_owner')->group(function () {
             Route::get('/clients/{client}/sessions', [ScribeSessionController::class, 'clientSessions'])->name('clients.sessions');
