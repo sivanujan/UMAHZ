@@ -22,6 +22,18 @@ class AcupuncturePoint extends Model
         self::REVIEW_NEEDS_CORRECTION,
     ];
 
+    public const AUDIO_SOURCE_FIELDS = [
+        'pinyin',
+        'chinese',
+        'english',
+        'location',
+        'how_to_find',
+        'needle_depth',
+        'needle_angle',
+        'uses',
+        'cautions',
+    ];
+
     protected $fillable = [
         'meridian_id',
         'code',
@@ -42,6 +54,10 @@ class AcupuncturePoint extends Model
         'high_risk',
         'do_not_needle',
         'poster_path',
+        'audio_path',
+        'audio_seconds',
+        'audio_transcript',
+        'audio_source',
         'review_status',
         'review_note',
         'is_published',
@@ -49,6 +65,7 @@ class AcupuncturePoint extends Model
 
     protected $appends = [
         'poster_url',
+        'audio_url',
     ];
 
     protected function casts(): array
@@ -56,6 +73,8 @@ class AcupuncturePoint extends Model
         return [
             'number' => 'integer',
             'uses' => 'array',
+            'audio_seconds' => 'float',
+            'audio_source' => 'array',
             'pregnancy_caution' => 'boolean',
             'high_risk' => 'boolean',
             'do_not_needle' => 'boolean',
@@ -84,5 +103,69 @@ class AcupuncturePoint extends Model
         }
 
         return '/' . ltrim($this->poster_path, '/');
+    }
+
+    public function getAudioUrlAttribute(): ?string
+    {
+        if (empty($this->audio_path)) {
+            return null;
+        }
+
+        if (Str::startsWith($this->audio_path, ['http://', 'https://'])) {
+            return $this->audio_path;
+        }
+
+        $clean = ltrim($this->audio_path, '/');
+        $url = '/' . $clean;
+        $fullPath = public_path($clean);
+
+        if (is_file($fullPath)) {
+            $hash = substr((string) md5_file($fullPath), 0, 8);
+            if ($hash !== '') {
+                $url .= '?v=' . $hash;
+            }
+        }
+
+        return $url;
+    }
+
+    /**
+     * Compare a source payload (or stored audio_source) field-by-field against this point's current text.
+     *
+     * @return array<int, string> List of differing field names; empty means identical.
+     */
+    public function mismatchedAudioFields(?array $source = null): array
+    {
+        $target = $source ?? $this->audio_source;
+        if (! is_array($target)) {
+            return ['audio_source'];
+        }
+
+        $diffs = [];
+        foreach (self::AUDIO_SOURCE_FIELDS as $field) {
+            if ($field === 'uses') {
+                $dbUses = array_values(array_map('strval', $this->uses ?? []));
+                $srcUses = array_values(array_map('strval', $target['uses'] ?? []));
+                if ($dbUses !== $srcUses) {
+                    $diffs[] = 'uses';
+                }
+                continue;
+            }
+
+            $dbVal = (string) ($this->{$field} ?? '');
+            $srcVal = (string) ($target[$field] ?? '');
+            if ($dbVal !== $srcVal) {
+                $diffs[] = $field;
+            }
+        }
+
+        return $diffs;
+    }
+
+    public function hasValidAudio(): bool
+    {
+        return ! empty($this->audio_path)
+            && ! empty($this->audio_source)
+            && $this->mismatchedAudioFields() === [];
     }
 }

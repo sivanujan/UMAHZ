@@ -65,6 +65,10 @@ class AcupunctureController extends Controller
             'high_risk' => $p->high_risk,
             'do_not_needle' => $p->do_not_needle,
             'poster_url' => $p->poster_url,
+            'audio_url' => $p->audio_url,
+            'voice_status' => empty($p->audio_path)
+                ? 'No'
+                : ($p->hasValidAudio() ? 'Yes' : 'Text changed'),
             'review_status' => $p->review_status,
             'review_note' => $p->review_note,
             'is_published' => $p->is_published,

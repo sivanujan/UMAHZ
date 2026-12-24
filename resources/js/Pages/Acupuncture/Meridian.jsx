@@ -9,6 +9,7 @@ import {
     Maximize2,
     X,
     Info,
+    Volume2,
 } from 'lucide-react';
 
 export default function AcupunctureMeridian({ meridian, points = [] }) {
@@ -112,9 +113,20 @@ export default function AcupunctureMeridian({ meridian, points = [] }) {
                                 )}
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-purple-500/10 text-purple-700 dark:text-purple-300">
-                                            {p.code}
-                                        </span>
+                                        <div className="flex items-center gap-1.5">
+                                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-purple-500/10 text-purple-700 dark:text-purple-300">
+                                                {p.code}
+                                            </span>
+                                            {p.has_audio && (
+                                                <span
+                                                    title="Voice available"
+                                                    aria-label="Voice available"
+                                                    className="inline-flex items-center justify-center p-1 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400"
+                                                >
+                                                    <Volume2 className="w-3 h-3" />
+                                                </span>
+                                            )}
+                                        </div>
                                         <span className="text-xs text-slate-500 dark:text-slate-400">{p.chinese}</span>
                                     </div>
                                     <h3 className="mt-1 font-semibold text-slate-900 dark:text-white truncate group-hover:text-purple-600 dark:group-hover:text-purple-400">

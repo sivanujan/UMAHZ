@@ -1,0 +1,925 @@
+[
+ {
+  "code": "ST1",
+  "file": "ST01-chengqi.mp3",
+  "seconds": 44.6,
+  "transcript": "ST1. 承泣 Container of Tears. Location. Face, directly below the pupil, between the eyeball and the lower edge of the eye socket. How to find it. Ask the patient to look straight ahead. Feel for the bony edge directly below the pupil. Caution. High risk. The eyeball and blood vessels are very close. Specialist training only. Hold the eyeball up, never twist or lift the needle, and press after removal. No moxa. Needle depth: 0.3–0.5 cun, perpendicular, slowly, along the socket edge. Traditional uses: red, sore or watery eyes, twitching eyelid, and facial droop.",
+  "source": {
+   "pinyin": "Chengqi",
+   "chinese": "承泣",
+   "english": "Container of Tears",
+   "location": "Face, directly below the pupil, between the eyeball and the lower edge of the eye socket.",
+   "how_to_find": "Ask the patient to look straight ahead. Feel for the bony edge directly below the pupil.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular, slowly, along the socket edge",
+   "uses": [
+    "Red, sore or watery eyes",
+    "Twitching eyelid",
+    "Facial droop"
+   ],
+   "cautions": "HIGH RISK. The eyeball and blood vessels are very close. Specialist training only. Hold the eyeball up, never twist or lift the needle, and press after removal. No moxa."
+  }
+ },
+ {
+  "code": "ST2",
+  "file": "ST02-sibai.mp3",
+  "seconds": 39.2,
+  "transcript": "ST2. 四白 Four Whites. Location. Face, directly below the pupil, in the small hollow of the cheekbone, infraorbital foramen. How to find it. From ST1 slide down about one finger width until you feel a small dip in the bone. Needle depth: 0.2–0.3 cun, perpendicular. Traditional uses: facial pain or droop, twitching eyelid, and red or sore eyes. Caution. Do not needle deeply: a nerve and vessels leave the bone here, and the eye is close. Moxa is traditionally not used here.",
+  "source": {
+   "pinyin": "Sibai",
+   "chinese": "四白",
+   "english": "Four Whites",
+   "location": "Face, directly below the pupil, in the small hollow of the cheekbone (infraorbital foramen).",
+   "how_to_find": "From ST1 slide down about one finger width until you feel a small dip in the bone.",
+   "needle_depth": "0.2–0.3 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Facial pain or droop",
+    "Twitching eyelid",
+    "Red or sore eyes"
+   ],
+   "cautions": "Do not needle deeply: a nerve and vessels leave the bone here, and the eye is close. Moxa is traditionally not used here."
+  }
+ },
+ {
+  "code": "ST3",
+  "file": "ST03-juliao.mp3",
+  "seconds": 32.4,
+  "transcript": "ST3. 巨髎 Great Bone-Hole. Location. Face, directly below the pupil, level with the lower edge of the nostril. How to find it. Draw a line down from the pupil and a line out from the base of the nose. The point is where they meet. Needle depth: 0.3–0.4 cun, perpendicular. Traditional uses: facial droop, toothache, and nosebleed. Caution. The face bruises easily. Press after removing the needle.",
+  "source": {
+   "pinyin": "Juliao",
+   "chinese": "巨髎",
+   "english": "Great Bone-Hole",
+   "location": "Face, directly below the pupil, level with the lower edge of the nostril.",
+   "how_to_find": "Draw a line down from the pupil and a line out from the base of the nose. The point is where they meet.",
+   "needle_depth": "0.3–0.4 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Facial droop",
+    "Toothache",
+    "Nosebleed"
+   ],
+   "cautions": "The face bruises easily. Press after removing the needle."
+  }
+ },
+ {
+  "code": "ST4",
+  "file": "ST04-dicang.mp3",
+  "seconds": 32.2,
+  "transcript": "ST4. 地倉 Earth Granary. Location. Face, about 0.4 cun outside the corner of the mouth. How to find it. From the corner of the mouth move half a finger width outwards. Needle depth: 0.5–0.8 cun, under the skin, towards ST6. Traditional uses: facial droop, drooling, and facial or mouth pain. Caution. Avoid the facial artery nearby. Press after removing the needle.",
+  "source": {
+   "pinyin": "Dicang",
+   "chinese": "地倉",
+   "english": "Earth Granary",
+   "location": "Face, about 0.4 cun outside the corner of the mouth.",
+   "how_to_find": "From the corner of the mouth move half a finger width outwards.",
+   "needle_depth": "0.5–0.8 cun",
+   "needle_angle": "Under the skin, towards ST6",
+   "uses": [
+    "Facial droop",
+    "Drooling",
+    "Facial or mouth pain"
+   ],
+   "cautions": "Avoid the facial artery nearby. Press after removing the needle."
+  }
+ },
+ {
+  "code": "ST5",
+  "file": "ST05-daying.mp3",
+  "seconds": 36.2,
+  "transcript": "ST5. 大迎 Great Reception. Location. Lower jaw, in front of the jaw angle, in the dip at the front edge of the chewing muscle, beside the facial pulse. How to find it. Ask the patient to clench the teeth. Feel the front edge of the muscle and the pulse on the jaw bone. Needle depth: 0.3–0.5 cun, oblique. Traditional uses: jaw tightness, toothache, and facial droop or swelling. Caution. The facial artery is directly beside this point. Feel the pulse and avoid it.",
+  "source": {
+   "pinyin": "Daying",
+   "chinese": "大迎",
+   "english": "Great Reception",
+   "location": "Lower jaw, in front of the jaw angle, in the dip at the front edge of the chewing muscle, beside the facial pulse.",
+   "how_to_find": "Ask the patient to clench the teeth. Feel the front edge of the muscle and the pulse on the jaw bone.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Oblique",
+   "uses": [
+    "Jaw tightness",
+    "Toothache",
+    "Facial droop or swelling"
+   ],
+   "cautions": "The facial artery is directly beside this point. Feel the pulse and avoid it."
+  }
+ },
+ {
+  "code": "ST6",
+  "file": "ST06-jiache.mp3",
+  "seconds": 36.1,
+  "transcript": "ST6. 頰車 Jaw Bone. Location. Lower jaw, one finger width in front of and above the angle of the jaw. How to find it. Ask the patient to clench the teeth. The point is on the highest part of the muscle that bulges. Needle depth: 0.3–0.5 cun, perpendicular, or under the skin towards ST4. Traditional uses: jaw pain or tightness, toothache, and facial droop. Caution. Relax the jaw before needling. The facial nerve branches run here.",
+  "source": {
+   "pinyin": "Jiache",
+   "chinese": "頰車",
+   "english": "Jaw Bone",
+   "location": "Lower jaw, one finger width in front of and above the angle of the jaw.",
+   "how_to_find": "Ask the patient to clench the teeth. The point is on the highest part of the muscle that bulges.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular, or under the skin towards ST4",
+   "uses": [
+    "Jaw pain or tightness",
+    "Toothache",
+    "Facial droop"
+   ],
+   "cautions": "Relax the jaw before needling. The facial nerve branches run here."
+  }
+ },
+ {
+  "code": "ST7",
+  "file": "ST07-xiaguan.mp3",
+  "seconds": 30.6,
+  "transcript": "ST7. 下關 Below the Joint. Location. Face, in front of the ear, in the hollow below the cheekbone arch. How to find it. Find the point with the mouth closed. The hollow disappears when the mouth opens. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: jaw joint pain, toothache, and ear pain or ringing. Caution. The patient must not open the mouth wide while the needle is in.",
+  "source": {
+   "pinyin": "Xiaguan",
+   "chinese": "下關",
+   "english": "Below the Joint",
+   "location": "Face, in front of the ear, in the hollow below the cheekbone arch.",
+   "how_to_find": "Find the point with the mouth closed. The hollow disappears when the mouth opens.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Jaw joint (TMJ) pain",
+    "Toothache",
+    "Ear pain or ringing"
+   ],
+   "cautions": "The patient must not open the mouth wide while the needle is in."
+  }
+ },
+ {
+  "code": "ST8",
+  "file": "ST08-touwei.mp3",
+  "seconds": 37.9,
+  "transcript": "ST8. 頭維 Head's Corner. Location. Head, 0.5 cun inside the hairline at the corner of the forehead, 4.5 cun from the midline. How to find it. Follow the hairline to the corner of the forehead, then move half a thumb width back into the hair. Needle depth: 0.5–1 cun, under the skin, backwards. Traditional uses: headache and migraine, dizziness, and eye pain or watery eyes. Caution. Moxa is traditionally not used here. The scalp bleeds easily; press after removal.",
+  "source": {
+   "pinyin": "Touwei",
+   "chinese": "頭維",
+   "english": "Head's Corner",
+   "location": "Head, 0.5 cun inside the hairline at the corner of the forehead, 4.5 cun from the midline.",
+   "how_to_find": "Follow the hairline to the corner of the forehead, then move half a thumb width back into the hair.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Under the skin, backwards",
+   "uses": [
+    "Headache and migraine",
+    "Dizziness",
+    "Eye pain or watery eyes"
+   ],
+   "cautions": "Moxa is traditionally not used here. The scalp bleeds easily; press after removal."
+  }
+ },
+ {
+  "code": "ST9",
+  "file": "ST09-renying.mp3",
+  "seconds": 44.8,
+  "transcript": "ST9. 人迎 Man's Welcome. Location. Neck, level with the top of the Adam's apple, at the front edge of the SCM muscle, over the carotid pulse. How to find it. From the Adam's apple move 1.5 cun sideways until you feel the pulse. Caution. High risk. The carotid artery and carotid sinus are under this point; pressure or needling can cause fainting. Specialist training only. No moxa. Needle depth: 0.3–0.5 cun, perpendicular, only after moving the artery aside. Traditional uses: sore throat, asthma, and high blood pressure, dizziness.",
+  "source": {
+   "pinyin": "Renying",
+   "chinese": "人迎",
+   "english": "Man's Welcome",
+   "location": "Neck, level with the top of the Adam's apple, at the front edge of the SCM muscle, over the carotid pulse.",
+   "how_to_find": "From the Adam's apple move 1.5 cun sideways until you feel the pulse.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular, only after moving the artery aside",
+   "uses": [
+    "Sore throat",
+    "Asthma",
+    "High blood pressure, dizziness"
+   ],
+   "cautions": "HIGH RISK. The carotid artery and carotid sinus are under this point; pressure or needling can cause fainting. Specialist training only. No moxa."
+  }
+ },
+ {
+  "code": "ST10",
+  "file": "ST10-shuitu.mp3",
+  "seconds": 33.0,
+  "transcript": "ST10. 水突 Water Prominence. Location. Neck, level with the cricoid cartilage, at the front edge of the SCM muscle. How to find it. The point is midway between ST9 and ST11. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: sore throat, cough and wheezing, and loss of voice. Caution. The carotid artery and thyroid are close. Shallow only. Feel the pulse and avoid it.",
+  "source": {
+   "pinyin": "Shuitu",
+   "chinese": "水突",
+   "english": "Water Prominence",
+   "location": "Neck, level with the cricoid cartilage, at the front edge of the SCM muscle.",
+   "how_to_find": "The point is midway between ST9 and ST11.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Sore throat",
+    "Cough and wheezing",
+    "Loss of voice"
+   ],
+   "cautions": "The carotid artery and thyroid are close. Shallow only. Feel the pulse and avoid it."
+  }
+ },
+ {
+  "code": "ST11",
+  "file": "ST11-qishe.mp3",
+  "seconds": 36.6,
+  "transcript": "ST11. 氣舍 Abode of Qi. Location. Base of the neck, just above the inner end of the collarbone, between the two heads of the SCM muscle. How to find it. Ask the patient to turn the head against resistance. Feel for the small triangle above the collarbone. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: sore throat, hiccups, and neck stiffness. Caution. Large vessels and the lung tip are close. Shallow only. Never needle down into the chest.",
+  "source": {
+   "pinyin": "Qishe",
+   "chinese": "氣舍",
+   "english": "Abode of Qi",
+   "location": "Base of the neck, just above the inner end of the collarbone, between the two heads of the SCM muscle.",
+   "how_to_find": "Ask the patient to turn the head against resistance. Feel for the small triangle above the collarbone.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Sore throat",
+    "Hiccups",
+    "Neck stiffness"
+   ],
+   "cautions": "Large vessels and the lung tip are close. Shallow only. Never needle down into the chest."
+  }
+ },
+ {
+  "code": "ST12",
+  "file": "ST12-quepen.mp3",
+  "seconds": 36.9,
+  "transcript": "ST12. 缺盆 Empty Basin. Location. In the hollow just above the middle of the collarbone, 4 cun from the midline. How to find it. Slide a finger to the middle of the collarbone, then into the hollow above it. Caution. High risk of pneumothorax. Large vessels and nerves are here. Never needle deeply or downwards. Avoid in pregnancy. Needle depth: 0.3–0.5 cun, perpendicular, shallow. Traditional uses: cough and wheezing, neck and shoulder pain, and sore throat.",
+  "source": {
+   "pinyin": "Quepen",
+   "chinese": "缺盆",
+   "english": "Empty Basin",
+   "location": "In the hollow just above the middle of the collarbone, 4 cun from the midline.",
+   "how_to_find": "Slide a finger to the middle of the collarbone, then into the hollow above it.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular, shallow",
+   "uses": [
+    "Cough and wheezing",
+    "Neck and shoulder pain",
+    "Sore throat"
+   ],
+   "cautions": "HIGH RISK of pneumothorax. Large vessels and nerves are here. Never needle deeply or downwards. Avoid in pregnancy."
+  }
+ },
+ {
+  "code": "ST13",
+  "file": "ST13-qihu.mp3",
+  "seconds": 33.1,
+  "transcript": "ST13. 氣戶 Qi Door. Location. Chest, just below the middle of the collarbone, 4 cun from the midline. How to find it. Find the middle of the collarbone, then move just below it, in line with the nipple. Caution. Risk of pneumothorax. Never needle deeply or straight in. Needle depth: 0.5–0.8 cun, oblique, outwards along the rib space. Traditional uses: cough and wheezing, chest fullness, and hiccups.",
+  "source": {
+   "pinyin": "Qihu",
+   "chinese": "氣戶",
+   "english": "Qi Door",
+   "location": "Chest, just below the middle of the collarbone, 4 cun from the midline.",
+   "how_to_find": "Find the middle of the collarbone, then move just below it, in line with the nipple.",
+   "needle_depth": "0.5–0.8 cun",
+   "needle_angle": "Oblique, outwards along the rib space",
+   "uses": [
+    "Cough and wheezing",
+    "Chest fullness",
+    "Hiccups"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in."
+  }
+ },
+ {
+  "code": "ST14",
+  "file": "ST14-kufang.mp3",
+  "seconds": 32.3,
+  "transcript": "ST14. 庫房 Storeroom. Location. Chest, in the 1st space between the ribs, 4 cun from the midline. How to find it. Find ST13 below the collarbone, then move down one rib space. Caution. Risk of pneumothorax. Never needle deeply or straight in. Needle depth: 0.5–0.8 cun, oblique, outwards along the rib space. Traditional uses: cough, chest pain or fullness, and phlegm.",
+  "source": {
+   "pinyin": "Kufang",
+   "chinese": "庫房",
+   "english": "Storeroom",
+   "location": "Chest, in the 1st space between the ribs, 4 cun from the midline.",
+   "how_to_find": "Find ST13 below the collarbone, then move down one rib space.",
+   "needle_depth": "0.5–0.8 cun",
+   "needle_angle": "Oblique, outwards along the rib space",
+   "uses": [
+    "Cough",
+    "Chest pain or fullness",
+    "Phlegm"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in."
+  }
+ },
+ {
+  "code": "ST15",
+  "file": "ST15-wuyi.mp3",
+  "seconds": 34.3,
+  "transcript": "ST15. 屋翳 Roof. Location. Chest, in the 2nd space between the ribs, 4 cun from the midline. How to find it. The 2nd rib is level with the ridge on the breastbone. The space below it is the 2nd space. Caution. Risk of pneumothorax. Never needle deeply or straight in. Needle depth: 0.5–0.8 cun, oblique, outwards along the rib space. Traditional uses: cough and wheezing, breast pain, and chest fullness.",
+  "source": {
+   "pinyin": "Wuyi",
+   "chinese": "屋翳",
+   "english": "Roof",
+   "location": "Chest, in the 2nd space between the ribs, 4 cun from the midline.",
+   "how_to_find": "The 2nd rib is level with the ridge on the breastbone. The space below it is the 2nd space.",
+   "needle_depth": "0.5–0.8 cun",
+   "needle_angle": "Oblique, outwards along the rib space",
+   "uses": [
+    "Cough and wheezing",
+    "Breast pain",
+    "Chest fullness"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in."
+  }
+ },
+ {
+  "code": "ST16",
+  "file": "ST16-yingchuang.mp3",
+  "seconds": 32.2,
+  "transcript": "ST16. 膺窗 Breast Window. Location. Chest, in the 3rd space between the ribs, 4 cun from the midline. How to find it. Count one rib space up from the nipple level, 4th space. Caution. Risk of pneumothorax. Never needle deeply or straight in. Needle depth: 0.5–0.8 cun, oblique, outwards along the rib space. Traditional uses: breast pain, cough and wheezing, and chest fullness.",
+  "source": {
+   "pinyin": "Yingchuang",
+   "chinese": "膺窗",
+   "english": "Breast Window",
+   "location": "Chest, in the 3rd space between the ribs, 4 cun from the midline.",
+   "how_to_find": "Count one rib space up from the nipple level (4th space).",
+   "needle_depth": "0.5–0.8 cun",
+   "needle_angle": "Oblique, outwards along the rib space",
+   "uses": [
+    "Breast pain",
+    "Cough and wheezing",
+    "Chest fullness"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in."
+  }
+ },
+ {
+  "code": "ST17",
+  "file": "ST17-ruzhong.mp3",
+  "seconds": 21.7,
+  "transcript": "ST17. 乳中 Middle of the Breast. Location. Centre of the nipple. In men it is in the 4th rib space, 4 cun from the midline. How to find it. Used only as a landmark to find other points on the chest. Caution. No needle, and no moxa. This point is a landmark only.",
+  "source": {
+   "pinyin": "Ruzhong",
+   "chinese": "乳中",
+   "english": "Middle of the Breast",
+   "location": "Centre of the nipple. In men it is in the 4th rib space, 4 cun from the midline.",
+   "how_to_find": "Used only as a landmark to find other points on the chest.",
+   "needle_depth": "Do not needle",
+   "needle_angle": "Landmark only",
+   "uses": [
+    "Not used for treatment",
+    "Helps measure the chest: 8 cun between nipples"
+   ],
+   "cautions": "NO NEEDLE and NO MOXA. This point is a landmark only."
+  }
+ },
+ {
+  "code": "ST18",
+  "file": "ST18-rugen.mp3",
+  "seconds": 36.9,
+  "transcript": "ST18. 乳根 Root of the Breast. Location. Chest, directly below the nipple, in the 5th space between the ribs, 4 cun from the midline. How to find it. Move one rib space down from the nipple, to the lower edge of the breast. Caution. Risk of pneumothorax. Never needle deeply or straight in. On the left side the heart is also close. Needle depth: 0.5–0.8 cun, oblique, outwards along the rib space. Traditional uses: breast pain, low milk supply, and cough.",
+  "source": {
+   "pinyin": "Rugen",
+   "chinese": "乳根",
+   "english": "Root of the Breast",
+   "location": "Chest, directly below the nipple, in the 5th space between the ribs, 4 cun from the midline.",
+   "how_to_find": "Move one rib space down from the nipple, to the lower edge of the breast.",
+   "needle_depth": "0.5–0.8 cun",
+   "needle_angle": "Oblique, outwards along the rib space",
+   "uses": [
+    "Breast pain",
+    "Low milk supply",
+    "Cough"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in. On the left side the heart is also close."
+  }
+ },
+ {
+  "code": "ST19",
+  "file": "ST19-burong.mp3",
+  "seconds": 38.4,
+  "transcript": "ST19. 不容 Not Contained. Location. Upper belly, 6 cun above the navel and 2 cun to the side of the midline. How to find it. Measure 6 cun straight up from ST25, level with the navel. The navel to the lower end of the breastbone is 8 cun. Needle depth: 0.5–0.8 cun, perpendicular. Traditional uses: bloating, vomiting, and upper belly pain. Caution. Do not needle deeply. The liver, right side, and stomach lie below. Avoid after a large meal.",
+  "source": {
+   "pinyin": "Burong",
+   "chinese": "不容",
+   "english": "Not Contained",
+   "location": "Upper belly, 6 cun above the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 6 cun straight up from ST25 (level with the navel). The navel to the lower end of the breastbone is 8 cun.",
+   "needle_depth": "0.5–0.8 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Bloating",
+    "Vomiting",
+    "Upper belly pain"
+   ],
+   "cautions": "Do not needle deeply. The liver (right side) and stomach lie below. Avoid after a large meal."
+  }
+ },
+ {
+  "code": "ST20",
+  "file": "ST20-chengman.mp3",
+  "seconds": 39.5,
+  "transcript": "ST20. 承滿 Supporting Fullness. Location. Upper belly, 5 cun above the navel and 2 cun to the side of the midline. How to find it. Measure 5 cun straight up from ST25, level with the navel. The navel to the lower end of the breastbone is 8 cun. Needle depth: 0.5–0.8 cun, perpendicular. Traditional uses: bloating and rumbling, poor appetite, and upper belly pain. Caution. Do not needle deeply. The liver, right side, and stomach lie below. Avoid after a large meal.",
+  "source": {
+   "pinyin": "Chengman",
+   "chinese": "承滿",
+   "english": "Supporting Fullness",
+   "location": "Upper belly, 5 cun above the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 5 cun straight up from ST25 (level with the navel). The navel to the lower end of the breastbone is 8 cun.",
+   "needle_depth": "0.5–0.8 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Bloating and rumbling",
+    "Poor appetite",
+    "Upper belly pain"
+   ],
+   "cautions": "Do not needle deeply. The liver (right side) and stomach lie below. Avoid after a large meal."
+  }
+ },
+ {
+  "code": "ST21",
+  "file": "ST21-liangmen.mp3",
+  "seconds": 37.6,
+  "transcript": "ST21. 梁門 Beam Gate. Location. Upper belly, 4 cun above the navel and 2 cun to the side of the midline. How to find it. Measure 4 cun straight up from ST25, level with the navel. The navel to the lower end of the breastbone is 8 cun. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: upper belly pain, poor appetite, and vomiting. Caution. Do not needle deeply. The liver, right side, and stomach lie below. Avoid after a large meal.",
+  "source": {
+   "pinyin": "Liangmen",
+   "chinese": "梁門",
+   "english": "Beam Gate",
+   "location": "Upper belly, 4 cun above the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 4 cun straight up from ST25 (level with the navel). The navel to the lower end of the breastbone is 8 cun.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Upper belly pain",
+    "Poor appetite",
+    "Vomiting"
+   ],
+   "cautions": "Do not needle deeply. The liver (right side) and stomach lie below. Avoid after a large meal."
+  }
+ },
+ {
+  "code": "ST22",
+  "file": "ST22-guanmen.mp3",
+  "seconds": 37.4,
+  "transcript": "ST22. 關門 Pass Gate. Location. Upper belly, 3 cun above the navel and 2 cun to the side of the midline. How to find it. Measure 3 cun straight up from ST25, level with the navel. The navel to the lower end of the breastbone is 8 cun. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: bloating, diarrhoea, and poor appetite. Caution. Do not needle deeply. The liver, right side, and stomach lie below. Avoid after a large meal.",
+  "source": {
+   "pinyin": "Guanmen",
+   "chinese": "關門",
+   "english": "Pass Gate",
+   "location": "Upper belly, 3 cun above the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 3 cun straight up from ST25 (level with the navel). The navel to the lower end of the breastbone is 8 cun.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Bloating",
+    "Diarrhoea",
+    "Poor appetite"
+   ],
+   "cautions": "Do not needle deeply. The liver (right side) and stomach lie below. Avoid after a large meal."
+  }
+ },
+ {
+  "code": "ST23",
+  "file": "ST23-taiyi.mp3",
+  "seconds": 36.7,
+  "transcript": "ST23. 太乙 Supreme Unity. Location. Upper belly, 2 cun above the navel and 2 cun to the side of the midline. How to find it. Measure 2 cun straight up from ST25, level with the navel. The navel to the lower end of the breastbone is 8 cun. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: belly pain, poor digestion, and restlessness. Caution. Do not needle deeply, especially in thin patients. Avoid after a large meal.",
+  "source": {
+   "pinyin": "Taiyi",
+   "chinese": "太乙",
+   "english": "Supreme Unity",
+   "location": "Upper belly, 2 cun above the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 2 cun straight up from ST25 (level with the navel). The navel to the lower end of the breastbone is 8 cun.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Belly pain",
+    "Poor digestion",
+    "Restlessness"
+   ],
+   "cautions": "Do not needle deeply, especially in thin patients. Avoid after a large meal."
+  }
+ },
+ {
+  "code": "ST24",
+  "file": "ST24-huaroumen.mp3",
+  "seconds": 36.6,
+  "transcript": "ST24. 滑肉門 Slippery Flesh Gate. Location. Upper belly, 1 cun above the navel and 2 cun to the side of the midline. How to find it. Measure 1 cun straight up from ST25, level with the navel. The navel to the lower end of the breastbone is 8 cun. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: vomiting, belly pain, and restlessness. Caution. Do not needle deeply, especially in thin patients. Avoid after a large meal.",
+  "source": {
+   "pinyin": "Huaroumen",
+   "chinese": "滑肉門",
+   "english": "Slippery Flesh Gate",
+   "location": "Upper belly, 1 cun above the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 1 cun straight up from ST25 (level with the navel). The navel to the lower end of the breastbone is 8 cun.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Vomiting",
+    "Belly pain",
+    "Restlessness"
+   ],
+   "cautions": "Do not needle deeply, especially in thin patients. Avoid after a large meal."
+  }
+ },
+ {
+  "code": "ST25",
+  "file": "ST25-tianshu.mp3",
+  "seconds": 31.8,
+  "transcript": "ST25. 天樞 Heaven's Pivot. Location. Belly, level with the navel, 2 cun to the side of its centre. How to find it. Measure two thumb widths sideways from the centre of the navel. Needle depth: 0.8–1.2 cun, perpendicular. Traditional uses: diarrhoea or constipation, bloating and belly pain, and painful periods. Caution. Avoid in pregnancy. Do not needle deeply in thin patients.",
+  "source": {
+   "pinyin": "Tianshu",
+   "chinese": "天樞",
+   "english": "Heaven's Pivot",
+   "location": "Belly, level with the navel, 2 cun to the side of its centre.",
+   "how_to_find": "Measure two thumb widths sideways from the centre of the navel.",
+   "needle_depth": "0.8–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Diarrhoea or constipation",
+    "Bloating and belly pain",
+    "Painful periods"
+   ],
+   "cautions": "Avoid in pregnancy. Do not needle deeply in thin patients."
+  }
+ },
+ {
+  "code": "ST26",
+  "file": "ST26-wailing.mp3",
+  "seconds": 35.9,
+  "transcript": "ST26. 外陵 Outer Mound. Location. Lower belly, 1 cun below the navel and 2 cun to the side of the midline. How to find it. Measure 1 cun straight down from ST25. The navel to the top of the pubic bone is 5 cun. Needle depth: 0.8–1.2 cun, perpendicular. Traditional uses: belly pain, painful periods, and bloating. Caution. Avoid in pregnancy. Ask the patient to empty the bladder first. Do not needle deeply.",
+  "source": {
+   "pinyin": "Wailing",
+   "chinese": "外陵",
+   "english": "Outer Mound",
+   "location": "Lower belly, 1 cun below the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 1 cun straight down from ST25. The navel to the top of the pubic bone is 5 cun.",
+   "needle_depth": "0.8–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Belly pain",
+    "Painful periods",
+    "Bloating"
+   ],
+   "cautions": "Avoid in pregnancy. Ask the patient to empty the bladder first. Do not needle deeply."
+  }
+ },
+ {
+  "code": "ST27",
+  "file": "ST27-daju.mp3",
+  "seconds": 37.1,
+  "transcript": "ST27. 大巨 The Great. Location. Lower belly, 2 cun below the navel and 2 cun to the side of the midline. How to find it. Measure 2 cun straight down from ST25. The navel to the top of the pubic bone is 5 cun. Needle depth: 0.8–1.2 cun, perpendicular. Traditional uses: lower belly bloating, difficulty passing urine, and tiredness. Caution. Avoid in pregnancy. Ask the patient to empty the bladder first. Do not needle deeply.",
+  "source": {
+   "pinyin": "Daju",
+   "chinese": "大巨",
+   "english": "The Great",
+   "location": "Lower belly, 2 cun below the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 2 cun straight down from ST25. The navel to the top of the pubic bone is 5 cun.",
+   "needle_depth": "0.8–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Lower belly bloating",
+    "Difficulty passing urine",
+    "Tiredness"
+   ],
+   "cautions": "Avoid in pregnancy. Ask the patient to empty the bladder first. Do not needle deeply."
+  }
+ },
+ {
+  "code": "ST28",
+  "file": "ST28-shuidao.mp3",
+  "seconds": 37.0,
+  "transcript": "ST28. 水道 Water Passage. Location. Lower belly, 3 cun below the navel and 2 cun to the side of the midline. How to find it. Measure 3 cun straight down from ST25. The navel to the top of the pubic bone is 5 cun. Needle depth: 0.8–1.2 cun, perpendicular. Traditional uses: difficulty passing urine, swelling, and painful periods. Caution. Avoid in pregnancy. Ask the patient to empty the bladder first. Do not needle deeply.",
+  "source": {
+   "pinyin": "Shuidao",
+   "chinese": "水道",
+   "english": "Water Passage",
+   "location": "Lower belly, 3 cun below the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 3 cun straight down from ST25. The navel to the top of the pubic bone is 5 cun.",
+   "needle_depth": "0.8–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Difficulty passing urine",
+    "Swelling",
+    "Painful periods"
+   ],
+   "cautions": "Avoid in pregnancy. Ask the patient to empty the bladder first. Do not needle deeply."
+  }
+ },
+ {
+  "code": "ST29",
+  "file": "ST29-guilai.mp3",
+  "seconds": 37.5,
+  "transcript": "ST29. 歸來 Return. Location. Lower belly, 4 cun below the navel and 2 cun to the side of the midline. How to find it. Measure 4 cun straight down from ST25. The navel to the top of the pubic bone is 5 cun. Needle depth: 0.8–1.2 cun, perpendicular. Traditional uses: irregular or painful periods, lower belly pain, and hernia pain. Caution. Avoid in pregnancy. Ask the patient to empty the bladder first. Do not needle deeply.",
+  "source": {
+   "pinyin": "Guilai",
+   "chinese": "歸來",
+   "english": "Return",
+   "location": "Lower belly, 4 cun below the navel and 2 cun to the side of the midline.",
+   "how_to_find": "Measure 4 cun straight down from ST25. The navel to the top of the pubic bone is 5 cun. Clothing covers this area in the picture.",
+   "needle_depth": "0.8–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Irregular or painful periods",
+    "Lower belly pain",
+    "Hernia pain"
+   ],
+   "cautions": "Avoid in pregnancy. Ask the patient to empty the bladder first. Do not needle deeply."
+  }
+ },
+ {
+  "code": "ST30",
+  "file": "ST30-qichong.mp3",
+  "seconds": 40.4,
+  "transcript": "ST30. 氣衝 Rushing Qi. Location. Groin, level with the top of the pubic bone, 2 cun from the midline, beside the femoral pulse. How to find it. Measure 5 cun straight down from ST25, to the level of the pubic bone. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: groin and hernia pain, period problems, and lower belly pain. Caution. The femoral artery and vein are close; feel the pulse and stay to the inner side. Avoid in pregnancy. Explain the location and get consent first.",
+  "source": {
+   "pinyin": "Qichong",
+   "chinese": "氣衝",
+   "english": "Rushing Qi",
+   "location": "Groin, level with the top of the pubic bone, 2 cun from the midline, beside the femoral pulse.",
+   "how_to_find": "Measure 5 cun straight down from ST25, to the level of the pubic bone. Clothing covers this area in the picture.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Groin and hernia pain",
+    "Period problems",
+    "Lower belly pain"
+   ],
+   "cautions": "The femoral artery and vein are close; feel the pulse and stay to the inner side. Avoid in pregnancy. Explain the location and get consent first."
+  }
+ },
+ {
+  "code": "ST31",
+  "file": "ST31-biguan.mp3",
+  "seconds": 38.5,
+  "transcript": "ST31. 髀關 Thigh Gate. Location. Front of the upper thigh, below the front hip bone, the ASIS, in the hollow outside the sartorius muscle. How to find it. Ask the patient to bend the hip a little. The point is in the hollow that appears, on the line from the ASIS to the kneecap. Needle depth: 1–1.5 cun, perpendicular. Traditional uses: hip and thigh pain, leg weakness or numbness, and knee stiffness. Caution. The femoral nerve and vessels are on the inner side. Do not angle inwards.",
+  "source": {
+   "pinyin": "Biguan",
+   "chinese": "髀關",
+   "english": "Thigh Gate",
+   "location": "Front of the upper thigh, below the front hip bone (ASIS), in the hollow outside the sartorius muscle.",
+   "how_to_find": "Ask the patient to bend the hip a little. The point is in the hollow that appears, on the line from the ASIS to the kneecap. Clothing covers this area in the picture.",
+   "needle_depth": "1–1.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Hip and thigh pain",
+    "Leg weakness or numbness",
+    "Knee stiffness"
+   ],
+   "cautions": "The femoral nerve and vessels are on the inner side. Do not angle inwards."
+  }
+ },
+ {
+  "code": "ST32",
+  "file": "ST32-futu.mp3",
+  "seconds": 34.1,
+  "transcript": "ST32. 伏兔 Crouching Rabbit. Location. Front of the thigh, 6 cun above the top outer corner of the kneecap, on the line to the front hip bone, the ASIS. How to find it. Place the wrist crease on the middle of the kneecap, fingers up the thigh. The point is at the tip of the middle finger. Needle depth: 1–1.5 cun, perpendicular. Traditional uses: thigh pain, leg weakness, and knee stiffness. Caution. Avoid superficial veins.",
+  "source": {
+   "pinyin": "Futu",
+   "chinese": "伏兔",
+   "english": "Crouching Rabbit",
+   "location": "Front of the thigh, 6 cun above the top outer corner of the kneecap, on the line to the front hip bone (ASIS).",
+   "how_to_find": "Place the wrist crease on the middle of the kneecap, fingers up the thigh. The point is at the tip of the middle finger.",
+   "needle_depth": "1–1.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Thigh pain",
+    "Leg weakness",
+    "Knee stiffness"
+   ],
+   "cautions": "Avoid superficial veins."
+  }
+ },
+ {
+  "code": "ST33",
+  "file": "ST33-yinshi.mp3",
+  "seconds": 31.3,
+  "transcript": "ST33. 陰市 Yin Market. Location. Front of the thigh, 3 cun above the top outer corner of the kneecap. How to find it. Measure four finger widths up from the kneecap, on the line to the front hip bone, the ASIS. Needle depth: 1–1.5 cun, perpendicular. Traditional uses: knee pain and stiffness, leg weakness, and cold feeling in the leg. Caution. Avoid superficial veins.",
+  "source": {
+   "pinyin": "Yinshi",
+   "chinese": "陰市",
+   "english": "Yin Market",
+   "location": "Front of the thigh, 3 cun above the top outer corner of the kneecap.",
+   "how_to_find": "Measure four finger widths up from the kneecap, on the line to the front hip bone (ASIS).",
+   "needle_depth": "1–1.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Knee pain and stiffness",
+    "Leg weakness",
+    "Cold feeling in the leg"
+   ],
+   "cautions": "Avoid superficial veins."
+  }
+ },
+ {
+  "code": "ST34",
+  "file": "ST34-liangqiu.mp3",
+  "seconds": 29.9,
+  "transcript": "ST34. 梁丘 Ridge Mound. Location. Front of the thigh, 2 cun above the top outer corner of the kneecap. How to find it. Tense the thigh. The point is in the hollow that appears above the outer corner of the kneecap. Needle depth: 1–1.2 cun, perpendicular. Traditional uses: acute stomach pain, knee pain and swelling, and breast pain. Caution. Do not needle towards the knee joint.",
+  "source": {
+   "pinyin": "Liangqiu",
+   "chinese": "梁丘",
+   "english": "Ridge Mound",
+   "location": "Front of the thigh, 2 cun above the top outer corner of the kneecap.",
+   "how_to_find": "Tense the thigh. The point is in the hollow that appears above the outer corner of the kneecap.",
+   "needle_depth": "1–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Acute stomach pain",
+    "Knee pain and swelling",
+    "Breast pain"
+   ],
+   "cautions": "Do not needle towards the knee joint."
+  }
+ },
+ {
+  "code": "ST35",
+  "file": "ST35-dubi.mp3",
+  "seconds": 33.3,
+  "transcript": "ST35. 犢鼻 Calf's Nose. Location. Knee, in the hollow just below the kneecap, outside the patellar tendon. How to find it. Bend the knee a little. Two hollows appear below the kneecap; the point is in the outer one. Needle depth: 0.5–1 cun, slightly inwards. Traditional uses: knee pain and swelling, knee stiffness, and weak knee. Caution. The needle can enter the knee joint. Strict clean technique; do not use on infected skin.",
+  "source": {
+   "pinyin": "Dubi",
+   "chinese": "犢鼻",
+   "english": "Calf's Nose",
+   "location": "Knee, in the hollow just below the kneecap, outside the patellar tendon.",
+   "how_to_find": "Bend the knee a little. Two hollows appear below the kneecap; the point is in the outer one.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Slightly inwards",
+   "uses": [
+    "Knee pain and swelling",
+    "Knee stiffness",
+    "Weak knee"
+   ],
+   "cautions": "The needle can enter the knee joint. Strict clean technique; do not use on infected skin."
+  }
+ },
+ {
+  "code": "ST36",
+  "file": "ST36-zusanli.mp3",
+  "seconds": 38.8,
+  "transcript": "ST36. 足三里 Leg Three Miles. Location. Outer front of the leg, 3 cun below ST35, one finger width outside the front edge of the shin bone. How to find it. Place four fingers below ST35. The point is one finger width out from the shin bone. Needle depth: 0.5–1.2 cun, perpendicular. Traditional uses: stomach pain and poor digestion, tiredness, and knee and leg pain. Caution. The deep peroneal nerve and an artery run below. Do not use strong needling.",
+  "source": {
+   "pinyin": "Zusanli",
+   "chinese": "足三里",
+   "english": "Leg Three Miles",
+   "location": "Outer front of the leg, 3 cun below ST35, one finger width outside the front edge of the shin bone.",
+   "how_to_find": "Place four fingers below ST35. The point is one finger width out from the shin bone.",
+   "needle_depth": "0.5–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Stomach pain and poor digestion",
+    "Tiredness",
+    "Knee and leg pain"
+   ],
+   "cautions": "The deep peroneal nerve and an artery run below. Do not use strong needling."
+  }
+ },
+ {
+  "code": "ST37",
+  "file": "ST37-shangjuxu.mp3",
+  "seconds": 36.0,
+  "transcript": "ST37. 上巨虛 Upper Great Void. Location. Outer front of the leg, 6 cun below ST35, one finger width outside the shin bone. How to find it. Measure 3 cun, four finger widths, down from ST36. Needle depth: 0.5–1.2 cun, perpendicular. Traditional uses: diarrhoea or constipation, belly pain, and leg weakness or pain. Caution. The deep peroneal nerve and an artery run below. Do not use strong needling.",
+  "source": {
+   "pinyin": "Shangjuxu",
+   "chinese": "上巨虛",
+   "english": "Upper Great Void",
+   "location": "Outer front of the leg, 6 cun below ST35, one finger width outside the shin bone.",
+   "how_to_find": "Measure 3 cun (four finger widths) down from ST36.",
+   "needle_depth": "0.5–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Diarrhoea or constipation",
+    "Belly pain",
+    "Leg weakness or pain"
+   ],
+   "cautions": "The deep peroneal nerve and an artery run below. Do not use strong needling."
+  }
+ },
+ {
+  "code": "ST38",
+  "file": "ST38-tiaokou.mp3",
+  "seconds": 35.1,
+  "transcript": "ST38. 條口 Narrow Opening. Location. Outer front of the leg, 8 cun below ST35, one finger width outside the shin bone. How to find it. The point is midway between ST35 and the outer ankle bone. Needle depth: 1–1.5 cun, perpendicular. Traditional uses: frozen shoulder and shoulder pain, leg pain or numbness, and belly pain. Caution. The deep peroneal nerve and an artery run below. Do not use strong needling.",
+  "source": {
+   "pinyin": "Tiaokou",
+   "chinese": "條口",
+   "english": "Narrow Opening",
+   "location": "Outer front of the leg, 8 cun below ST35, one finger width outside the shin bone.",
+   "how_to_find": "The point is midway between ST35 and the outer ankle bone.",
+   "needle_depth": "1–1.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Frozen shoulder and shoulder pain",
+    "Leg pain or numbness",
+    "Belly pain"
+   ],
+   "cautions": "The deep peroneal nerve and an artery run below. Do not use strong needling."
+  }
+ },
+ {
+  "code": "ST39",
+  "file": "ST39-xiajuxu.mp3",
+  "seconds": 35.2,
+  "transcript": "ST39. 下巨虛 Lower Great Void. Location. Outer front of the leg, 9 cun below ST35, one finger width outside the shin bone. How to find it. Measure 3 cun, four finger widths, down from ST37. Needle depth: 0.5–1.2 cun, perpendicular. Traditional uses: lower belly pain, diarrhoea, and leg weakness or pain. Caution. The deep peroneal nerve and an artery run below. Do not use strong needling.",
+  "source": {
+   "pinyin": "Xiajuxu",
+   "chinese": "下巨虛",
+   "english": "Lower Great Void",
+   "location": "Outer front of the leg, 9 cun below ST35, one finger width outside the shin bone.",
+   "how_to_find": "Measure 3 cun (four finger widths) down from ST37.",
+   "needle_depth": "0.5–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Lower belly pain",
+    "Diarrhoea",
+    "Leg weakness or pain"
+   ],
+   "cautions": "The deep peroneal nerve and an artery run below. Do not use strong needling."
+  }
+ },
+ {
+  "code": "ST40",
+  "file": "ST40-fenglong.mp3",
+  "seconds": 34.2,
+  "transcript": "ST40. 豐隆 Abundant Bulge. Location. Outer front of the leg, 8 cun above the outer ankle bone, two finger widths outside the shin bone. How to find it. Find ST38, then move one more finger width outwards. Needle depth: 0.5–1.2 cun, perpendicular. Traditional uses: phlegm and cough, dizziness and headache, and leg pain. Caution. The peroneal nerve is close. Stop if there is an electric feeling down the leg.",
+  "source": {
+   "pinyin": "Fenglong",
+   "chinese": "豐隆",
+   "english": "Abundant Bulge",
+   "location": "Outer front of the leg, 8 cun above the outer ankle bone, two finger widths outside the shin bone.",
+   "how_to_find": "Find ST38, then move one more finger width outwards.",
+   "needle_depth": "0.5–1.2 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Phlegm and cough",
+    "Dizziness and headache",
+    "Leg pain"
+   ],
+   "cautions": "The peroneal nerve is close. Stop if there is an electric feeling down the leg."
+  }
+ },
+ {
+  "code": "ST42",
+  "file": "ST42-chongyang.mp3",
+  "seconds": 35.0,
+  "transcript": "ST42. 衝陽 Rushing Yang. Location. Highest part of the top of the foot, beside the pulse, in line with the 2nd and 3rd toes. How to find it. Slide up from the 2nd toe to the highest part of the foot, until you feel the pulse. Needle depth: 0.2–0.3 cun, perpendicular. Traditional uses: foot pain or weakness, facial droop, and toothache. Caution. The dorsalis pedis artery is directly beside this point. Feel the pulse and avoid it.",
+  "source": {
+   "pinyin": "Chongyang",
+   "chinese": "衝陽",
+   "english": "Rushing Yang",
+   "location": "Highest part of the top of the foot, beside the pulse, in line with the 2nd and 3rd toes.",
+   "how_to_find": "Slide up from the 2nd toe to the highest part of the foot, until you feel the pulse.",
+   "needle_depth": "0.2–0.3 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Foot pain or weakness",
+    "Facial droop",
+    "Toothache"
+   ],
+   "cautions": "The dorsalis pedis artery is directly beside this point. Feel the pulse and avoid it."
+  }
+ },
+ {
+  "code": "ST43",
+  "file": "ST43-xiangu.mp3",
+  "seconds": 34.5,
+  "transcript": "ST43. 陷谷 Sunken Valley. Location. Top of the foot, between the 2nd and 3rd foot bones, in the hollow behind the 2nd toe joint. How to find it. Slide up from the web between the 2nd and 3rd toes until your finger drops into a hollow. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: foot pain and swelling, puffy face or eyes, and belly rumbling. Caution. Avoid the superficial veins on the top of the foot.",
+  "source": {
+   "pinyin": "Xiangu",
+   "chinese": "陷谷",
+   "english": "Sunken Valley",
+   "location": "Top of the foot, between the 2nd and 3rd foot bones, in the hollow behind the 2nd toe joint.",
+   "how_to_find": "Slide up from the web between the 2nd and 3rd toes until your finger drops into a hollow.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Foot pain and swelling",
+    "Puffy face or eyes",
+    "Belly rumbling"
+   ],
+   "cautions": "Avoid the superficial veins on the top of the foot."
+  }
+ },
+ {
+  "code": "ST44",
+  "file": "ST44-neiting.mp3",
+  "seconds": 32.2,
+  "transcript": "ST44. 內庭 Inner Courtyard. Location. Top of the foot, just behind the web between the 2nd and 3rd toes. How to find it. Press the two toes together. The point is at the end of the crease between them. Needle depth: 0.3–0.5 cun, perpendicular or oblique upwards. Traditional uses: toothache, sore throat, and stomach pain or heartburn. Caution. A sensitive point. Insert gently.",
+  "source": {
+   "pinyin": "Neiting",
+   "chinese": "內庭",
+   "english": "Inner Courtyard",
+   "location": "Top of the foot, just behind the web between the 2nd and 3rd toes.",
+   "how_to_find": "Press the two toes together. The point is at the end of the crease between them.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular or oblique upwards",
+   "uses": [
+    "Toothache",
+    "Sore throat",
+    "Stomach pain or heartburn"
+   ],
+   "cautions": "A sensitive point. Insert gently."
+  }
+ },
+ {
+  "code": "ST45",
+  "file": "ST45-lidui.mp3",
+  "seconds": 34.7,
+  "transcript": "ST45. 厲兌 Strict Exchange. Location. 2nd toe, outer side, about 0.1 cun from the corner of the nail. How to find it. Draw one line along the outer edge of the nail and one along its base. The point is where they meet. Needle depth: 0.1 cun, oblique, or prick to bleed. Traditional uses: vivid dreams and poor sleep, toothache, and nosebleed. Caution. Very shallow only. Use a sterile single-use lancet if bleeding.",
+  "source": {
+   "pinyin": "Lidui",
+   "chinese": "厲兌",
+   "english": "Strict Exchange",
+   "location": "2nd toe, outer side, about 0.1 cun from the corner of the nail.",
+   "how_to_find": "Draw one line along the outer edge of the nail and one along its base. The point is where they meet.",
+   "needle_depth": "0.1 cun",
+   "needle_angle": "Oblique, or prick to bleed",
+   "uses": [
+    "Vivid dreams and poor sleep",
+    "Toothache",
+    "Nosebleed"
+   ],
+   "cautions": "Very shallow only. Use a sterile single-use lancet if bleeding."
+  }
+ }
+]

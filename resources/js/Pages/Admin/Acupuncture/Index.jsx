@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
-import { Compass, Search, Eye, X, AlertTriangle, ShieldAlert, Ban } from 'lucide-react';
+import { Compass, Search, Eye, X, AlertTriangle, ShieldAlert, Ban, Volume2, Pause } from 'lucide-react';
 
 const STATUS_STYLES = {
     approved: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
@@ -19,6 +19,35 @@ export default function AdminAcupunctureIndex({
     const [reviewStatus, setReviewStatus] = useState(filters.review_status || 'all');
     const [meridian, setMeridian] = useState(filters.meridian || 'all');
     const [previewPoint, setPreviewPoint] = useState(null);
+    const [playingCode, setPlayingCode] = useState(null);
+    const adminAudioRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (adminAudioRef.current) {
+                adminAudioRef.current.pause();
+                adminAudioRef.current.removeAttribute('src');
+            }
+        };
+    }, []);
+
+    const handleToggleVoice = (point) => {
+        const el = adminAudioRef.current;
+        if (!el || !point.audio_url) return;
+
+        if (playingCode === point.code) {
+            el.pause();
+            setPlayingCode(null);
+            return;
+        }
+
+        el.pause();
+        el.src = point.audio_url;
+        el.currentTime = 0;
+        el.play()
+            .then(() => setPlayingCode(point.code))
+            .catch(() => setPlayingCode(null));
+    };
 
     const applyFilters = (overrides = {}) => {
         const params = {};
@@ -144,6 +173,12 @@ export default function AdminAcupunctureIndex({
                 </form>
 
                 {/* Table */}
+                <audio
+                    ref={adminAudioRef}
+                    preload="none"
+                    onEnded={() => setPlayingCode(null)}
+                    onError={() => setPlayingCode(null)}
+                />
                 <div className="rounded-xl border border-slate-800 bg-slate-900 overflow-x-auto">
                     <table className="w-full text-left text-sm">
                         <thead className="border-b border-slate-800 text-xs uppercase text-slate-400 bg-slate-950/60">
@@ -151,6 +186,7 @@ export default function AdminAcupunctureIndex({
                                 <th className="px-4 py-3">Code</th>
                                 <th className="px-4 py-3">Name</th>
                                 <th className="px-4 py-3">Review Status</th>
+                                <th className="px-4 py-3">Voice</th>
                                 <th className="px-4 py-3">Review Note</th>
                                 <th className="px-4 py-3 text-right">Publish</th>
                                 <th className="px-4 py-3 text-right">Preview</th>
@@ -178,6 +214,35 @@ export default function AdminAcupunctureIndex({
                                             >
                                                 {p.review_status}
                                             </span>
+                                        </td>
+                                        <td className="px-4 py-3 whitespace-nowrap">
+                                            <div className="flex items-center gap-2">
+                                                <span
+                                                    className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium border ${
+                                                        p.voice_status === 'Yes'
+                                                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                                                            : p.voice_status === 'Text changed'
+                                                            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                                                            : 'bg-slate-800 text-slate-400 border-slate-700'
+                                                    }`}
+                                                >
+                                                    {p.voice_status || 'No'}
+                                                </span>
+                                                {p.audio_url && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleToggleVoice(p)}
+                                                        aria-label={playingCode === p.code ? `Pause ${p.code} voice` : `Play ${p.code} voice`}
+                                                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs text-violet-300"
+                                                    >
+                                                        {playingCode === p.code ? (
+                                                            <Pause className="w-3 h-3" />
+                                                        ) : (
+                                                            <Volume2 className="w-3 h-3" />
+                                                        )}
+                                                    </button>
+                                                )}
+                                            </div>
                                         </td>
                                         <td className="px-4 py-3 text-xs text-slate-300 max-w-md">
                                             {p.review_note || <span className="text-slate-600">—</span>}

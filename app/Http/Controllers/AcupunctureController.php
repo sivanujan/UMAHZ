@@ -152,6 +152,8 @@ class AcupunctureController extends Controller
             ->orderBy('number')
             ->first(['code', 'slug', 'pinyin', 'english', 'number']);
 
+        $hasValidAudio = $point->hasValidAudio();
+
         return Inertia::render('Acupuncture/Point', [
             'point' => [
                 'id' => $point->id,
@@ -173,6 +175,9 @@ class AcupunctureController extends Controller
                 'high_risk' => $point->high_risk,
                 'do_not_needle' => $point->do_not_needle,
                 'poster_url' => $point->poster_url,
+                'audio_url' => $hasValidAudio ? $point->audio_url : null,
+                'audio_seconds' => $hasValidAudio ? $point->audio_seconds : null,
+                'audio_transcript' => $hasValidAudio ? $point->audio_transcript : null,
                 'meridian' => $point->meridian ? [
                     'code' => $point->meridian->code,
                     'slug' => $point->meridian->slug,
@@ -215,6 +220,7 @@ class AcupunctureController extends Controller
             'high_risk' => $p->high_risk,
             'do_not_needle' => $p->do_not_needle,
             'poster_url' => $p->poster_url,
+            'has_audio' => $p->hasValidAudio(),
         ];
     }
 }
