@@ -5,7 +5,7 @@ import TestVideoPlayer from '@/Components/TestVideoPlayer';
 import TestGuide, { parseTestSteps } from '@/Components/ClinicalTests/TestGuide';
 import {
     Activity, Search, Plus, Edit3, Trash2, CheckCircle2,
-    Layers, Check, X, ChevronLeft, ChevronRight, AlertCircle,
+    Layers, Check, X, ChevronLeft, ChevronRight, AlertCircle, AlertTriangle,
     ShieldCheck, Building2, Video, Play, BookOpen, Lightbulb
 } from 'lucide-react';
 
@@ -1022,15 +1022,27 @@ export default function TestsIndex({
                                 )}
 
                                 {viewingTest.clinical_tip && (
-                                    <div className="p-3 rounded-xl border border-dashed border-[#5B2EFF]/40 bg-[#F7F4FF] dark:bg-purple-950/20 text-[#1E0B3C] dark:text-purple-100 flex items-start gap-2">
-                                        <Lightbulb className="w-4 h-4 text-[#8200db] dark:text-purple-400 shrink-0 mt-0.5" />
-                                        <div>
-                                            <h4 className="text-[11px] font-bold text-[#8200db] dark:text-purple-300 uppercase tracking-wider mb-0.5">
-                                                Clinical Tip
-                                            </h4>
-                                            <p className="leading-relaxed">{viewingTest.clinical_tip}</p>
+                                    viewingTest.clinical_tip.startsWith('SAFETY:') ? (
+                                        <div className="p-3 rounded-xl border-2 border-red-500/60 bg-red-50 dark:bg-red-950/30 text-red-950 dark:text-red-100 flex items-start gap-2.5">
+                                            <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                                            <div>
+                                                <h4 className="text-[11px] font-bold text-red-700 dark:text-red-300 uppercase tracking-wider mb-0.5">
+                                                    Safety Warning
+                                                </h4>
+                                                <p className="leading-relaxed font-medium">{viewingTest.clinical_tip}</p>
+                                            </div>
                                         </div>
-                                    </div>
+                                    ) : (
+                                        <div className="p-3 rounded-xl border border-dashed border-[#5B2EFF]/40 bg-[#F7F4FF] dark:bg-purple-950/20 text-[#1E0B3C] dark:text-purple-100 flex items-start gap-2">
+                                            <Lightbulb className="w-4 h-4 text-[#8200db] dark:text-purple-400 shrink-0 mt-0.5" />
+                                            <div>
+                                                <h4 className="text-[11px] font-bold text-[#8200db] dark:text-purple-300 uppercase tracking-wider mb-0.5">
+                                                    Clinical Tip
+                                                </h4>
+                                                <p className="leading-relaxed">{viewingTest.clinical_tip}</p>
+                                            </div>
+                                        </div>
+                                    )
                                 )}
 
                                 {viewingTest.interpretation_notes && (

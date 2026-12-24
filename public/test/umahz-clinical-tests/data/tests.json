@@ -758,5 +758,1125 @@
     "poster_png": "posters/38-upper-limb-tension-test-4.png",
     "image": "images/38-upper-limb-tension-test-4.webp",
     "image_jpg": "images/38-upper-limb-tension-test-4.jpg"
+  },
+  {
+    "id": 39,
+    "slug": "mortons-test",
+    "name": "Morton's Test",
+    "region": "Ankle & Foot",
+    "assesses": "Morton's neuroma or metatarsal stress fracture",
+    "steps": [
+      "Patient lies supine with the legs straight and the foot relaxed.",
+      "Support the heel with one hand.",
+      "Wrap your other hand around the forefoot, with your thumb and fingers on opposite sides of the metatarsal heads.",
+      "Squeeze the metatarsal heads together and ask about pain or tingling."
+    ],
+    "positive": "Pain in the forefoot, or pain or tingling into the toes. Suggests a neuroma or a metatarsal stress fracture.",
+    "negative": "No pain or tingling with the squeeze; the same feeling on both sides.",
+    "tip": "Pain directly on one metatarsal bone suggests a stress fracture. Pain between two bones that shoots into the toes suggests a neuroma.",
+    "poster": "posters-webp/39-mortons-test.webp",
+    "poster_png": "posters/39-mortons-test.png",
+    "image": "images/39-mortons-test.webp",
+    "image_jpg": "images/39-mortons-test.jpg"
+  },
+  {
+    "id": 40,
+    "slug": "homans-sign",
+    "name": "Homans Sign",
+    "region": "Ankle & Foot",
+    "assesses": "Possible deep vein thrombosis (DVT) in the calf",
+    "steps": [
+      "Patient lies supine with the legs straight and relaxed.",
+      "Place one hand just above the knee to keep it fully extended.",
+      "Wrap your other hand around the heel and lay your forearm flat along the sole of the foot.",
+      "Lean your forearm in to gently dorsiflex the ankle. Ask about calf pain, and compare with the other leg."
+    ],
+    "positive": "Pain in the calf when the foot is dorsiflexed. A possible sign of deep vein thrombophlebitis (DVT).",
+    "negative": "No calf pain; only a mild, equal stretch on both sides.",
+    "tip": "This test alone cannot confirm or rule out DVT. If the calf is swollen, warm, red or tender, do not massage it. Refer for urgent medical assessment.",
+    "poster": "posters-webp/40-homans-sign.webp",
+    "poster_png": "posters/40-homans-sign.png",
+    "image": "images/40-homans-sign.webp",
+    "image_jpg": "images/40-homans-sign.jpg"
+  },
+  {
+    "id": 41,
+    "slug": "feiss-line",
+    "name": "Feiss Line",
+    "region": "Ankle & Foot",
+    "assesses": "Flatfoot (dropped medial arch)",
+    "steps": [
+      "With the foot non-weight bearing, mark the tip of the medial malleolus and the first metatarsophalangeal (MTP) joint.",
+      "Draw a line between the two marks, then mark the navicular tubercle.",
+      "Ask the patient to stand with full weight on both feet.",
+      "See how far the navicular tubercle drops below the line towards the floor."
+    ],
+    "positive": "The tubercle drops towards the floor: 1/3 of the distance = 1st degree flatfoot, 2/3 = 2nd degree, on the floor = 3rd degree.",
+    "negative": "The navicular tubercle stays on or close to the line when standing.",
+    "tip": "Compare both feet. A foot that looks flat before weight is put on it suggests a rigid flatfoot rather than a flexible one.",
+    "poster": "posters-webp/41-feiss-line.webp",
+    "poster_png": "posters/41-feiss-line.png",
+    "image": "images/41-feiss-line.webp",
+    "image_jpg": "images/41-feiss-line.jpg"
+  },
+  {
+    "id": 42,
+    "slug": "dorsiflexion-eversion-test",
+    "name": "Dorsiflexion/Eversion Test",
+    "region": "Ankle & Foot",
+    "assesses": "Tarsal tunnel syndrome (posterior tibial nerve)",
+    "steps": [
+      "Patient sits on the edge of the table with the lower leg relaxed.",
+      "Support the heel with one hand and hold the forefoot with the other.",
+      "Bring the foot up fully (dorsiflexion) and turn the sole outward (eversion), with the toes extended.",
+      "Hold for 5 to 10 seconds and ask about pain, tingling or numbness."
+    ],
+    "positive": "Pain or tingling around the medial heel and medial arch. Suggests posterior tibial nerve compression (tarsal tunnel syndrome).",
+    "negative": "No pain or tingling; only a mild stretch, equal on both sides.",
+    "tip": "Tapping behind the medial malleolus during the hold (Tinel's sign) can help confirm the finding. Compare both feet.",
+    "poster": "posters-webp/42-dorsiflexion-eversion-test.webp",
+    "poster_png": "posters/42-dorsiflexion-eversion-test.png",
+    "image": "images/42-dorsiflexion-eversion-test.webp",
+    "image_jpg": "images/42-dorsiflexion-eversion-test.jpg"
+  },
+  {
+    "id": 43,
+    "slug": "tinels-sign-ankle",
+    "name": "Tinel's Sign at the Ankle",
+    "region": "Ankle & Foot",
+    "assesses": "Posterior tibial or deep peroneal nerve irritation",
+    "steps": [
+      "Patient lies supine or sits with the foot relaxed and supported.",
+      "Hold the forefoot gently with one hand.",
+      "Tap lightly behind the medial malleolus, over the posterior tibial nerve.",
+      "Then tap the front of the ankle, over the deep peroneal nerve."
+    ],
+    "positive": "Pain or tingling into the foot. Behind the malleolus: posterior tibial nerve (tarsal tunnel). Front of the ankle: deep peroneal nerve.",
+    "negative": "Only light tapping is felt, with no tingling or shooting pain.",
+    "tip": "Posterior tibial symptoms spread to the sole and heel. Deep peroneal symptoms spread to the skin between the first and second toes.",
+    "poster": "posters-webp/43-tinels-sign-ankle.webp",
+    "poster_png": "posters/43-tinels-sign-ankle.png",
+    "image": "images/43-tinels-sign-ankle.webp",
+    "image_jpg": "images/43-tinels-sign-ankle.jpg"
+  },
+  {
+    "id": 44,
+    "slug": "buergers-test",
+    "name": "Buerger's Test",
+    "region": "Ankle & Foot",
+    "assesses": "Poor arterial blood supply to the legs",
+    "steps": [
+      "Patient lies supine and relaxed, with both feet bare.",
+      "Raise the leg to 45 degrees with the knee straight, and hold it for 1 to 2 minutes.",
+      "Watch the colour of the foot while it is raised.",
+      "Then sit the patient up with the legs hanging over the table, and time how long the colour takes to return."
+    ],
+    "positive": "The foot turns pale soon after it is raised, and the colour takes 1 to 2 minutes to return when sitting. Suggests poor arterial supply.",
+    "negative": "The foot stays pink when raised, or the colour returns quickly when sitting.",
+    "tip": "On darker skin, check the sole and nail beds. A cold, painful or numb foot with no pulse is an emergency: refer immediately.",
+    "poster": "posters-webp/44-buergers-test.webp",
+    "poster_png": "posters/44-buergers-test.png",
+    "image": "images/44-buergers-test.webp",
+    "image_jpg": "images/44-buergers-test.jpg"
+  },
+  {
+    "id": 45,
+    "slug": "kleiger-test",
+    "name": "Kleiger Test",
+    "region": "Ankle & Foot",
+    "assesses": "Tibiofibular syndesmosis injury (high ankle sprain)",
+    "steps": [
+      "Patient sits with the knee bent to 90 degrees and the lower leg hanging over the table.",
+      "Hold the upper shin still with one hand.",
+      "With your other hand, hold the foot with the ankle at 90 degrees.",
+      "Gently turn the foot outward (lateral rotation) and ask about pain."
+    ],
+    "positive": "Pain in the shin or front of the ankle, over the syndesmosis. Suggests a tibiofibular syndesmosis injury.",
+    "negative": "No pain when the foot is turned; the movement feels the same on both sides.",
+    "tip": "Pain on the inner side of the ankle instead suggests a deltoid ligament injury. After trauma, rule out a fracture before testing.",
+    "poster": "posters-webp/45-kleiger-test.webp",
+    "poster_png": "posters/45-kleiger-test.png",
+    "image": "images/45-kleiger-test.webp",
+    "image_jpg": "images/45-kleiger-test.jpg"
+  },
+  {
+    "id": 46,
+    "slug": "maudsleys-test",
+    "name": "Maudsley's Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Lateral epicondylalgia (tennis elbow)",
+    "steps": [
+      "Patient sits with the forearm resting on the table, palm facing down and fingers straight.",
+      "Keep the forearm still with one hand.",
+      "Place your fingers on the back of the patient's middle (3rd) finger, at the middle joint.",
+      "Ask the patient to lift the middle finger while you press down against it."
+    ],
+    "positive": "Pain at the lateral epicondyle (outer elbow) when lifting the middle finger. Suggests lateral epicondylalgia (tennis elbow).",
+    "negative": "No outer elbow pain; the finger is strong against resistance.",
+    "tip": "Pain further down the forearm, below the elbow, can suggest radial tunnel syndrome instead. Compare with Cozen's and Mill's tests.",
+    "poster": "posters-webp/46-maudsleys-test.webp",
+    "poster_png": "posters/46-maudsleys-test.png",
+    "image": "images/46-maudsleys-test.webp",
+    "image_jpg": "images/46-maudsleys-test.jpg"
+  },
+  {
+    "id": 47,
+    "slug": "elbow-valgus-instability-test",
+    "name": "Elbow Valgus Instability Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Medial (ulnar) collateral ligament of the elbow",
+    "steps": [
+      "Patient's arm is relaxed in front, palm facing up and elbow bent about 20 to 30 degrees.",
+      "Hold the outer side of the elbow to keep it still, and feel the medial ligament with your fingers.",
+      "Hold the forearm just above the wrist with your other hand.",
+      "Gently move the forearm outward (abduction) to stress the inner side of the elbow."
+    ],
+    "positive": "Pain, looseness or a soft end feel at the inner elbow. Suggests medial collateral ligament instability.",
+    "negative": "Firm end feel with no pain or gapping, equal to the other elbow.",
+    "tip": "Keep the elbow slightly bent. In full extension the bones lock together and can hide a loose ligament. Always compare both sides.",
+    "poster": "posters-webp/47-elbow-valgus-instability-test.webp",
+    "poster_png": "posters/47-elbow-valgus-instability-test.png",
+    "image": "images/47-elbow-valgus-instability-test.webp",
+    "image_jpg": "images/47-elbow-valgus-instability-test.jpg"
+  },
+  {
+    "id": 48,
+    "slug": "elbow-varus-instability-test",
+    "name": "Elbow Varus Instability Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Lateral (radial) collateral ligament of the elbow",
+    "steps": [
+      "Patient's arm is relaxed in front, palm facing up and elbow bent 20 to 30 degrees.",
+      "Hold the inner side of the elbow to keep it still, and feel the lateral ligament with your thumb.",
+      "Hold the forearm just above the wrist with your other hand.",
+      "Gently move the forearm inward (adduction) to stress the outer side of the elbow."
+    ],
+    "positive": "Pain, looseness or a soft end feel at the outer elbow. Suggests lateral collateral ligament instability.",
+    "negative": "Firm end feel with no pain or gapping, equal to the other elbow.",
+    "tip": "Stop the shoulder from rotating during the test, because it can look like movement at the elbow. Always compare both sides.",
+    "poster": "posters-webp/48-elbow-varus-instability-test.webp",
+    "poster_png": "posters/48-elbow-varus-instability-test.png",
+    "image": "images/48-elbow-varus-instability-test.webp",
+    "image_jpg": "images/48-elbow-varus-instability-test.jpg"
+  },
+  {
+    "id": 49,
+    "slug": "pronator-teres-syndrome-test",
+    "name": "Pronator Teres Syndrome Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Median nerve compression at the pronator teres",
+    "steps": [
+      "Patient sits with the elbow bent to 90 degrees and the thumb facing up.",
+      "Support the elbow with one hand and hold the patient's hand as in a firm handshake.",
+      "Ask the patient to turn the palm down (pronation) while you resist the movement.",
+      "Hold the resistance and ask about tingling in the thumb, index and middle fingers."
+    ],
+    "positive": "Tingling in the median nerve area: thumb, index, middle and half of the ring finger. Suggests compression at the pronator teres.",
+    "negative": "No tingling; strong, pain-free pronation, equal on both sides.",
+    "tip": "Slowly straightening the elbow while the patient keeps resisting can bring on the symptoms. Compare with Phalen's test to help rule out carpal tunnel syndrome.",
+    "poster": "posters-webp/49-pronator-teres-syndrome-test.webp",
+    "poster_png": "posters/49-pronator-teres-syndrome-test.png",
+    "image": "images/49-pronator-teres-syndrome-test.webp",
+    "image_jpg": "images/49-pronator-teres-syndrome-test.jpg"
+  },
+  {
+    "id": 50,
+    "slug": "murphys-sign-wrist",
+    "name": "Murphy's Sign (Wrist)",
+    "region": "Elbow & Wrist",
+    "assesses": "Lunate dislocation",
+    "steps": [
+      "Patient rests the forearm on the table with the palm facing down.",
+      "Ask the patient to make a firm fist.",
+      "Look at the knuckles from the back of the hand, at eye level.",
+      "Check whether the 3rd knuckle is higher than the 2nd and 4th, and compare with the other hand."
+    ],
+    "positive": "The 3rd metacarpal head is level with the 2nd and 4th. Suggests a lunate dislocation.",
+    "negative": "The 3rd knuckle sticks out further than the 2nd and 4th.",
+    "tip": "A suspected lunate dislocation needs urgent X-ray and referral. Ask about tingling in the thumb and fingers, because the median nerve can be compressed.",
+    "poster": "posters-webp/50-murphys-sign-wrist.webp",
+    "poster_png": "posters/50-murphys-sign-wrist.png",
+    "image": "images/50-murphys-sign-wrist.webp",
+    "image_jpg": "images/50-murphys-sign-wrist.jpg"
+  },
+  {
+    "id": 51,
+    "slug": "ulnomeniscotriquetral-dorsal-glide-test",
+    "name": "Ulnomeniscotriquetral Dorsal Glide",
+    "region": "Elbow & Wrist",
+    "assesses": "Disc (TFCC) pathology on the ulnar side of the wrist",
+    "steps": [
+      "Patient's forearm rests on the table with the palm facing down.",
+      "Hold the forearm still with one hand.",
+      "Place your thumb on the back of the ulna, and your index finger underneath on the pisiform.",
+      "Push the pisiform up (dorsally) while your thumb holds the ulna down."
+    ],
+    "positive": "Pain or looseness on the little finger side of the wrist. Suggests disc (TFCC) pathology.",
+    "negative": "No pain, with the same small amount of movement as the other wrist.",
+    "tip": "Pain directly on the pisiform bone can come from the pisiform itself. Always compare with the other wrist.",
+    "poster": "posters-webp/51-ulnomeniscotriquetral-dorsal-glide-test.webp",
+    "poster_png": "posters/51-ulnomeniscotriquetral-dorsal-glide-test.png",
+    "image": "images/51-ulnomeniscotriquetral-dorsal-glide-test.webp",
+    "image_jpg": "images/51-ulnomeniscotriquetral-dorsal-glide-test.jpg"
+  },
+  {
+    "id": 52,
+    "slug": "watson-test-scaphoid-shift",
+    "name": "Watson Test (Scaphoid Shift)",
+    "region": "Elbow & Wrist",
+    "assesses": "Scaphoid subluxation (scapholunate instability)",
+    "steps": [
+      "Patient rests the forearm on the table. Stand on the patient's thumb side.",
+      "Press your thumb firmly on the scaphoid, on the palm side at the base of the thumb, with your fingers behind the wrist.",
+      "With your other hand, start with the wrist in ulnar deviation and slight extension.",
+      "Keep pressing as you move the wrist into radial deviation and slight flexion, then release your thumb."
+    ],
+    "positive": "The scaphoid shifts backward (dorsally) with pain or a clunk. Suggests scaphoid subluxation.",
+    "negative": "No pain or clunk; the scaphoid moves the same as on the other side.",
+    "tip": "A painless clunk on both sides can be normal in loose joints. Pain on the injured side matters most.",
+    "poster": "posters-webp/52-watson-test-scaphoid-shift.webp",
+    "poster_png": "posters/52-watson-test-scaphoid-shift.png",
+    "image": "images/52-watson-test-scaphoid-shift.webp",
+    "image_jpg": "images/52-watson-test-scaphoid-shift.jpg"
+  },
+  {
+    "id": 53,
+    "slug": "allen-test",
+    "name": "Allen Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Blood flow through the radial and ulnar arteries",
+    "steps": [
+      "Ask the patient to open and close the hand several times, then squeeze it into a tight fist.",
+      "Press on both the radial and ulnar arteries at the wrist with your thumbs.",
+      "Ask the patient to open the hand and relax it. The palm should look pale.",
+      "Release one artery and time how long the colour takes to return. Repeat for the other artery."
+    ],
+    "positive": "The hand stays pale, or takes about 20 seconds or more to flush. Suggests reduced flow in the artery you released.",
+    "negative": "The whole hand flushes pink quickly after each artery is released.",
+    "tip": "Do not let the patient overstretch the fingers when opening the hand, because this can keep the palm pale and give a false result.",
+    "poster": "posters-webp/53-allen-test.webp",
+    "poster_png": "posters/53-allen-test.png",
+    "image": "images/53-allen-test.webp",
+    "image_jpg": "images/53-allen-test.jpg"
+  },
+  {
+    "id": 54,
+    "slug": "froments-paper-sign",
+    "name": "Froment's Paper Sign",
+    "region": "Elbow & Wrist",
+    "assesses": "Adductor pollicis weakness (ulnar nerve)",
+    "steps": [
+      "Ask the patient to hold a sheet of paper between the thumb and the side of the index finger, with the thumb straight.",
+      "Hold the other edge of the paper.",
+      "Pull the paper away while the patient tries to keep hold of it.",
+      "Watch the end joint of the thumb, and compare with the other hand."
+    ],
+    "positive": "The tip of the thumb bends (flexes) to keep hold of the paper. Suggests adductor pollicis paralysis from an ulnar nerve problem.",
+    "negative": "The patient holds the paper firmly with the thumb straight.",
+    "tip": "The thumb bends because the flexor pollicis longus (median nerve) takes over for the weak adductor pollicis.",
+    "poster": "posters-webp/54-froments-paper-sign.webp",
+    "poster_png": "posters/54-froments-paper-sign.png",
+    "image": "images/54-froments-paper-sign.webp",
+    "image_jpg": "images/54-froments-paper-sign.jpg"
+  },
+  {
+    "id": 55,
+    "slug": "pinch-grip-test",
+    "name": "Pinch Grip Test",
+    "region": "Elbow & Wrist",
+    "assesses": "Anterior interosseous nerve (branch of the median nerve)",
+    "steps": [
+      "Ask the patient to touch the tip of the index finger to the tip of the thumb.",
+      "The two fingers should make a round \"O\" shape.",
+      "Look at the end joints of the thumb and index finger. Both should be bent.",
+      "Compare with the other hand."
+    ],
+    "positive": "The patient cannot pinch tip to tip, and presses the flat pads together instead. Suggests an anterior interosseous nerve problem.",
+    "negative": "A clear, round \"O\" with a firm tip-to-tip pinch.",
+    "tip": "This nerve does not supply skin feeling, so numbness or tingling points to a different or additional median nerve problem.",
+    "poster": "posters-webp/55-pinch-grip-test.webp",
+    "poster_png": "posters/55-pinch-grip-test.png",
+    "image": "images/55-pinch-grip-test.webp",
+    "image_jpg": "images/55-pinch-grip-test.jpg"
+  },
+  {
+    "id": 56,
+    "slug": "romberg-test",
+    "name": "Romberg Test",
+    "region": "Hip",
+    "assesses": "Balance and proprioception",
+    "steps": [
+      "Patient stands barefoot with the feet together and the arms by the sides.",
+      "Ask the patient to stand still with the eyes open.",
+      "Then ask the patient to close the eyes for at least 20 seconds.",
+      "Stand close with your hands ready, but do not touch the patient."
+    ],
+    "positive": "The patient cannot keep balance, or needs to step, once the eyes are closed. Suggests impaired balance or proprioception.",
+    "negative": "The patient stays steady for at least 20 seconds; a little swaying is normal.",
+    "tip": "Stay close enough to catch the patient at all times. If the patient is already unsteady with the eyes open, consider a cerebellar or vestibular cause.",
+    "poster": "posters-webp/56-romberg-test.webp",
+    "poster_png": "posters/56-romberg-test.png",
+    "image": "images/56-romberg-test.webp",
+    "image_jpg": "images/56-romberg-test.jpg"
+  },
+  {
+    "id": 57,
+    "slug": "hip-scour-test",
+    "name": "Hip Scour (Quadrant) Test",
+    "region": "Hip",
+    "assesses": "Hip joint pathology",
+    "steps": [
+      "Patient lies supine with the hip and knee flexed and the foot off the table.",
+      "Clasp both hands over the knee and press down along the thigh bone, towards the hip joint.",
+      "Keep the pressure on and move the hip in a slow arc, from inward (adduction) to outward (abduction).",
+      "Repeat at different angles of hip flexion and compare with the other side."
+    ],
+    "positive": "Pain, catching or an uneven, gritty movement. Suggests hip joint pathology.",
+    "negative": "Smooth movement with no pain, equal on both sides.",
+    "tip": "Start with light pressure and increase it only if there is no pain. Avoid this test if a fracture, recent hip replacement or dislocation is possible.",
+    "poster": "posters-webp/57-hip-scour-test.webp",
+    "poster_png": "posters/57-hip-scour-test.png",
+    "image": "images/57-hip-scour-test.webp",
+    "image_jpg": "images/57-hip-scour-test.jpg"
+  },
+  {
+    "id": 58,
+    "slug": "craigs-test",
+    "name": "Craig's Test",
+    "region": "Hip",
+    "assesses": "Femoral anteversion or retroversion",
+    "steps": [
+      "Patient lies prone with the knee bent to 90 degrees.",
+      "Feel the greater trochanter on the outer side of the hip with one hand.",
+      "Hold the ankle and slowly rotate the hip medially, letting the lower leg move outward.",
+      "Stop when the trochanter is at its most lateral point, and measure the angle between the lower leg and vertical."
+    ],
+    "positive": "More than 15° = increased anteversion. Less than 8°, or the leg is laterally rotated = retroversion.",
+    "negative": "The angle is between 8° and 15°.",
+    "tip": "Keep the pelvis flat on the table while you rotate the leg. Measure with a goniometer or inclinometer, and compare both sides.",
+    "poster": "posters-webp/58-craigs-test.webp",
+    "poster_png": "posters/58-craigs-test.png",
+    "image": "images/58-craigs-test.webp",
+    "image_jpg": "images/58-craigs-test.jpg"
+  },
+  {
+    "id": 59,
+    "slug": "elys-test",
+    "name": "Ely's Test",
+    "region": "Hip",
+    "assesses": "Rectus femoris tightness",
+    "steps": [
+      "Patient lies prone with both legs straight and the hips flat on the table.",
+      "Place one hand on the lower back to feel for pelvic movement.",
+      "Hold the ankle with your other hand and slowly bend the knee, bringing the heel towards the buttock.",
+      "Watch whether the hip on the same side lifts off the table, and compare both sides."
+    ],
+    "positive": "The hip on the same side flexes and lifts off the table as the knee bends. Suggests a tight rectus femoris.",
+    "negative": "The knee bends fully with the hip staying flat on the table.",
+    "tip": "Bend the knee slowly. Tingling or pain down the front of the thigh can suggest femoral nerve irritation rather than muscle tightness.",
+    "poster": "posters-webp/59-elys-test.webp",
+    "poster_png": "posters/59-elys-test.png",
+    "image": "images/59-elys-test.webp",
+    "image_jpg": "images/59-elys-test.jpg"
+  },
+  {
+    "id": 60,
+    "slug": "noble-compression-test",
+    "name": "Noble Compression Test",
+    "region": "Hip",
+    "assesses": "Iliotibial (IT) band friction syndrome",
+    "steps": [
+      "Patient lies supine with the hip and knee flexed to 90 degrees.",
+      "Press your thumb on the lateral femoral condyle, on the outer side of the knee just above the joint line.",
+      "Keep the pressure on while the patient slowly straightens the hip and knee.",
+      "Ask about pain under your thumb, especially at about 30 degrees of knee flexion."
+    ],
+    "positive": "Pain over the lateral femoral condyle as the knee straightens. Suggests IT band friction syndrome.",
+    "negative": "No pain at the outer knee during the movement.",
+    "tip": "Pain directly on the joint line suggests a meniscus or ligament problem instead. IT band syndrome is common in runners and cyclists.",
+    "poster": "posters-webp/60-noble-compression-test.webp",
+    "poster_png": "posters/60-noble-compression-test.png",
+    "image": "images/60-noble-compression-test.webp",
+    "image_jpg": "images/60-noble-compression-test.jpg"
+  },
+  {
+    "id": 61,
+    "slug": "piriformis-length-test",
+    "name": "Piriformis Length Test",
+    "region": "Hip",
+    "assesses": "Piriformis tightness",
+    "steps": [
+      "Patient lies prone with the thighs close together (hips adducted).",
+      "Ask the patient to bend both knees to 90 degrees.",
+      "ACTIVE: the patient lets both lower legs drop outward on their own. This rotates both hips medially.",
+      "Do not push the legs. Compare how far each leg drops."
+    ],
+    "positive": "One leg drops less than the other, or medial rotation is limited on both sides. Suggests piriformis tightness.",
+    "negative": "Both legs drop outward easily and to the same angle.",
+    "tip": "Watch that the pelvis stays flat on the table and the knees stay together, so the movement comes only from the hips.",
+    "poster": "posters-webp/61-piriformis-length-test.webp",
+    "poster_png": "posters/61-piriformis-length-test.png",
+    "image": "images/61-piriformis-length-test.webp",
+    "image_jpg": "images/61-piriformis-length-test.jpg"
+  },
+  {
+    "id": 62,
+    "slug": "true-leg-length-test",
+    "name": "True Leg Length Test",
+    "region": "Hip",
+    "assesses": "True (structural) leg length difference",
+    "steps": [
+      "Weber-Barstow: patient lies supine with the hips and knees bent and the feet flat. Hold the feet still.",
+      "Ask the patient to lift the pelvis off the table and lower it again. Then straighten both legs evenly.",
+      "Hold the end of the tape on the ASIS (front of the hip bone).",
+      "Measure to the medial malleolus of the same leg. Repeat on the other side."
+    ],
+    "positive": "A difference of more than 1.5 cm between the two legs. Suggests a true leg length discrepancy.",
+    "negative": "The two legs measure the same, or differ by 1.5 cm or less.",
+    "tip": "Measure each leg two or three times and use the average. Keep both legs in the same position, about 15 to 20 cm apart.",
+    "poster": "posters-webp/62-true-leg-length-test.webp",
+    "poster_png": "posters/62-true-leg-length-test.png",
+    "image": "images/62-true-leg-length-test.webp",
+    "image_jpg": "images/62-true-leg-length-test.jpg"
+  },
+  {
+    "id": 63,
+    "slug": "functional-leg-length-test",
+    "name": "Functional Leg Length Test",
+    "region": "Hip",
+    "assesses": "Functional (apparent) leg length difference",
+    "steps": [
+      "Patient lies supine with both legs straight, relaxed and slightly apart. Use the same Weber-Barstow set-up as the true leg length test.",
+      "Hold the end of the tape on the umbilicus (or the xiphoid process).",
+      "Measure to the medial malleolus of one leg.",
+      "Measure to the other leg from the same starting point and compare."
+    ],
+    "positive": "The two measurements are not equal. Suggests a functional leg length discrepancy.",
+    "negative": "Both legs measure the same.",
+    "tip": "If the true leg length is equal but this test is not, look for a pelvic tilt, a hip contracture or a spinal curve as the cause.",
+    "poster": "posters-webp/63-functional-leg-length-test.webp",
+    "poster_png": "posters/63-functional-leg-length-test.png",
+    "image": "images/63-functional-leg-length-test.webp",
+    "image_jpg": "images/63-functional-leg-length-test.jpg"
+  },
+  {
+    "id": 64,
+    "slug": "posterior-labral-tear-test",
+    "name": "Posterior Labral Tear Test",
+    "region": "Hip",
+    "assesses": "Posterior labral tear of the hip",
+    "steps": [
+      "Patient lies supine. Work on the leg closest to you: bend the knee and hold the knee and ankle.",
+      "Start with the hip fully flexed, adducted and medially rotated.",
+      "Slowly move the hip into extension, abduction and lateral rotation, all in one smooth movement.",
+      "Ask about groin pain, and watch for apprehension. Compare both sides."
+    ],
+    "positive": "Groin pain or apprehension, sometimes with a click. Suggests a posterior labral tear.",
+    "negative": "Smooth movement with no pain or apprehension.",
+    "tip": "The FADIR test checks the front (anterior) labrum, and this test checks the back (posterior) labrum. Do both and compare.",
+    "poster": "posters-webp/64-posterior-labral-tear-test.webp",
+    "poster_png": "posters/64-posterior-labral-tear-test.png",
+    "image": "images/64-posterior-labral-tear-test.webp",
+    "image_jpg": "images/64-posterior-labral-tear-test.jpg"
+  },
+  {
+    "id": 65,
+    "slug": "sign-of-the-buttock",
+    "name": "Sign of the Buttock",
+    "region": "Hip",
+    "assesses": "Buttock or hip pathology vs sciatica or tight hamstrings",
+    "steps": [
+      "Patient lies supine. Raise the straight leg until it stops or becomes painful.",
+      "If hip flexion is limited, bend the knee at that point.",
+      "With the knee bent, try to flex the hip further towards the chest.",
+      "Compare how far the hip moves with the knee straight and with the knee bent."
+    ],
+    "positive": "The hip still cannot flex further with the knee bent. Suggests buttock or hip pathology.",
+    "negative": "The hip flexes further once the knee is bent. The limit is from sciatica or tight hamstrings.",
+    "tip": "A positive sign can point to a serious cause such as infection, fracture or tumour. Refer for medical assessment, urgently if there is fever or night pain.",
+    "poster": "posters-webp/65-sign-of-the-buttock.webp",
+    "poster_png": "posters/65-sign-of-the-buttock.png",
+    "image": "images/65-sign-of-the-buttock.webp",
+    "image_jpg": "images/65-sign-of-the-buttock.jpg"
+  },
+  {
+    "id": 66,
+    "slug": "brudzinski-kernig-test",
+    "name": "Brudzinski-Kernig Test",
+    "region": "Lumbar Spine",
+    "assesses": "Meningeal irritation or nerve root compression",
+    "steps": [
+      "Patient lies supine with the hands cupped behind the head.",
+      "Ask the patient to flex the neck, bringing the chin to the chest (Brudzinski part).",
+      "Ask the patient to raise one leg with the knee straight until pain is felt.",
+      "Then ask the patient to bend the knee (Kernig part), and see whether the pain goes away."
+    ],
+    "positive": "Pain with neck flexion and hip flexion that disappears when the knee is bent. Suggests meningeal irritation or nerve root compression.",
+    "negative": "No pain with neck flexion or the leg raise; only a normal hamstring stretch.",
+    "tip": "Fever, severe headache, a stiff neck, confusion or a rash can mean meningitis. This is an emergency: send the patient to hospital immediately.",
+    "poster": "posters-webp/66-brudzinski-kernig-test.webp",
+    "poster_png": "posters/66-brudzinski-kernig-test.png",
+    "image": "images/66-brudzinski-kernig-test.webp",
+    "image_jpg": "images/66-brudzinski-kernig-test.jpg"
+  },
+  {
+    "id": 67,
+    "slug": "90-90-straight-leg-raise",
+    "name": "90-90 Straight Leg Raise",
+    "region": "Lumbar Spine",
+    "assesses": "Hamstring tightness (contracture)",
+    "steps": [
+      "Patient lies supine and flexes both hips to 90 degrees, with the knees bent.",
+      "The patient can hold behind the thighs to keep them still.",
+      "Ask the patient to straighten one knee as far as possible, keeping the thigh vertical.",
+      "Measure the angle behind the knee (popliteal angle). Repeat on the other side."
+    ],
+    "positive": "The popliteal angle is less than 125°. Suggests a hamstring contracture.",
+    "negative": "The knee straightens to 125° or more, equal on both sides (180° is fully straight).",
+    "tip": "A pull behind the thigh is normal. Tingling, or pain that shoots below the knee, suggests nerve irritation rather than a tight muscle.",
+    "poster": "posters-webp/67-90-90-straight-leg-raise.webp",
+    "poster_png": "posters/67-90-90-straight-leg-raise.png",
+    "image": "images/67-90-90-straight-leg-raise.webp",
+    "image_jpg": "images/67-90-90-straight-leg-raise.jpg"
+  },
+  {
+    "id": 68,
+    "slug": "kemps-quadrant-test",
+    "name": "Kemp's (Quadrant) Test",
+    "region": "Lumbar Spine",
+    "assesses": "Facet joint stress or narrowing of the intervertebral foramen",
+    "steps": [
+      "Patient stands with the feet apart. Stand behind and place one hand on each shoulder.",
+      "Ask the patient to extend the spine by leaning backward, while you support the shoulders.",
+      "Then ask the patient to side-bend well to one side (or rotate), still leaning back.",
+      "Apply gentle downward pressure through the shoulders, then repeat on the other side."
+    ],
+    "positive": "Back pain, or pain spreading into the leg. Suggests facet joint stress or foraminal narrowing.",
+    "negative": "No pain; only mild stiffness, equal on both sides.",
+    "tip": "Pain that stays in the lower back suggests the facet joint. Pain that travels below the knee suggests nerve root compression. Stop as soon as the pain appears.",
+    "poster": "posters-webp/68-kemps-quadrant-test.webp",
+    "poster_png": "posters/68-kemps-quadrant-test.png",
+    "image": "images/68-kemps-quadrant-test.webp",
+    "image_jpg": "images/68-kemps-quadrant-test.jpg"
+  },
+  {
+    "id": 69,
+    "slug": "milgrams-test",
+    "name": "Milgram's Test",
+    "region": "Lumbar Spine",
+    "assesses": "Intrathecal space-occupying lesion (such as a disc herniation)",
+    "steps": [
+      "Patient lies supine with both legs straight and the arms relaxed.",
+      "Ask the patient to lift both legs together, 5 to 10 cm off the table.",
+      "Ask the patient to hold the position for 30 seconds.",
+      "Watch whether one leg drops, and ask about back or leg pain."
+    ],
+    "positive": "The patient cannot hold the affected leg up for 30 seconds. Suggests an intrathecal space-occupying lesion.",
+    "negative": "The patient holds both legs up for 30 seconds without pain.",
+    "tip": "Weak abdominal muscles can also make this test fail. It puts a high load on the lower back, so avoid it when the patient already has severe back pain.",
+    "poster": "posters-webp/69-milgrams-test.webp",
+    "poster_png": "posters/69-milgrams-test.png",
+    "image": "images/69-milgrams-test.webp",
+    "image_jpg": "images/69-milgrams-test.jpg"
+  },
+  {
+    "id": 70,
+    "slug": "hoover-test",
+    "name": "Hoover Test",
+    "region": "Lumbar Spine",
+    "assesses": "Effort during leg raising (possible non-organic weakness)",
+    "steps": [
+      "Patient lies supine with both legs straight and relaxed. Stand at the end of the table, below the feet.",
+      "Cup one heel in each hand, palms facing up.",
+      "Ask the patient to lift the affected leg with the knee straight.",
+      "Feel whether the opposite heel presses down into your hand."
+    ],
+    "positive": "You feel no downward pressure under the opposite heel. Suggests the patient is not trying fully, or has functional weakness.",
+    "negative": "The opposite heel presses down firmly as the patient tries to lift the leg.",
+    "tip": "Never label a patient as malingering from this test alone. Pain, fear, or not understanding the task can give the same result.",
+    "poster": "posters-webp/70-hoover-test.webp",
+    "poster_png": "posters/70-hoover-test.png",
+    "image": "images/70-hoover-test.webp",
+    "image_jpg": "images/70-hoover-test.jpg"
+  },
+  {
+    "id": 71,
+    "slug": "gillets-test",
+    "name": "Gillet's Test",
+    "region": "Lumbar Spine",
+    "assesses": "Sacroiliac (SI) joint fixation",
+    "steps": [
+      "Patient stands with the back to you and can hold a wall for balance.",
+      "Place one thumb on the PSIS of the tested side and the other thumb on S2, at the same height.",
+      "Ask the patient to flex the hip and knee of the tested side, lifting the knee to hip height.",
+      "Watch how the thumb on the PSIS moves. Repeat on the other side."
+    ],
+    "positive": "The PSIS moves upward or does not move. Suggests fixation of the SI joint on that side.",
+    "negative": "The PSIS moves downward compared with S2 as the knee is lifted.",
+    "tip": "Keep your eyes level with your thumbs. This test is less reliable on its own, so combine it with other SI joint tests.",
+    "poster": "posters-webp/71-gillets-test.webp",
+    "poster_png": "posters/71-gillets-test.png",
+    "image": "images/71-gillets-test.webp",
+    "image_jpg": "images/71-gillets-test.jpg"
+  },
+  {
+    "id": 72,
+    "slug": "ipsilateral-anterior-rotation-test",
+    "name": "Ipsilateral Anterior Rotation Test",
+    "region": "Lumbar Spine",
+    "assesses": "Sacroiliac (SI) joint fixation",
+    "steps": [
+      "Patient stands with the back to you and can hold a wall for balance.",
+      "Feel the PSIS of the tested side with one hand and S2 with the other.",
+      "Ask the patient to extend the hip of the tested side, moving the straight leg backward.",
+      "Feel how the PSIS moves compared with S2. Repeat on the other side."
+    ],
+    "positive": "The PSIS does not move superiorly and laterally. Suggests fixation of the SI joint on that side.",
+    "negative": "The PSIS moves superiorly and laterally as the leg moves backward.",
+    "tip": "Make sure the movement comes from the hip and the patient does not lean forward. Compare with Gillet's test, which checks posterior rotation.",
+    "poster": "posters-webp/72-ipsilateral-anterior-rotation-test.webp",
+    "poster_png": "posters/72-ipsilateral-anterior-rotation-test.png",
+    "image": "images/72-ipsilateral-anterior-rotation-test.webp",
+    "image_jpg": "images/72-ipsilateral-anterior-rotation-test.jpg"
+  },
+  {
+    "id": 73,
+    "slug": "babinski-test",
+    "name": "Babinski Test",
+    "region": "Lumbar Spine",
+    "assesses": "Upper motor neuron lesion",
+    "steps": [
+      "Patient lies supine with the foot bare and relaxed. Hold the ankle still.",
+      "Place the blunt tip of the instrument on the outer side of the heel.",
+      "Stroke firmly up the outer (lateral) edge of the sole, then across the ball of the foot.",
+      "Watch the first movement of the big toe, and repeat on the other foot."
+    ],
+    "positive": "The big toe extends (moves up) and the other toes fan out. Suggests an upper motor neuron lesion. This is normal in infants.",
+    "negative": "The toes curl down (flex), or there is no movement.",
+    "tip": "A new positive sign in an adult needs urgent medical referral. Warn the patient first, because pulling away from tickling can look like a positive test.",
+    "poster": "posters-webp/73-babinski-test.webp",
+    "poster_png": "posters/73-babinski-test.png",
+    "image": "images/73-babinski-test.webp",
+    "image_jpg": "images/73-babinski-test.jpg"
+  },
+  {
+    "id": 74,
+    "slug": "gap-test",
+    "name": "Gap Test (SI Distraction)",
+    "region": "Lumbar Spine",
+    "assesses": "Sprain of the anterior sacroiliac (SI) ligament",
+    "steps": [
+      "Patient lies supine with both legs straight and the arms relaxed.",
+      "Place the heel of one hand on each ASIS (front of the hip bones). Crossing your arms makes it easier to push outward.",
+      "Press slowly down and outward on both sides at the same time.",
+      "Hold the pressure and ask where the patient feels pain."
+    ],
+    "positive": "Pain on one side, over the SI joint, buttock or back of the leg. Suggests a sprain of the anterior SI ligament.",
+    "negative": "No pain; only a feeling of pressure under your hands.",
+    "tip": "Pain only under your hands is not a positive test. Place a folded towel between your hands and the skin if the patient is tender there.",
+    "poster": "posters-webp/74-gap-test.webp",
+    "poster_png": "posters/74-gap-test.png",
+    "image": "images/74-gap-test.webp",
+    "image_jpg": "images/74-gap-test.jpg"
+  },
+  {
+    "id": 75,
+    "slug": "sacroiliac-rocking-test",
+    "name": "Sacroiliac Rocking Test",
+    "region": "Lumbar Spine",
+    "assesses": "Sacrotuberous ligament (knee-to-shoulder test)",
+    "steps": [
+      "Patient lies supine with both legs relaxed. Stand on the side you want to test.",
+      "Fully flex the hip and knee of the leg on your side.",
+      "Adduct the hip, bringing the knee across the body towards the opposite shoulder.",
+      "Press gently along the thigh bone to rock the SI joint, and ask about pain."
+    ],
+    "positive": "Pain in the SI joint area. Suggests a sacrotuberous ligament problem.",
+    "negative": "No pain; only a mild stretch in the buttock.",
+    "tip": "Pain in the groin suggests a hip joint problem instead. Check that the hip moves freely and without pain before this test.",
+    "poster": "posters-webp/75-sacroiliac-rocking-test.webp",
+    "poster_png": "posters/75-sacroiliac-rocking-test.png",
+    "image": "images/75-sacroiliac-rocking-test.webp",
+    "image_jpg": "images/75-sacroiliac-rocking-test.jpg"
+  },
+  {
+    "id": 76,
+    "slug": "gaenslens-test",
+    "name": "Gaenslen's Test",
+    "region": "Lumbar Spine",
+    "assesses": "SI joint lesion, hip pathology or L4 nerve root lesion",
+    "steps": [
+      "Patient lies on their side and holds the bottom knee bent to the chest.",
+      "Stand behind the patient. Keep the pelvis still with one hand on the top hip.",
+      "Support the top leg near the knee with your other hand.",
+      "Gently draw the top leg backwards to extend the hip. Ask about pain, then repeat on the other side."
+    ],
+    "positive": "Pain, usually over the SI joint of the leg being extended. Suggests an SI joint lesion, hip pathology or an L4 nerve root lesion.",
+    "negative": "No pain; only a mild stretch at the front of the hip.",
+    "tip": "Ask where the pain is: over the SI joint, in the groin (hip), or down the front of the thigh (L4 nerve root).",
+    "poster": "posters-webp/76-gaenslens-test.webp",
+    "poster_png": "posters/76-gaenslens-test.png",
+    "image": "images/76-gaenslens-test.webp",
+    "image_jpg": "images/76-gaenslens-test.jpg"
+  },
+  {
+    "id": 77,
+    "slug": "nachlas-test",
+    "name": "Nachlas Test",
+    "region": "Lumbar Spine",
+    "assesses": "SI joint pathology or L2-L3 nerve root lesion",
+    "steps": [
+      "Patient lies prone with both legs straight.",
+      "Place one hand on the back of the pelvis to keep it still.",
+      "Hold the ankle with your other hand and bend the knee, bringing the heel to the buttock.",
+      "If the knee cannot bend enough, extend the hip instead, with the knee bent as far as it can go."
+    ],
+    "positive": "Pain in the SI joint, lower back, buttock or front of the thigh. Suggests SI joint pathology or an L2-L3 nerve root lesion.",
+    "negative": "The heel reaches the buttock with only a normal stretch at the front of the thigh.",
+    "tip": "Pain on one side of the lower back or buttock suggests the SI joint or a nerve root. A pull only in the front thigh suggests a tight quadriceps.",
+    "poster": "posters-webp/77-nachlas-test.webp",
+    "poster_png": "posters/77-nachlas-test.png",
+    "image": "images/77-nachlas-test.webp",
+    "image_jpg": "images/77-nachlas-test.jpg"
+  },
+  {
+    "id": 78,
+    "slug": "yeomans-test",
+    "name": "Yeoman's Test",
+    "region": "Lumbar Spine",
+    "assesses": "Sacroiliac (SI) joint pathology",
+    "steps": [
+      "Patient lies prone, with the knee bent to 90 degrees or kept straight.",
+      "Press down on the pelvis with one hand to keep it flat on the table.",
+      "Hold the thigh from underneath, just above the knee, with your other hand.",
+      "Lift the thigh off the table to extend the hip, and ask where the pain is."
+    ],
+    "positive": "Pain over the SI joint on the same side. Suggests SI joint pathology.",
+    "negative": "No pain; only a mild stretch at the front of the hip.",
+    "tip": "Pain in the middle of the lower back suggests a lumbar problem. Tingling down the front of the thigh suggests femoral nerve irritation.",
+    "poster": "posters-webp/78-yeomans-test.webp",
+    "poster_png": "posters/78-yeomans-test.png",
+    "image": "images/78-yeomans-test.webp",
+    "image_jpg": "images/78-yeomans-test.jpg"
+  },
+  {
+    "id": 79,
+    "slug": "hibbs-test",
+    "name": "Hibb's Test",
+    "region": "Lumbar Spine",
+    "assesses": "SI joint pathology (posterior SI ligament sprain)",
+    "steps": [
+      "Patient lies prone with both legs straight.",
+      "Bend the knee of the tested side to 90 degrees.",
+      "Place one hand on the back of the pelvis to keep it still.",
+      "Hold the ankle and move the lower leg outward. This rotates the hip medially. Ask where the pain is."
+    ],
+    "positive": "Pain over the SI joint. Suggests SI joint pathology, such as a sprain of the posterior SI ligaments.",
+    "negative": "No pain, with equal movement on both sides.",
+    "tip": "Pain in the groin suggests a hip joint problem. Pain deep in the buttock can come from the piriformis. Compare both sides.",
+    "poster": "posters-webp/79-hibbs-test.webp",
+    "poster_png": "posters/79-hibbs-test.png",
+    "image": "images/79-hibbs-test.webp",
+    "image_jpg": "images/79-hibbs-test.jpg"
+  },
+  {
+    "id": 80,
+    "slug": "adams-sign",
+    "name": "Adam's Sign (Forward Bend)",
+    "region": "Lumbar Spine",
+    "assesses": "Structural scoliosis",
+    "steps": [
+      "Patient stands with the back exposed, feet together and knees straight.",
+      "Ask the patient to bend forward slowly at the hips, letting the arms hang straight down.",
+      "Bring your eyes level with the patient's back and look from behind.",
+      "Compare the left and right sides of the spine, ribs and muscles."
+    ],
+    "positive": "Asymmetry of the spine, ribs or muscles, such as a rib hump on one side. Suggests structural scoliosis.",
+    "negative": "The spine is straight, and both sides of the back are level.",
+    "tip": "A curve that disappears when bending forward suggests functional scoliosis. Check the leg length too, because a difference can cause a curve.",
+    "poster": "posters-webp/80-adams-sign.webp",
+    "poster_png": "posters/80-adams-sign.png",
+    "image": "images/80-adams-sign.webp",
+    "image_jpg": "images/80-adams-sign.jpg"
+  },
+  {
+    "id": 81,
+    "slug": "jacksons-compression-test",
+    "name": "Jackson's Compression Test",
+    "region": "Cervical Spine",
+    "assesses": "Cervical nerve root compression",
+    "steps": [
+      "Patient sits upright with the arms relaxed. Stand behind.",
+      "Ask the patient to turn (rotate) the head to one side.",
+      "Place both hands on top of the head and press straight down, slowly and gently.",
+      "Ask about pain or tingling in the arm. Repeat with the head turned to the other side."
+    ],
+    "positive": "Pain radiating from the neck into the arm. Suggests nerve root compression.",
+    "negative": "No arm pain or tingling; only a feeling of pressure.",
+    "tip": "Do not do this test after recent trauma, or if a fracture, instability or rheumatoid arthritis of the neck is possible. Stop as soon as arm pain appears.",
+    "poster": "posters-webp/81-jacksons-compression-test.webp",
+    "poster_png": "posters/81-jacksons-compression-test.png",
+    "image": "images/81-jacksons-compression-test.webp",
+    "image_jpg": "images/81-jacksons-compression-test.jpg"
+  },
+  {
+    "id": 82,
+    "slug": "valsalva-test",
+    "name": "Valsalva Test",
+    "region": "Cervical Spine",
+    "assesses": "Increased pressure on the spinal cord",
+    "steps": [
+      "Patient sits upright and relaxed. Stand close by.",
+      "Ask the patient to take a deep breath and hold it.",
+      "Ask the patient to bear down, as if passing a bowel motion, or to blow into the thumb without letting air out.",
+      "Hold for a few seconds, then ask where any pain was felt."
+    ],
+    "positive": "Increased pain in the neck or arm. Suggests increased pressure on the spinal cord, such as from a disc herniation.",
+    "negative": "No pain while bearing down.",
+    "tip": "The patient can feel dizzy or faint, so stay close. Avoid this test with serious heart disease, uncontrolled high blood pressure, or recent eye surgery.",
+    "poster": "posters-webp/82-valsalva-test.webp",
+    "poster_png": "posters/82-valsalva-test.png",
+    "image": "images/82-valsalva-test.webp",
+    "image_jpg": "images/82-valsalva-test.jpg"
+  },
+  {
+    "id": 83,
+    "slug": "hautants-test",
+    "name": "Hautant's Test",
+    "region": "Cervical Spine",
+    "assesses": "Vascular vs nonvascular (articular) cause of dizziness",
+    "steps": [
+      "Patient sits with both arms straight forward at 90 degrees, palms facing up.",
+      "Ask the patient to close the eyes. Watch the arms for 10 to 30 seconds with the head in neutral.",
+      "Ask the patient to turn the head to one side with the neck extended, eyes still closed.",
+      "Hold for 10 to 30 seconds and watch the arms again. Repeat on the other side."
+    ],
+    "positive": "Arms waver with the head turned: vascular cause. Arms waver with the head in neutral: nonvascular cause.",
+    "negative": "Both arms stay level and steady in every head position.",
+    "tip": "Stop immediately if there is dizziness, nystagmus, blurred vision, slurred speech, nausea or fainting. Keep the head neutral and refer urgently.",
+    "poster": "posters-webp/83-hautants-test.webp",
+    "poster_png": "posters/83-hautants-test.png",
+    "image": "images/83-hautants-test.webp",
+    "image_jpg": "images/83-hautants-test.jpg"
+  },
+  {
+    "id": 84,
+    "slug": "shoulder-depression-test",
+    "name": "Shoulder Depression Test",
+    "region": "Cervical Spine",
+    "assesses": "Nerve root compression or nerve sleeve irritation",
+    "steps": [
+      "Patient sits upright with the arms relaxed. Stand behind.",
+      "Side bend the patient's neck gently to one side with one hand on the head.",
+      "Place your other hand on the opposite shoulder.",
+      "Press the shoulder slowly down while you hold the head still. Repeat on the other side."
+    ],
+    "positive": "Pain radiating to the arm. On the stretched side: nerve sleeve irritation. On the compressed side: nerve root compression.",
+    "negative": "No arm pain; only an equal muscle stretch on both sides.",
+    "tip": "Move slowly and never force the neck. Do not do this test after recent trauma or if instability or a fracture of the neck is possible.",
+    "poster": "posters-webp/84-shoulder-depression-test.webp",
+    "poster_png": "posters/84-shoulder-depression-test.png",
+    "image": "images/84-shoulder-depression-test.webp",
+    "image_jpg": "images/84-shoulder-depression-test.jpg"
+  },
+  {
+    "id": 85,
+    "slug": "shoulder-abduction-test",
+    "name": "Shoulder Abduction Test",
+    "region": "Cervical Spine",
+    "assesses": "C4-C5 nerve root compression",
+    "steps": [
+      "Patient sits upright with the arm pain present. Ask how strong the pain is.",
+      "Ask the patient to lift the painful arm and rest the forearm on top of the head.",
+      "Hold the position for about 30 seconds.",
+      "Ask whether the arm pain is better, the same or worse."
+    ],
+    "positive": "The arm pain gets better (relief). Suggests C4-C5 nerve root compression.",
+    "negative": "The arm pain does not change.",
+    "tip": "In this test, relief is the positive finding, not pain. If the pain gets worse, think of a shoulder problem or thoracic outlet syndrome.",
+    "poster": "posters-webp/85-shoulder-abduction-test.webp",
+    "poster_png": "posters/85-shoulder-abduction-test.png",
+    "image": "images/85-shoulder-abduction-test.webp",
+    "image_jpg": "images/85-shoulder-abduction-test.jpg"
+  },
+  {
+    "id": 86,
+    "slug": "vertebral-artery-test",
+    "name": "Vertebral Artery Test",
+    "region": "Cervical Spine",
+    "assesses": "Blood flow in the vertebral-basilar arteries",
+    "steps": [
+      "Patient lies supine with the head just past the table edge. Support the head fully with both hands.",
+      "Gently extend the neck, then turn the head to one side.",
+      "Hold for up to 30 seconds. Keep the patient's eyes open and watch them the whole time.",
+      "Return to neutral, wait, then repeat on the other side."
+    ],
+    "positive": "Nystagmus, dizziness or other signs. Suggests a vertebral-basilar artery problem on the side opposite to the head turn.",
+    "negative": "No symptoms and no abnormal eye movement.",
+    "tip": "SAFETY: this test carries a risk of stroke, and a negative result does not prove the arteries are safe. Stop at the first symptom, keep the head neutral and call for emergency help.",
+    "poster": "posters-webp/86-vertebral-artery-test.webp",
+    "poster_png": "posters/86-vertebral-artery-test.png",
+    "image": "images/86-vertebral-artery-test.webp",
+    "image_jpg": "images/86-vertebral-artery-test.jpg"
+  },
+  {
+    "id": 87,
+    "slug": "sharp-purser-test",
+    "name": "Sharp-Purser Test",
+    "region": "Cervical Spine",
+    "assesses": "Subluxation of the atlas (C1) on the axis (C2)",
+    "steps": [
+      "Patient sits upright. Place the palm of one hand on the forehead.",
+      "Place the thumb of your other hand on the spinous process of the axis (C2) to keep it still.",
+      "Ask the patient to slowly flex the head slightly.",
+      "Press gently backward on the forehead and feel whether the head slides back."
+    ],
+    "positive": "The head slides backward, sometimes with a clunk (the subluxation is reduced). Suggests atlantoaxial instability.",
+    "negative": "The head does not slide, and there are no symptoms.",
+    "tip": "SAFETY: use very light pressure and never force it. If positive, stop all neck testing, do not manipulate, support the neck and refer urgently.",
+    "poster": "posters-webp/87-sharp-purser-test.webp",
+    "poster_png": "posters/87-sharp-purser-test.png",
+    "image": "images/87-sharp-purser-test.webp",
+    "image_jpg": "images/87-sharp-purser-test.jpg"
+  },
+  {
+    "id": 88,
+    "slug": "transverse-ligament-stress-test",
+    "name": "Transverse Ligament Stress Test",
+    "region": "Cervical Spine",
+    "assesses": "Atlantoaxial (C1-C2) hypermobility",
+    "steps": [
+      "Patient lies supine. Support the occiput in the palms of both hands.",
+      "Place your index fingers over the neural arch of C1, just below the skull.",
+      "Lift the head and C1 straight up together, without any neck flexion or extension.",
+      "Hold for 10 to 20 seconds. Keep the patient talking and watch the eyes."
+    ],
+    "positive": "Soft end feel, muscle spasm, dizziness, nausea, paresthesia or nystagmus. Suggests C1-C2 hypermobility.",
+    "negative": "Firm end feel with no symptoms.",
+    "tip": "SAFETY: do not do this test after trauma until a fracture is ruled out. If positive, lower the head gently, stop all neck testing and refer urgently.",
+    "poster": "posters-webp/88-transverse-ligament-stress-test.webp",
+    "poster_png": "posters/88-transverse-ligament-stress-test.png",
+    "image": "images/88-transverse-ligament-stress-test.webp",
+    "image_jpg": "images/88-transverse-ligament-stress-test.jpg"
+  },
+  {
+    "id": 89,
+    "slug": "rotational-alar-ligament-stress-test",
+    "name": "Rotational Alar Ligament Test",
+    "region": "Cervical Spine",
+    "assesses": "Alar ligament injury (opposite side)",
+    "steps": [
+      "Patient sits upright and relaxed. Stand to the side.",
+      "Hold the spinous process and lamina of C2 still between your thumb and index finger.",
+      "Place your other hand on the forehead and slowly rotate the head to one side.",
+      "Stop when C2 starts to move. Estimate the angle, then repeat on the other side."
+    ],
+    "positive": "More than 20 degrees of head rotation while C2 is held still. Suggests injury to the alar ligament on the opposite side.",
+    "negative": "The head turns 20 degrees or less with a firm stop.",
+    "tip": "SAFETY: do not do this test after trauma until a fracture is ruled out. If the movement is excessive or symptoms appear, stop and refer urgently.",
+    "poster": "posters-webp/89-rotational-alar-ligament-stress-test.webp",
+    "poster_png": "posters/89-rotational-alar-ligament-stress-test.png",
+    "image": "images/89-rotational-alar-ligament-stress-test.webp",
+    "image_jpg": "images/89-rotational-alar-ligament-stress-test.jpg"
+  },
+  {
+    "id": 90,
+    "slug": "naffziger-test",
+    "name": "Naffziger Test",
+    "region": "Cervical Spine",
+    "assesses": "Nerve root lesion or space-occupying lesion",
+    "steps": [
+      "Patient sits upright and relaxed. Stand behind.",
+      "Place your fingertips lightly over the jugular veins, on both sides of the lower neck.",
+      "Press gently for up to 30 seconds. Keep the front of the throat free.",
+      "Ask the patient to cough, and ask about pain in the neck, back, arm or leg."
+    ],
+    "positive": "Pain during the compression or cough. Suggests a nerve root lesion or a space-occupying lesion.",
+    "negative": "No pain; only a mild feeling of pressure or a flushed face.",
+    "tip": "SAFETY: never press on the carotid arteries. Do not use this test in older patients or those with vascular or heart disease. Stop at once if the patient feels dizzy or faint.",
+    "poster": "posters-webp/90-naffziger-test.webp",
+    "poster_png": "posters/90-naffziger-test.png",
+    "image": "images/90-naffziger-test.webp",
+    "image_jpg": "images/90-naffziger-test.jpg"
+  },
+  {
+    "id": 91,
+    "slug": "pettmans-distraction-test",
+    "name": "Pettman's Distraction Test",
+    "region": "Cervical Spine",
+    "assesses": "Lax tectorial membrane",
+    "steps": [
+      "Patient lies supine with the head in neutral. Cup the occiput with one hand and hold the chin lightly with the other.",
+      "Apply gentle traction, pulling the head in line with the body.",
+      "If there are no symptoms, flex the neck slightly.",
+      "Apply gentle traction again in the flexed position and ask about symptoms."
+    ],
+    "positive": "Pain or paresthesia in the flexed position. Suggests a lax tectorial membrane.",
+    "negative": "No symptoms in neutral or in the flexed position.",
+    "tip": "SAFETY: do not do this test after trauma until a fracture is ruled out. If symptoms appear, release the traction slowly, support the head and refer urgently.",
+    "poster": "posters-webp/91-pettmans-distraction-test.webp",
+    "poster_png": "posters/91-pettmans-distraction-test.png",
+    "image": "images/91-pettmans-distraction-test.webp",
+    "image_jpg": "images/91-pettmans-distraction-test.jpg"
+  },
+  {
+    "id": 92,
+    "slug": "anterior-shear-test",
+    "name": "Anterior Shear (Sagittal Stress)",
+    "region": "Cervical Spine",
+    "assesses": "Integrity of cervical ligaments and joint capsules",
+    "steps": [
+      "Patient lies supine with the head supported on the table, in neutral.",
+      "Place your fingers behind the neck, over the spinous process or laminae of the vertebra you want to test.",
+      "Press the vertebra gently forward (anteriorly), towards the ceiling.",
+      "Feel the end feel. Repeat at each level from C1 to T1, and keep asking about symptoms."
+    ],
+    "positive": "Soft end feel, nystagmus, nausea, paresthesia or dizziness. Suggests damaged ligaments or joint capsules.",
+    "negative": "Firm end feel with very little movement and no symptoms.",
+    "tip": "SAFETY: do not do this test after trauma until a fracture is ruled out. Never press on the front of the neck. If symptoms appear, stop and refer urgently.",
+    "poster": "posters-webp/92-anterior-shear-test.webp",
+    "poster_png": "posters/92-anterior-shear-test.png",
+    "image": "images/92-anterior-shear-test.webp",
+    "image_jpg": "images/92-anterior-shear-test.jpg"
+  },
+  {
+    "id": 93,
+    "slug": "lateral-shear-test",
+    "name": "Lateral (Transverse) Shear Test",
+    "region": "Cervical Spine",
+    "assesses": "Atlantoaxial instability (odontoid dysplasia)",
+    "steps": [
+      "Patient lies supine with the head supported, in neutral.",
+      "Cradle the head with your fingers behind it. Place one hand on the occiput and the transverse process of C1.",
+      "Place your other hand on the opposite transverse process of C2, slightly lower.",
+      "Push your hands gently towards each other to create a shear stress. Repeat on the other side."
+    ],
+    "positive": "Excessive movement, or neural or vascular symptoms. Suggests atlantoaxial instability caused by odontoid dysplasia.",
+    "negative": "Very little movement and no symptoms.",
+    "tip": "SAFETY: do not do this test after trauma until a fracture is ruled out. If there is movement or any symptom, stop, support the neck and refer urgently.",
+    "poster": "posters-webp/93-lateral-shear-test.webp",
+    "poster_png": "posters/93-lateral-shear-test.png",
+    "image": "images/93-lateral-shear-test.webp",
+    "image_jpg": "images/93-lateral-shear-test.jpg"
+  },
+  {
+    "id": 94,
+    "slug": "lateral-flexion-alar-ligament-stress-test",
+    "name": "Lateral Flexion Alar Ligament Test",
+    "region": "Cervical Spine",
+    "assesses": "Alar ligament injury (opposite side)",
+    "steps": [
+      "Patient lies supine with the head supported, in neutral.",
+      "Hold C1 still with one hand, using your thumb and index finger on both sides of the upper neck.",
+      "Place your other hand on top of the head.",
+      "Slowly side bend the head without turning it, and feel for a firm stop. Repeat on the other side."
+    ],
+    "positive": "Soft end feel or excessive movement. Suggests injury to the alar ligament on the opposite side.",
+    "negative": "Firm end feel with very little movement.",
+    "tip": "SAFETY: do not do this test after trauma until a fracture is ruled out. If the movement is excessive or symptoms appear, stop and refer urgently.",
+    "poster": "posters-webp/94-lateral-flexion-alar-ligament-stress-test.webp",
+    "poster_png": "posters/94-lateral-flexion-alar-ligament-stress-test.png",
+    "image": "images/94-lateral-flexion-alar-ligament-stress-test.webp",
+    "image_jpg": "images/94-lateral-flexion-alar-ligament-stress-test.jpg"
   }
 ]
