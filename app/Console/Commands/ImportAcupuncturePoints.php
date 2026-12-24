@@ -197,7 +197,10 @@ class ImportAcupuncturePoints extends Command
                                 : $incomingStatus;
 
                             $isPublished = $existing->is_published;
-                            if ($publishApproved && $finalStatus === AcupuncturePoint::REVIEW_APPROVED) {
+                            if ($publishApproved
+                                && $existing->review_status !== AcupuncturePoint::REVIEW_APPROVED
+                                && $finalStatus === AcupuncturePoint::REVIEW_APPROVED
+                            ) {
                                 $isPublished = true;
                             }
                         }

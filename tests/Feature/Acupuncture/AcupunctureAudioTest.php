@@ -58,31 +58,31 @@ class AcupunctureAudioTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_dry_run_attaches_nothing_real_import_attaches_44_and_second_run_is_idempotent(): void
+    public function test_dry_run_attaches_nothing_real_import_attaches_83_and_second_run_is_idempotent(): void
     {
-        // Import the real points first so all 44 ST points exist with exact text
+        // Import the real points first so all 83 approved points exist with exact text
         $this->artisan('acupuncture:import', ['--publish-approved' => true])
             ->assertExitCode(0);
 
         // Dry run writes nothing
         $this->artisan('acupuncture:import-audio', ['--dry-run' => true])
-            ->expectsOutputToContain('44')
+            ->expectsOutputToContain('83')
             ->assertExitCode(0);
 
         $this->assertSame(0, AcupuncturePoint::whereNotNull('audio_path')->count());
 
-        // Real import attaches all 44
+        // Real import attaches all 83
         $this->artisan('acupuncture:import-audio')
             ->assertExitCode(0);
 
-        $this->assertSame(44, AcupuncturePoint::whereNotNull('audio_path')->count());
+        $this->assertSame(83, AcupuncturePoint::whereNotNull('audio_path')->count());
 
-        // Second import changes nothing (44 unchanged)
+        // Second import changes nothing (83 unchanged)
         $this->artisan('acupuncture:import-audio')
-            ->expectsOutputToContain('44')
+            ->expectsOutputToContain('83')
             ->assertExitCode(0);
 
-        $this->assertSame(44, AcupuncturePoint::whereNotNull('audio_path')->count());
+        $this->assertSame(83, AcupuncturePoint::whereNotNull('audio_path')->count());
     }
 
     public function test_missing_mp3_or_unknown_code_stops_import(): void

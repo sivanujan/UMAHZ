@@ -240,6 +240,22 @@ class AcupunctureLibraryTest extends TestCase
         $st36 = AcupuncturePoint::where('code', 'ST36')->first();
         $this->assertSame('needs_correction', $st36->review_status);
         $this->assertFalse($st36->is_published);
+
+        // 6. Newly approved point (was pending) gets published by --publish-approved,
+        //    while an already-approved point that admin unpublished stays unpublished
+        $li11->update(['is_published' => false]);
+        $points[1]['review_status'] = 'approved'; // LI11 was approved in DB and switched off by admin
+        $points[2]['review_status'] = 'approved'; // LI4 transitions from needs_correction -> approved
+        $this->writeSampleJson($meridians, $points, createImages: true);
+
+        $this->artisan('acupuncture:import', [
+            '--publish-approved' => true,
+            '--json' => $jsonPath,
+            '--assets-dir' => $this->tempAssetsDir,
+        ])->assertExitCode(0);
+
+        $this->assertFalse($li11->fresh()->is_published);
+        $this->assertTrue(AcupuncturePoint::where('code', 'LI4')->value('is_published'));
     }
 
     public function test_unpublished_point_returns_404_and_prev_next_skip_unpublished(): void

@@ -212,7 +212,7 @@
  {
   "code": "ST11",
   "file": "ST11-qishe.mp3",
-  "seconds": 36.6,
+  "seconds": 36.7,
   "transcript": "ST11. 氣舍 Abode of Qi. Location. Base of the neck, just above the inner end of the collarbone, between the two heads of the SCM muscle. How to find it. Ask the patient to turn the head against resistance. Feel for the small triangle above the collarbone. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: sore throat, hiccups, and neck stiffness. Caution. Large vessels and the lung tip are close. Shallow only. Never needle down into the chest.",
   "source": {
    "pinyin": "Qishe",
@@ -918,6 +918,825 @@
     "Vivid dreams and poor sleep",
     "Toothache",
     "Nosebleed"
+   ],
+   "cautions": "Very shallow only. Use a sterile single-use lancet if bleeding."
+  }
+ },
+ {
+  "code": "SP1",
+  "file": "SP01-yinbai.mp3",
+  "seconds": 33.9,
+  "transcript": "SP1. 隱白 Hidden White. Location. Big toe, inner side, about 0.1 cun from the corner of the nail. How to find it. Draw one line along the inner edge of the nail and one along its base. The point is where they meet. Needle depth: 0.1 cun, oblique, or prick to bleed. Traditional uses: heavy periods, bloating, and vivid dreams and poor sleep. Caution. Very shallow only. Use a sterile single-use lancet if bleeding.",
+  "source": {
+   "pinyin": "Yinbai",
+   "chinese": "隱白",
+   "english": "Hidden White",
+   "location": "Big toe, inner side, about 0.1 cun from the corner of the nail.",
+   "how_to_find": "Draw one line along the inner edge of the nail and one along its base. The point is where they meet.",
+   "needle_depth": "0.1 cun",
+   "needle_angle": "Oblique, or prick to bleed",
+   "uses": [
+    "Heavy periods",
+    "Bloating",
+    "Vivid dreams and poor sleep"
+   ],
+   "cautions": "Very shallow only. Use a sterile single-use lancet if bleeding."
+  }
+ },
+ {
+  "code": "SP2",
+  "file": "SP02-dadu.mp3",
+  "seconds": 37.3,
+  "transcript": "SP2. 大都 Great Metropolis. Location. Inner side of the big toe, in the hollow just past the big toe joint, where the two skin colours meet. How to find it. Slide a finger along the inner edge of the foot, over the big toe joint, into the dip in front of it. Needle depth: 0.1–0.3 cun, perpendicular. Traditional uses: bloating, stomach pain, and big toe pain. Caution. Traditionally avoided in pregnancy. Do not needle an acutely inflamed joint, such as in gout.",
+  "source": {
+   "pinyin": "Dadu",
+   "chinese": "大都",
+   "english": "Great Metropolis",
+   "location": "Inner side of the big toe, in the hollow just past the big toe joint, where the two skin colours meet.",
+   "how_to_find": "Slide a finger along the inner edge of the foot, over the big toe joint, into the dip in front of it.",
+   "needle_depth": "0.1–0.3 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Bloating",
+    "Stomach pain",
+    "Big toe pain"
+   ],
+   "cautions": "Traditionally avoided in pregnancy. Do not needle an acutely inflamed (gout) joint."
+  }
+ },
+ {
+  "code": "SP3",
+  "file": "SP03-taibai.mp3",
+  "seconds": 33.3,
+  "transcript": "SP3. 太白 Supreme White. Location. Inner edge of the foot, in the hollow just behind the big toe joint, where the two skin colours meet. How to find it. Slide a finger back from the big toe joint along the inner edge until it drops into a dip. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: bloating and poor digestion, tiredness, and foot pain. Caution. A sensitive point. Insert gently.",
+  "source": {
+   "pinyin": "Taibai",
+   "chinese": "太白",
+   "english": "Supreme White",
+   "location": "Inner edge of the foot, in the hollow just behind the big toe joint, where the two skin colours meet.",
+   "how_to_find": "Slide a finger back from the big toe joint along the inner edge until it drops into a dip.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Bloating and poor digestion",
+    "Tiredness",
+    "Foot pain"
+   ],
+   "cautions": "A sensitive point. Insert gently."
+  }
+ },
+ {
+  "code": "SP4",
+  "file": "SP04-gongsun.mp3",
+  "seconds": 34.7,
+  "transcript": "SP4. 公孫 Grandfather Grandson. Location. Inner side of the foot, in the hollow just in front of and below the base of the first foot bone. How to find it. Slide back from SP3 along the bone until your finger is stopped by its base. The point is just in front. Needle depth: 0.5–0.8 cun, perpendicular. Traditional uses: stomach pain and nausea, bloating, and foot arch pain. Caution. Avoid the superficial veins.",
+  "source": {
+   "pinyin": "Gongsun",
+   "chinese": "公孫",
+   "english": "Grandfather Grandson",
+   "location": "Inner side of the foot, in the hollow just in front of and below the base of the first foot bone.",
+   "how_to_find": "Slide back from SP3 along the bone until your finger is stopped by its base. The point is just in front.",
+   "needle_depth": "0.5–0.8 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Stomach pain and nausea",
+    "Bloating",
+    "Foot arch pain"
+   ],
+   "cautions": "Avoid the superficial veins."
+  }
+ },
+ {
+  "code": "SP5",
+  "file": "SP05-shangqiu.mp3",
+  "seconds": 32.9,
+  "transcript": "SP5. 商丘 Shang Mound. Location. Inner ankle, in the hollow just in front of and below the inner ankle bone. How to find it. The point is midway between the tip of the inner ankle bone and the bump of the navicular bone. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: ankle pain, bloating, and constipation or loose stools. Caution. Avoid the great saphenous vein in front of the ankle bone.",
+  "source": {
+   "pinyin": "Shangqiu",
+   "chinese": "商丘",
+   "english": "Shang Mound",
+   "location": "Inner ankle, in the hollow just in front of and below the inner ankle bone.",
+   "how_to_find": "The point is midway between the tip of the inner ankle bone and the bump of the navicular bone.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Ankle pain",
+    "Bloating",
+    "Constipation or loose stools"
+   ],
+   "cautions": "Avoid the great saphenous vein in front of the ankle bone."
+  }
+ },
+ {
+  "code": "SP6",
+  "file": "SP06-sanyinjiao.mp3",
+  "seconds": 35.4,
+  "transcript": "SP6. 三陰交 Three Yin Intersection. Location. Inner side of the lower leg, 3 cun above the tip of the inner ankle bone, just behind the shin bone. How to find it. Place four fingers above the inner ankle bone. The point is just behind the edge of the shin bone. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: period problems, poor sleep, and digestive problems. Caution. Do not use in pregnancy. Traditionally it can start labour.",
+  "source": {
+   "pinyin": "Sanyinjiao",
+   "chinese": "三陰交",
+   "english": "Three Yin Intersection",
+   "location": "Inner side of the lower leg, 3 cun above the tip of the inner ankle bone, just behind the shin bone.",
+   "how_to_find": "Place four fingers above the inner ankle bone. The point is just behind the edge of the shin bone.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Period problems",
+    "Poor sleep",
+    "Digestive problems"
+   ],
+   "cautions": "DO NOT use in pregnancy. Traditionally it can start labour."
+  }
+ },
+ {
+  "code": "SP7",
+  "file": "SP07-lougu.mp3",
+  "seconds": 31.7,
+  "transcript": "SP7. 漏谷 Dripping Valley. Location. Inner side of the lower leg, 6 cun above the tip of the inner ankle bone, just behind the shin bone. How to find it. Measure 3 cun, four finger widths, up from SP6. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: bloating and rumbling, leg pain or heaviness, and difficulty passing urine. Caution. Avoid the great saphenous vein.",
+  "source": {
+   "pinyin": "Lougu",
+   "chinese": "漏谷",
+   "english": "Dripping Valley",
+   "location": "Inner side of the lower leg, 6 cun above the tip of the inner ankle bone, just behind the shin bone.",
+   "how_to_find": "Measure 3 cun (four finger widths) up from SP6.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Bloating and rumbling",
+    "Leg pain or heaviness",
+    "Difficulty passing urine"
+   ],
+   "cautions": "Avoid the great saphenous vein."
+  }
+ },
+ {
+  "code": "SP8",
+  "file": "SP08-diji.mp3",
+  "seconds": 30.6,
+  "transcript": "SP8. 地機 Earth Pivot. Location. Inner side of the lower leg, 3 cun below SP9, just behind the shin bone. How to find it. Measure four finger widths down from SP9, on the line to the inner ankle bone. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: painful periods, belly pain, and knee and leg pain. Caution. Avoid the great saphenous vein.",
+  "source": {
+   "pinyin": "Diji",
+   "chinese": "地機",
+   "english": "Earth Pivot",
+   "location": "Inner side of the lower leg, 3 cun below SP9, just behind the shin bone.",
+   "how_to_find": "Measure four finger widths down from SP9, on the line to the inner ankle bone.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Painful periods",
+    "Belly pain",
+    "Knee and leg pain"
+   ],
+   "cautions": "Avoid the great saphenous vein."
+  }
+ },
+ {
+  "code": "SP9",
+  "file": "SP09-yinlingquan.mp3",
+  "seconds": 31.8,
+  "transcript": "SP9. 陰陵泉 Yin Mound Spring. Location. Inner side of the leg, just below the knee, in the hollow below the bony bulge of the shin bone. How to find it. Slide a finger up the inner edge of the shin bone until it is stopped by the bulge below the knee. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: swelling, knee pain, and difficulty passing urine. Caution. Avoid the great saphenous vein.",
+  "source": {
+   "pinyin": "Yinlingquan",
+   "chinese": "陰陵泉",
+   "english": "Yin Mound Spring",
+   "location": "Inner side of the leg, just below the knee, in the hollow below the bony bulge of the shin bone.",
+   "how_to_find": "Slide a finger up the inner edge of the shin bone until it is stopped by the bulge below the knee.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Swelling",
+    "Knee pain",
+    "Difficulty passing urine"
+   ],
+   "cautions": "Avoid the great saphenous vein."
+  }
+ },
+ {
+  "code": "SP10",
+  "file": "SP10-xuehai.mp3",
+  "seconds": 31.3,
+  "transcript": "SP10. 血海 Sea of Blood. Location. Inner front of the thigh, 2 cun above the top inner corner of the kneecap, on the bulge of the muscle. How to find it. Cup your palm on the kneecap, fingers up the thigh. The point is at the tip of the thumb. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: itchy skin and rashes, period problems, and knee pain. Caution. Avoid superficial veins.",
+  "source": {
+   "pinyin": "Xuehai",
+   "chinese": "血海",
+   "english": "Sea of Blood",
+   "location": "Inner front of the thigh, 2 cun above the top inner corner of the kneecap, on the bulge of the muscle.",
+   "how_to_find": "Cup your palm on the kneecap, fingers up the thigh. The point is at the tip of the thumb.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Itchy skin and rashes",
+    "Period problems",
+    "Knee pain"
+   ],
+   "cautions": "Avoid superficial veins."
+  }
+ },
+ {
+  "code": "SP11",
+  "file": "SP11-jimen.mp3",
+  "seconds": 38.4,
+  "transcript": "SP11. 箕門 Winnowing Gate. Location. Inner thigh, one third of the way from the top inner corner of the kneecap to SP12, beside the femoral pulse. How to find it. From SP10 follow the line towards the groin until you feel the hollow beside the long inner muscle. Needle depth: 0.5–1 cun, perpendicular, slowly. Traditional uses: groin pain or swelling, difficulty passing urine, and inner thigh pain. Caution. The femoral artery is directly below this point. Feel the pulse and avoid it.",
+  "source": {
+   "pinyin": "Jimen",
+   "chinese": "箕門",
+   "english": "Winnowing Gate",
+   "location": "Inner thigh, one third of the way from the top inner corner of the kneecap to SP12, beside the femoral pulse.",
+   "how_to_find": "From SP10 follow the line towards the groin until you feel the hollow beside the long inner muscle.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular, slowly",
+   "uses": [
+    "Groin pain or swelling",
+    "Difficulty passing urine",
+    "Inner thigh pain"
+   ],
+   "cautions": "The femoral artery is directly below this point. Feel the pulse and avoid it."
+  }
+ },
+ {
+  "code": "SP12",
+  "file": "SP12-chongmen.mp3",
+  "seconds": 40.5,
+  "transcript": "SP12. 衝門 Rushing Gate. Location. Groin crease, 3.5 cun from the midline, level with the top of the pubic bone, outside the femoral pulse. How to find it. Feel the femoral pulse in the groin crease. The point is just to its outer side. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: groin and hernia pain, lower belly pain, and difficulty passing urine. Caution. The femoral artery, vein and nerve are very close. Stay outside the pulse. Avoid in pregnancy. Get consent first.",
+  "source": {
+   "pinyin": "Chongmen",
+   "chinese": "衝門",
+   "english": "Rushing Gate",
+   "location": "Groin crease, 3.5 cun from the midline, level with the top of the pubic bone, outside the femoral pulse.",
+   "how_to_find": "Feel the femoral pulse in the groin crease. The point is just to its outer side. Clothing covers this area in the picture.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Groin and hernia pain",
+    "Lower belly pain",
+    "Difficulty passing urine"
+   ],
+   "cautions": "The femoral artery, vein and nerve are very close. Stay outside the pulse. Avoid in pregnancy. Get consent first."
+  }
+ },
+ {
+  "code": "SP13",
+  "file": "SP13-fushe.mp3",
+  "seconds": 29.8,
+  "transcript": "SP13. 府舍 Abode of the Fu. Location. Lower belly, 0.7 cun above SP12 and 4 cun from the midline. How to find it. Find SP12, then move slightly up and outwards. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: lower belly pain, hernia pain, and bloating. Caution. Avoid in pregnancy. Do not needle deeply.",
+  "source": {
+   "pinyin": "Fushe",
+   "chinese": "府舍",
+   "english": "Abode of the Fu",
+   "location": "Lower belly, 0.7 cun above SP12 and 4 cun from the midline.",
+   "how_to_find": "Find SP12, then move slightly up and outwards. Clothing covers this area in the picture.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Lower belly pain",
+    "Hernia pain",
+    "Bloating"
+   ],
+   "cautions": "Avoid in pregnancy. Do not needle deeply."
+  }
+ },
+ {
+  "code": "SP14",
+  "file": "SP14-fujie.mp3",
+  "seconds": 31.5,
+  "transcript": "SP14. 腹結 Abdomen Knot. Location. Lower belly, 1.3 cun below SP15 and 4 cun from the midline. How to find it. Find SP15 beside the navel, then move 1.3 cun straight down. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: pain around the navel, diarrhoea, and hernia pain. Caution. Avoid in pregnancy. Do not needle deeply.",
+  "source": {
+   "pinyin": "Fujie",
+   "chinese": "腹結",
+   "english": "Abdomen Knot",
+   "location": "Lower belly, 1.3 cun below SP15 and 4 cun from the midline.",
+   "how_to_find": "Find SP15 beside the navel, then move 1.3 cun straight down.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Pain around the navel",
+    "Diarrhoea",
+    "Hernia pain"
+   ],
+   "cautions": "Avoid in pregnancy. Do not needle deeply."
+  }
+ },
+ {
+  "code": "SP15",
+  "file": "SP15-daheng.mp3",
+  "seconds": 29.6,
+  "transcript": "SP15. 大橫 Great Horizontal. Location. Belly, level with the navel, 4 cun to the side of its centre. How to find it. Move sideways from the navel to the line straight down from the nipple. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: constipation, diarrhoea, and belly pain. Caution. Avoid in pregnancy. Do not needle deeply in thin patients.",
+  "source": {
+   "pinyin": "Daheng",
+   "chinese": "大橫",
+   "english": "Great Horizontal",
+   "location": "Belly, level with the navel, 4 cun to the side of its centre.",
+   "how_to_find": "Move sideways from the navel to the line straight down from the nipple.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Constipation",
+    "Diarrhoea",
+    "Belly pain"
+   ],
+   "cautions": "Avoid in pregnancy. Do not needle deeply in thin patients."
+  }
+ },
+ {
+  "code": "SP16",
+  "file": "SP16-fuai.mp3",
+  "seconds": 34.5,
+  "transcript": "SP16. 腹哀 Abdomen Sorrow. Location. Upper belly, 3 cun above SP15 and 4 cun from the midline, below the ribs. How to find it. Find SP15 beside the navel, then move 3 cun straight up. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: poor digestion, belly pain, and constipation. Caution. Do not needle deeply. The liver, on the right side, and the spleen, on the left side, lie below.",
+  "source": {
+   "pinyin": "Fuai",
+   "chinese": "腹哀",
+   "english": "Abdomen Sorrow",
+   "location": "Upper belly, 3 cun above SP15 and 4 cun from the midline, below the ribs.",
+   "how_to_find": "Find SP15 beside the navel, then move 3 cun straight up.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Poor digestion",
+    "Belly pain",
+    "Constipation"
+   ],
+   "cautions": "Do not needle deeply. The liver (right side) and spleen (left side) lie below."
+  }
+ },
+ {
+  "code": "SP17",
+  "file": "SP17-shidou.mp3",
+  "seconds": 34.2,
+  "transcript": "SP17. 食竇 Food Cavity. Location. Side of the chest, in the 5th space between the ribs, 6 cun from the midline. How to find it. Find the nipple, 4th space in men. Move one space down and 2 cun outwards. Caution. Risk of pneumothorax. Never needle deeply or straight in. Needle depth: 0.3–0.5 cun, oblique, outwards along the rib space. Traditional uses: chest and side pain, bloating, and belching.",
+  "source": {
+   "pinyin": "Shidou",
+   "chinese": "食竇",
+   "english": "Food Cavity",
+   "location": "Side of the chest, in the 5th space between the ribs, 6 cun from the midline.",
+   "how_to_find": "Find the nipple (4th space in men). Move one space down and 2 cun outwards.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Oblique, outwards along the rib space",
+   "uses": [
+    "Chest and side pain",
+    "Bloating",
+    "Belching"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in."
+  }
+ },
+ {
+  "code": "SP18",
+  "file": "SP18-tianxi.mp3",
+  "seconds": 32.1,
+  "transcript": "SP18. 天谿 Heavenly Stream. Location. Side of the chest, in the 4th space between the ribs, 6 cun from the midline. How to find it. From the nipple, 4th space in men, move 2 cun outwards. Caution. Risk of pneumothorax. Never needle deeply or straight in. Needle depth: 0.3–0.5 cun, oblique, outwards along the rib space. Traditional uses: chest pain, cough, and breast pain.",
+  "source": {
+   "pinyin": "Tianxi",
+   "chinese": "天谿",
+   "english": "Heavenly Stream",
+   "location": "Side of the chest, in the 4th space between the ribs, 6 cun from the midline.",
+   "how_to_find": "From the nipple (4th space in men) move 2 cun outwards.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Oblique, outwards along the rib space",
+   "uses": [
+    "Chest pain",
+    "Cough",
+    "Breast pain"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in."
+  }
+ },
+ {
+  "code": "SP19",
+  "file": "SP19-xiongxiang.mp3",
+  "seconds": 32.4,
+  "transcript": "SP19. 胸鄉 Chest Village. Location. Side of the chest, in the 3rd space between the ribs, 6 cun from the midline. How to find it. Find SP18, then move up one rib space. Caution. Risk of pneumothorax. Never needle deeply or straight in. Needle depth: 0.3–0.5 cun, oblique, outwards along the rib space. Traditional uses: chest and side pain, cough, and chest fullness.",
+  "source": {
+   "pinyin": "Xiongxiang",
+   "chinese": "胸鄉",
+   "english": "Chest Village",
+   "location": "Side of the chest, in the 3rd space between the ribs, 6 cun from the midline.",
+   "how_to_find": "Find SP18, then move up one rib space.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Oblique, outwards along the rib space",
+   "uses": [
+    "Chest and side pain",
+    "Cough",
+    "Chest fullness"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in."
+  }
+ },
+ {
+  "code": "SP20",
+  "file": "SP20-zhourong.mp3",
+  "seconds": 33.8,
+  "transcript": "SP20. 周榮 Encircling Glory. Location. Side of the chest, in the 2nd space between the ribs, 6 cun from the midline. How to find it. Find SP19, then move up one rib space. LU1 is one space above. Caution. Risk of pneumothorax. Never needle deeply or straight in. Needle depth: 0.3–0.5 cun, oblique, outwards along the rib space. Traditional uses: cough, chest fullness, and phlegm.",
+  "source": {
+   "pinyin": "Zhourong",
+   "chinese": "周榮",
+   "english": "Encircling Glory",
+   "location": "Side of the chest, in the 2nd space between the ribs, 6 cun from the midline.",
+   "how_to_find": "Find SP19, then move up one rib space. LU1 is one space above.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Oblique, outwards along the rib space",
+   "uses": [
+    "Cough",
+    "Chest fullness",
+    "Phlegm"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in."
+  }
+ },
+ {
+  "code": "SP21",
+  "file": "SP21-dabao.mp3",
+  "seconds": 36.9,
+  "transcript": "SP21. 大包 Great Wrapping. Location. Side of the chest, on the line straight down from the middle of the armpit, in the 6th space between the ribs. How to find it. The point is midway between the centre of the armpit and the free end of the 11th rib. Caution. Risk of pneumothorax. Never needle deeply or straight in. Needle depth: 0.3–0.5 cun, oblique, backwards along the rib space. Traditional uses: pain all over the body, side pain, and weak limbs.",
+  "source": {
+   "pinyin": "Dabao",
+   "chinese": "大包",
+   "english": "Great Wrapping",
+   "location": "Side of the chest, on the line straight down from the middle of the armpit, in the 6th space between the ribs.",
+   "how_to_find": "The point is midway between the centre of the armpit and the free end of the 11th rib.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Oblique, backwards along the rib space",
+   "uses": [
+    "Pain all over the body",
+    "Side pain",
+    "Weak limbs"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in."
+  }
+ },
+ {
+  "code": "HT1",
+  "file": "HT01-jiquan.mp3",
+  "seconds": 40.6,
+  "transcript": "HT1. 極泉 Highest Spring. Location. Centre of the armpit, beside the pulse of the armpit artery. How to find it. Ask the patient to raise the arm. Feel the pulse in the middle of the armpit; the point is beside it. Caution. High risk. The armpit artery and nerves are here, and the lung is close. Specialist training only. Never needle towards the chest. Needle depth: 0.3–0.5 cun, perpendicular, only after moving the artery aside. Traditional uses: shoulder and arm pain, chest pain, and limited arm movement.",
+  "source": {
+   "pinyin": "Jiquan",
+   "chinese": "極泉",
+   "english": "Highest Spring",
+   "location": "Centre of the armpit, beside the pulse of the armpit artery.",
+   "how_to_find": "Ask the patient to raise the arm. Feel the pulse in the middle of the armpit; the point is beside it.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular, only after moving the artery aside",
+   "uses": [
+    "Shoulder and arm pain",
+    "Chest pain",
+    "Limited arm movement"
+   ],
+   "cautions": "HIGH RISK. The armpit artery and nerves are here, and the lung is close. Specialist training only. Never needle towards the chest."
+  }
+ },
+ {
+  "code": "HT2",
+  "file": "HT02-qingling.mp3",
+  "seconds": 35.6,
+  "transcript": "HT2. 青靈 Green Spirit. Location. Inner side of the upper arm, 3 cun above HT3, in the groove beside the biceps muscle. How to find it. Measure four finger widths up from HT3, towards the armpit. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: arm and shoulder pain, side pain, and headache. Caution. The brachial artery and median nerve are close. Many classical texts advise moxa instead of needling.",
+  "source": {
+   "pinyin": "Qingling",
+   "chinese": "青靈",
+   "english": "Green Spirit",
+   "location": "Inner side of the upper arm, 3 cun above HT3, in the groove beside the biceps muscle.",
+   "how_to_find": "Measure four finger widths up from HT3, towards the armpit.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Arm and shoulder pain",
+    "Side pain",
+    "Headache"
+   ],
+   "cautions": "The brachial artery and median nerve are close. Many classical texts advise moxa instead of needling."
+  }
+ },
+ {
+  "code": "HT3",
+  "file": "HT03-shaohai.mp3",
+  "seconds": 33.3,
+  "transcript": "HT3. 少海 Lesser Sea. Location. Inner elbow, midway between the inner end of the elbow crease and the bony bump, medial epicondyle. How to find it. Bend the elbow. The point is in the hollow at the inner end of the crease. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: elbow pain, hand tremor or numbness, and poor sleep and worry. Caution. The ulnar nerve is behind the bony bump. Do not angle backwards.",
+  "source": {
+   "pinyin": "Shaohai",
+   "chinese": "少海",
+   "english": "Lesser Sea",
+   "location": "Inner elbow, midway between the inner end of the elbow crease and the bony bump (medial epicondyle).",
+   "how_to_find": "Bend the elbow. The point is in the hollow at the inner end of the crease.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Elbow pain",
+    "Hand tremor or numbness",
+    "Poor sleep and worry"
+   ],
+   "cautions": "The ulnar nerve is behind the bony bump. Do not angle backwards."
+  }
+ },
+ {
+  "code": "HT4",
+  "file": "HT04-lingdao.mp3",
+  "seconds": 35.9,
+  "transcript": "HT4. 靈道 Spirit Path. Location. Little finger side of the inner forearm, 1.5 cun above the wrist crease, beside the tendon, FCU. How to find it. Find HT7 on the wrist crease, then move 1.5 cun up towards the elbow. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: palpitations, loss of voice, and wrist and forearm pain. Caution. The ulnar artery and nerve are directly beside this point.",
+  "source": {
+   "pinyin": "Lingdao",
+   "chinese": "靈道",
+   "english": "Spirit Path",
+   "location": "Little finger side of the inner forearm, 1.5 cun above the wrist crease, beside the tendon (FCU).",
+   "how_to_find": "Find HT7 on the wrist crease, then move 1.5 cun up towards the elbow.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Palpitations",
+    "Loss of voice",
+    "Wrist and forearm pain"
+   ],
+   "cautions": "The ulnar artery and nerve are directly beside this point."
+  }
+ },
+ {
+  "code": "HT5",
+  "file": "HT05-tongli.mp3",
+  "seconds": 32.7,
+  "transcript": "HT5. 通里 Penetrating the Interior. Location. Little finger side of the inner forearm, 1 cun above the wrist crease, beside the tendon, FCU. How to find it. Find HT7 on the wrist crease, then move one thumb width up. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: palpitations, loss of voice, and wrist pain. Caution. The ulnar artery and nerve are directly beside this point.",
+  "source": {
+   "pinyin": "Tongli",
+   "chinese": "通里",
+   "english": "Penetrating the Interior",
+   "location": "Little finger side of the inner forearm, 1 cun above the wrist crease, beside the tendon (FCU).",
+   "how_to_find": "Find HT7 on the wrist crease, then move one thumb width up.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Palpitations",
+    "Loss of voice",
+    "Wrist pain"
+   ],
+   "cautions": "The ulnar artery and nerve are directly beside this point."
+  }
+ },
+ {
+  "code": "HT6",
+  "file": "HT06-yinxi.mp3",
+  "seconds": 33.5,
+  "transcript": "HT6. 陰郄 Yin Cleft. Location. Little finger side of the inner forearm, 0.5 cun above the wrist crease, beside the tendon, FCU. How to find it. Find HT7 on the wrist crease, then move half a thumb width up. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: night sweats, palpitations, and chest pain. Caution. The ulnar artery and nerve are directly beside this point.",
+  "source": {
+   "pinyin": "Yinxi",
+   "chinese": "陰郄",
+   "english": "Yin Cleft",
+   "location": "Little finger side of the inner forearm, 0.5 cun above the wrist crease, beside the tendon (FCU).",
+   "how_to_find": "Find HT7 on the wrist crease, then move half a thumb width up.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Night sweats",
+    "Palpitations",
+    "Chest pain"
+   ],
+   "cautions": "The ulnar artery and nerve are directly beside this point."
+  }
+ },
+ {
+  "code": "HT7",
+  "file": "HT07-shenmen.mp3",
+  "seconds": 35.5,
+  "transcript": "HT7. 神門 Spirit Gate. Location. Wrist crease, little finger side, in the hollow just inside the tendon, FCU. How to find it. Feel the small round bone at the base of the palm. The point is in the hollow at its upper edge, on the crease. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: poor sleep, worry and stress, and palpitations. Caution. The ulnar artery and nerve are directly beside this point. Do not needle deeply.",
+  "source": {
+   "pinyin": "Shenmen",
+   "chinese": "神門",
+   "english": "Spirit Gate",
+   "location": "Wrist crease, little finger side, in the hollow just inside the tendon (FCU).",
+   "how_to_find": "Feel the small round bone at the base of the palm. The point is in the hollow at its upper edge, on the crease.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Poor sleep",
+    "Worry and stress",
+    "Palpitations"
+   ],
+   "cautions": "The ulnar artery and nerve are directly beside this point. Do not needle deeply."
+  }
+ },
+ {
+  "code": "HT8",
+  "file": "HT08-shaofu.mp3",
+  "seconds": 31.3,
+  "transcript": "HT8. 少府 Lesser Palace. Location. Palm, between the 4th and 5th hand bones. How to find it. Ask the patient to make a fist. The point is where the tip of the little finger touches the palm. Needle depth: 0.2–0.3 cun, perpendicular. Traditional uses: palpitations, hot palms, and little finger pain or stiffness. Caution. A sensitive point. Insert gently and warn the patient.",
+  "source": {
+   "pinyin": "Shaofu",
+   "chinese": "少府",
+   "english": "Lesser Palace",
+   "location": "Palm, between the 4th and 5th hand bones.",
+   "how_to_find": "Ask the patient to make a fist. The point is where the tip of the little finger touches the palm.",
+   "needle_depth": "0.2–0.3 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Palpitations",
+    "Hot palms",
+    "Little finger pain or stiffness"
+   ],
+   "cautions": "A sensitive point. Insert gently and warn the patient."
+  }
+ },
+ {
+  "code": "HT9",
+  "file": "HT09-shaochong.mp3",
+  "seconds": 33.3,
+  "transcript": "HT9. 少衝 Lesser Rushing. Location. Little finger, thumb side, about 0.1 cun from the corner of the nail. How to find it. Draw one line along the thumb-side edge of the nail and one along its base. The point is where they meet. Needle depth: 0.1 cun, oblique, or prick to bleed. Traditional uses: fainting, palpitations, and fever. Caution. Very shallow only. Use a sterile single-use lancet if bleeding.",
+  "source": {
+   "pinyin": "Shaochong",
+   "chinese": "少衝",
+   "english": "Lesser Rushing",
+   "location": "Little finger, thumb side, about 0.1 cun from the corner of the nail.",
+   "how_to_find": "Draw one line along the thumb-side edge of the nail and one along its base. The point is where they meet.",
+   "needle_depth": "0.1 cun",
+   "needle_angle": "Oblique, or prick to bleed",
+   "uses": [
+    "Fainting",
+    "Palpitations",
+    "Fever"
+   ],
+   "cautions": "Very shallow only. Use a sterile single-use lancet if bleeding."
+  }
+ },
+ {
+  "code": "PC1",
+  "file": "PC01-tianchi.mp3",
+  "seconds": 36.4,
+  "transcript": "PC1. 天池 Heavenly Pool. Location. Chest, in the 4th space between the ribs, 1 cun outside the nipple, 5 cun from the midline. How to find it. In men, move one thumb width outwards from the nipple. In women, count the rib spaces. Caution. Risk of pneumothorax. Never needle deeply or straight in. Do not needle breast tissue. Needle depth: 0.3–0.5 cun, oblique, outwards. Traditional uses: chest fullness, breast pain, and cough.",
+  "source": {
+   "pinyin": "Tianchi",
+   "chinese": "天池",
+   "english": "Heavenly Pool",
+   "location": "Chest, in the 4th space between the ribs, 1 cun outside the nipple, 5 cun from the midline.",
+   "how_to_find": "In men, move one thumb width outwards from the nipple. In women, count the rib spaces.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Oblique, outwards",
+   "uses": [
+    "Chest fullness",
+    "Breast pain",
+    "Cough"
+   ],
+   "cautions": "Risk of pneumothorax. Never needle deeply or straight in. Do not needle breast tissue."
+  }
+ },
+ {
+  "code": "PC2",
+  "file": "PC02-tianquan.mp3",
+  "seconds": 32.8,
+  "transcript": "PC2. 天泉 Heavenly Spring. Location. Front of the upper arm, 2 cun below the front armpit fold, between the two heads of the biceps muscle. How to find it. Ask the patient to bend the elbow against resistance. Feel for the groove between the two muscle heads. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: chest pain, upper arm pain, and cough. Caution. Avoid the brachial artery on the inner side.",
+  "source": {
+   "pinyin": "Tianquan",
+   "chinese": "天泉",
+   "english": "Heavenly Spring",
+   "location": "Front of the upper arm, 2 cun below the front armpit fold, between the two heads of the biceps muscle.",
+   "how_to_find": "Ask the patient to bend the elbow against resistance. Feel for the groove between the two muscle heads.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Chest pain",
+    "Upper arm pain",
+    "Cough"
+   ],
+   "cautions": "Avoid the brachial artery on the inner side."
+  }
+ },
+ {
+  "code": "PC3",
+  "file": "PC03-quze.mp3",
+  "seconds": 36.9,
+  "transcript": "PC3. 曲澤 Marsh at the Bend. Location. Elbow crease, in the hollow just inside, on the little finger side of, the biceps tendon. How to find it. Bend the elbow slightly and feel the biceps tendon. The point is just to its inner side. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: elbow and arm pain, nausea and stomach pain, and palpitations. Caution. The brachial artery and median nerve are directly beside this point. Feel the pulse and avoid it.",
+  "source": {
+   "pinyin": "Quze",
+   "chinese": "曲澤",
+   "english": "Marsh at the Bend",
+   "location": "Elbow crease, in the hollow just inside (little finger side of) the biceps tendon.",
+   "how_to_find": "Bend the elbow slightly and feel the biceps tendon. The point is just to its inner side.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Elbow and arm pain",
+    "Nausea and stomach pain",
+    "Palpitations"
+   ],
+   "cautions": "The brachial artery and median nerve are directly beside this point. Feel the pulse and avoid it."
+  }
+ },
+ {
+  "code": "PC4",
+  "file": "PC04-ximen.mp3",
+  "seconds": 33.2,
+  "transcript": "PC4. 郄門 Xi-Cleft Gate. Location. Inner forearm, 5 cun above the wrist crease, between the two tendons. How to find it. Find the midpoint between the elbow and wrist creases, then move 1 cun down towards the wrist. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: chest pain, palpitations, and forearm pain. Caution. The median nerve is directly below. Stop if there is an electric feeling.",
+  "source": {
+   "pinyin": "Ximen",
+   "chinese": "郄門",
+   "english": "Xi-Cleft Gate",
+   "location": "Inner forearm, 5 cun above the wrist crease, between the two tendons.",
+   "how_to_find": "Find the midpoint between the elbow and wrist creases, then move 1 cun down towards the wrist.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Chest pain",
+    "Palpitations",
+    "Forearm pain"
+   ],
+   "cautions": "The median nerve is directly below. Stop if there is an electric feeling."
+  }
+ },
+ {
+  "code": "PC5",
+  "file": "PC05-jianshi.mp3",
+  "seconds": 31.2,
+  "transcript": "PC5. 間使 Intermediary Courier. Location. Inner forearm, 3 cun above the wrist crease, between the two tendons. How to find it. Measure four finger widths up from the wrist crease, between the tendons. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: palpitations, nausea, and forearm pain. Caution. The median nerve is directly below. Stop if there is an electric feeling.",
+  "source": {
+   "pinyin": "Jianshi",
+   "chinese": "間使",
+   "english": "Intermediary Courier",
+   "location": "Inner forearm, 3 cun above the wrist crease, between the two tendons.",
+   "how_to_find": "Measure four finger widths up from the wrist crease, between the tendons.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Palpitations",
+    "Nausea",
+    "Forearm pain"
+   ],
+   "cautions": "The median nerve is directly below. Stop if there is an electric feeling."
+  }
+ },
+ {
+  "code": "PC6",
+  "file": "PC06-neiguan.mp3",
+  "seconds": 35.3,
+  "transcript": "PC6. 內關 Inner Pass. Location. Inner forearm, 2 cun above the wrist crease, between the two tendons. How to find it. Ask the patient to make a fist and bend the wrist. The two tendons stand out; measure 2 cun up between them. Needle depth: 0.5–1 cun, perpendicular. Traditional uses: nausea and vomiting, palpitations and chest pain, and wrist pain. Caution. The median nerve is directly below. Stop if there is an electric feeling.",
+  "source": {
+   "pinyin": "Neiguan",
+   "chinese": "內關",
+   "english": "Inner Pass",
+   "location": "Inner forearm, 2 cun above the wrist crease, between the two tendons.",
+   "how_to_find": "Ask the patient to make a fist and bend the wrist. The two tendons stand out; measure 2 cun up between them.",
+   "needle_depth": "0.5–1 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Nausea and vomiting",
+    "Palpitations and chest pain",
+    "Wrist pain"
+   ],
+   "cautions": "The median nerve is directly below. Stop if there is an electric feeling."
+  }
+ },
+ {
+  "code": "PC7",
+  "file": "PC07-daling.mp3",
+  "seconds": 33.3,
+  "transcript": "PC7. 大陵 Great Mound. Location. Middle of the wrist crease, between the two tendons. How to find it. Ask the patient to bend the wrist. The point is between the two tendons, on the crease. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: wrist pain, carpal tunnel symptoms, and worry and poor sleep. Caution. The median nerve is directly below. Shallow only; stop if there is an electric feeling.",
+  "source": {
+   "pinyin": "Daling",
+   "chinese": "大陵",
+   "english": "Great Mound",
+   "location": "Middle of the wrist crease, between the two tendons.",
+   "how_to_find": "Ask the patient to bend the wrist. The point is between the two tendons, on the crease.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Wrist pain",
+    "Carpal tunnel symptoms",
+    "Worry and poor sleep"
+   ],
+   "cautions": "The median nerve is directly below. Shallow only; stop if there is an electric feeling."
+  }
+ },
+ {
+  "code": "PC8",
+  "file": "PC08-laogong.mp3",
+  "seconds": 32.9,
+  "transcript": "PC8. 勞宮 Palace of Toil. Location. Centre of the palm, between the 2nd and 3rd hand bones, closer to the 3rd. How to find it. Ask the patient to make a fist. The point is where the tip of the middle finger touches the palm. Needle depth: 0.3–0.5 cun, perpendicular. Traditional uses: mouth ulcers, hot palms, and hand pain. Caution. A sensitive point. Insert gently and warn the patient.",
+  "source": {
+   "pinyin": "Laogong",
+   "chinese": "勞宮",
+   "english": "Palace of Toil",
+   "location": "Centre of the palm, between the 2nd and 3rd hand bones, closer to the 3rd.",
+   "how_to_find": "Ask the patient to make a fist. The point is where the tip of the middle finger touches the palm.",
+   "needle_depth": "0.3–0.5 cun",
+   "needle_angle": "Perpendicular",
+   "uses": [
+    "Mouth ulcers",
+    "Hot palms",
+    "Hand pain"
+   ],
+   "cautions": "A sensitive point. Insert gently and warn the patient."
+  }
+ },
+ {
+  "code": "PC9",
+  "file": "PC09-zhongchong.mp3",
+  "seconds": 29.7,
+  "transcript": "PC9. 中衝 Middle Rushing. Location. Centre of the tip of the middle finger. How to find it. The point is at the highest part of the fingertip, about 0.1 cun from the nail. Needle depth: 0.1 cun, perpendicular, or prick to bleed. Traditional uses: fainting, heat stroke, and fever. Caution. Very shallow only. Use a sterile single-use lancet if bleeding.",
+  "source": {
+   "pinyin": "Zhongchong",
+   "chinese": "中衝",
+   "english": "Middle Rushing",
+   "location": "Centre of the tip of the middle finger.",
+   "how_to_find": "The point is at the highest part of the fingertip, about 0.1 cun from the nail.",
+   "needle_depth": "0.1 cun",
+   "needle_angle": "Perpendicular, or prick to bleed",
+   "uses": [
+    "Fainting",
+    "Heat stroke",
+    "Fever"
    ],
    "cautions": "Very shallow only. Use a sterile single-use lancet if bleeding."
   }

@@ -2063,7 +2063,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP01-yinbai.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2089,7 +2089,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP02-dadu.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2115,7 +2115,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP03-taibai.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2141,7 +2141,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP04-gongsun.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2167,7 +2167,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP05-shangqiu.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2193,7 +2193,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP06-sanyinjiao.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2219,7 +2219,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP07-lougu.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2245,7 +2245,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP08-diji.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2271,7 +2271,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP09-yinlingquan.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2297,7 +2297,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP10-xuehai.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2323,7 +2323,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP11-jimen.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2349,7 +2349,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP12-chongmen.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2375,7 +2375,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP13-fushe.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2401,7 +2401,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP14-fujie.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2427,7 +2427,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP15-daheng.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2453,7 +2453,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/SP16-fuai.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2479,7 +2479,7 @@
       "high_risk": true,
       "do_not_needle": false,
       "poster": "posters-webp/SP17-shidou.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2505,7 +2505,7 @@
       "high_risk": true,
       "do_not_needle": false,
       "poster": "posters-webp/SP18-tianxi.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2531,7 +2531,7 @@
       "high_risk": true,
       "do_not_needle": false,
       "poster": "posters-webp/SP19-xiongxiang.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2557,7 +2557,7 @@
       "high_risk": true,
       "do_not_needle": false,
       "poster": "posters-webp/SP20-zhourong.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2583,7 +2583,7 @@
       "high_risk": true,
       "do_not_needle": false,
       "poster": "posters-webp/SP21-dabao.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2609,7 +2609,7 @@
       "high_risk": true,
       "do_not_needle": false,
       "poster": "posters-webp/HT01-jiquan.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2635,7 +2635,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/HT02-qingling.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2661,7 +2661,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/HT03-shaohai.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2687,7 +2687,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/HT04-lingdao.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2713,7 +2713,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/HT05-tongli.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2739,7 +2739,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/HT06-yinxi.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2765,7 +2765,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/HT07-shenmen.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2791,7 +2791,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/HT08-shaofu.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2817,7 +2817,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/HT09-shaochong.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2843,7 +2843,7 @@
       "high_risk": true,
       "do_not_needle": false,
       "poster": "posters-webp/PC01-tianchi.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2869,7 +2869,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/PC02-tianquan.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2895,7 +2895,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/PC03-quze.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2921,7 +2921,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/PC04-ximen.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2947,7 +2947,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/PC05-jianshi.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2973,7 +2973,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/PC06-neiguan.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -2999,7 +2999,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/PC07-daling.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -3025,7 +3025,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/PC08-laogong.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     },
     {
@@ -3051,7 +3051,7 @@
       "high_risk": false,
       "do_not_needle": false,
       "poster": "posters-webp/PC09-zhongchong.webp",
-      "review_status": "pending",
+      "review_status": "approved",
       "review_note": ""
     }
   ]
