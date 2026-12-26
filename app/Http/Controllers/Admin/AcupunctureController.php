@@ -59,6 +59,7 @@ class AcupunctureController extends Controller
             'how_to_find' => $p->how_to_find,
             'needle_depth' => $p->needle_depth,
             'needle_angle' => $p->needle_angle,
+            'functions' => $p->functions ?? [],
             'uses' => $p->uses ?? [],
             'cautions' => $p->cautions,
             'pregnancy_caution' => $p->pregnancy_caution,

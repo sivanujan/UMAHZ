@@ -93,8 +93,8 @@ class AcupunctureLibraryTest extends TestCase
 
         $jsonPath = $this->tempAssetsDir . '/data/points.json';
         File::put($jsonPath, json_encode([
-            'version' => '2026-12-24',
-            'total_points_planned' => 361,
+            'version' => '2026-12-26',
+            'total_points_planned' => 363,
             'meridians' => $meridians,
             'points' => $points,
         ]));
@@ -137,6 +137,7 @@ class AcupunctureLibraryTest extends TestCase
                 'chinese' => '足三里',
                 'english' => 'Leg Three Miles',
                 'location' => 'Below ST35',
+                'functions' => ['Harmonises the stomach', 'Tonifies qi'],
                 'uses' => ['Digestion', 'Fatigue'],
                 'pregnancy_caution' => false,
                 'high_risk' => false,
@@ -467,5 +468,297 @@ class AcupunctureLibraryTest extends TestCase
 
         $needsFix->refresh();
         $this->assertFalse($needsFix->is_published);
+    }
+
+    public function test_functions_is_imported_and_shown_on_point_page(): void
+    {
+        $meridians = [
+            [
+                'code' => 'ST',
+                'slug' => 'stomach',
+                'name' => 'Stomach',
+                'chinese_name' => '足陽明胃經',
+                'channel' => 'Foot Yangming',
+                'sort_order' => 3,
+                'points_count' => 45,
+                'chart' => 'charts-webp/ST00.webp',
+            ],
+        ];
+
+        $points = [
+            [
+                'code' => 'ST36',
+                'slug' => 'st36-zusanli',
+                'meridian' => 'ST',
+                'number' => 36,
+                'pinyin' => 'Zusanli',
+                'chinese' => '足三里',
+                'english' => 'Leg Three Miles',
+                'location' => 'Below ST35',
+                'functions' => ['Harmonises the stomach', 'Tonifies qi'],
+                'uses' => ['Digestion: bloating, poor appetite'],
+                'poster' => 'posters-webp/ST36.webp',
+                'review_status' => 'approved',
+            ],
+        ];
+
+        $jsonPath = $this->writeSampleJson($meridians, $points, createImages: true);
+
+        $this->artisan('acupuncture:import', [
+            '--publish-approved' => true,
+            '--json' => $jsonPath,
+            '--assets-dir' => $this->tempAssetsDir,
+        ])->assertExitCode(0);
+
+        $st36 = AcupuncturePoint::where('code', 'ST36')->firstOrFail();
+        $this->assertSame(['Harmonises the stomach', 'Tonifies qi'], $st36->functions);
+
+        $baseUrl = 'http://acu-clinic.' . config('app.central_domain', 'umahz.test');
+        $this->actingAs($this->practitioner)
+            ->get("{$baseUrl}/app/acupuncture/points/{$st36->slug}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Acupuncture/Point')
+                ->where('point.functions', ['Harmonises the stomach', 'Tonifies qi'])
+            );
+    }
+
+    public function test_non_standard_codes_m_hn_3_and_ren6_open_sort_and_search_correctly(): void
+    {
+        $ren = AcupunctureMeridian::create([
+            'code' => 'REN',
+            'slug' => 'ren-mai',
+            'name' => 'Ren Mai',
+            'chinese_name' => '任脈',
+            'sort_order' => 14,
+            'points_count' => 24,
+        ]);
+
+        $ex = AcupunctureMeridian::create([
+            'code' => 'EX',
+            'slug' => 'extra-points',
+            'name' => 'Extra Points',
+            'chinese_name' => '經外奇穴',
+            'sort_order' => 15,
+            'points_count' => 2,
+        ]);
+
+        $ren6 = AcupuncturePoint::create([
+            'meridian_id' => $ren->id,
+            'code' => 'REN6',
+            'slug' => 'ren06-qihai',
+            'meridian_code' => 'REN',
+            'number' => 6,
+            'pinyin' => 'Qihai',
+            'chinese' => '氣海',
+            'english' => 'Sea of Qi',
+            'location' => 'Lower abdomen',
+            'functions' => ['Tonifies original qi'],
+            'uses' => ['Fatigue: tiredness'],
+            'review_status' => 'approved',
+            'is_published' => true,
+        ]);
+
+        $ren4 = AcupuncturePoint::create([
+            'meridian_id' => $ren->id,
+            'code' => 'REN4',
+            'slug' => 'ren04-guanyuan',
+            'meridian_code' => 'REN',
+            'number' => 4,
+            'pinyin' => 'Guanyuan',
+            'chinese' => '關元',
+            'english' => 'Gate of Origin',
+            'location' => 'Lower abdomen',
+            'functions' => ['Nourishes yin'],
+            'uses' => ['Urination: frequent urination'],
+            'review_status' => 'approved',
+            'is_published' => true,
+        ]);
+
+        $yintang = AcupuncturePoint::create([
+            'meridian_id' => $ex->id,
+            'code' => 'M-HN-3',
+            'slug' => 'ex-yintang',
+            'meridian_code' => 'EX',
+            'number' => 3,
+            'pinyin' => 'Yintang',
+            'chinese' => '印堂',
+            'english' => 'Hall of Impression',
+            'location' => 'Between the eyebrows',
+            'functions' => ['Calms the mind (shen), settles wind'],
+            'uses' => ['Head: forehead headache'],
+            'review_status' => 'approved',
+            'is_published' => true,
+        ]);
+
+        $taiyang = AcupuncturePoint::create([
+            'meridian_id' => $ex->id,
+            'code' => 'M-HN-9',
+            'slug' => 'ex-taiyang',
+            'meridian_code' => 'EX',
+            'number' => 9,
+            'pinyin' => 'Taiyang',
+            'chinese' => '太陽',
+            'english' => 'Supreme Yang',
+            'location' => 'Temple',
+            'functions' => ['Clears head and eyes'],
+            'uses' => ['Head: temple headache'],
+            'review_status' => 'approved',
+            'is_published' => true,
+        ]);
+
+        $baseUrl = 'http://acu-clinic.' . config('app.central_domain', 'umahz.test');
+
+        // Open M-HN-3 and REN6 directly
+        $this->actingAs($this->practitioner)
+            ->get("{$baseUrl}/app/acupuncture/points/{$yintang->slug}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Acupuncture/Point')
+                ->where('point.code', 'M-HN-3')
+                ->where('nextPoint.code', 'M-HN-9')
+            );
+
+        $this->actingAs($this->practitioner)
+            ->get("{$baseUrl}/app/acupuncture/points/{$ren6->slug}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Acupuncture/Point')
+                ->where('point.code', 'REN6')
+                ->where('previousPoint.code', 'REN4')
+            );
+
+        // Sort order on Extra Points and Ren Mai pages
+        $this->actingAs($this->practitioner)
+            ->get("{$baseUrl}/app/acupuncture/meridians/ren-mai")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Acupuncture/Meridian')
+                ->where('points.0.code', 'REN4')
+                ->where('points.1.code', 'REN6')
+            );
+
+        $this->actingAs($this->practitioner)
+            ->get("{$baseUrl}/app/acupuncture/meridians/extra-points")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Acupuncture/Meridian')
+                ->where('points.0.code', 'M-HN-3')
+                ->where('points.1.code', 'M-HN-9')
+            );
+
+        // Search by code, pinyin, and functions
+        foreach (['M-HN-3', 'Yintang', 'REN6', 'original qi'] as $term) {
+            $this->actingAs($this->practitioner)
+                ->get("{$baseUrl}/app/acupuncture?search=" . urlencode($term))
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->component('Acupuncture/Index')
+                    ->has('points', 1)
+                );
+        }
+    }
+
+    public function test_approve_pending_flag_and_preservation_of_approved_points(): void
+    {
+        $meridians = [
+            [
+                'code' => 'LI',
+                'slug' => 'large-intestine',
+                'name' => 'Large Intestine',
+                'chinese_name' => '手陽明大腸經',
+                'channel' => 'Hand Yangming',
+                'sort_order' => 2,
+                'points_count' => 20,
+                'chart' => 'charts-webp/LI00.webp',
+            ],
+        ];
+
+        $points = [
+            [
+                'code' => 'LI1',
+                'slug' => 'li01-shangyang',
+                'meridian' => 'LI',
+                'number' => 1,
+                'pinyin' => 'Shangyang',
+                'chinese' => '商陽',
+                'english' => 'Merchant Yang',
+                'location' => 'Index finger',
+                'functions' => ['Clears heat'],
+                'uses' => ['Toothache'],
+                'poster' => 'posters-webp/LI1.webp',
+                'review_status' => 'approved',
+            ],
+            [
+                'code' => 'LI2',
+                'slug' => 'li02-erjian',
+                'meridian' => 'LI',
+                'number' => 2,
+                'pinyin' => 'Erjian',
+                'chinese' => '二間',
+                'english' => 'Second Space',
+                'location' => 'Index finger',
+                'functions' => ['Clears heat'],
+                'uses' => ['Sore throat'],
+                'poster' => 'posters-webp/LI2.webp',
+                'review_status' => 'pending',
+            ],
+            [
+                'code' => 'LI3',
+                'slug' => 'li03-sanjian',
+                'meridian' => 'LI',
+                'number' => 3,
+                'pinyin' => 'Sanjian',
+                'chinese' => '三間',
+                'english' => 'Third Space',
+                'location' => 'Hand',
+                'functions' => ['Clears heat'],
+                'uses' => ['Eye pain'],
+                'poster' => 'posters-webp/LI3.webp',
+                'review_status' => 'needs_correction',
+            ],
+        ];
+
+        $jsonPath = $this->writeSampleJson($meridians, $points, createImages: true);
+
+        // Without --approve-pending: LI1 is approved & published; LI2 stays pending; LI3 stays needs_correction
+        $this->artisan('acupuncture:import', [
+            '--publish-approved' => true,
+            '--json' => $jsonPath,
+            '--assets-dir' => $this->tempAssetsDir,
+        ])->assertExitCode(0);
+
+        $this->assertSame('approved', AcupuncturePoint::where('code', 'LI1')->value('review_status'));
+        $this->assertTrue(AcupuncturePoint::where('code', 'LI1')->value('is_published'));
+        $this->assertSame('pending', AcupuncturePoint::where('code', 'LI2')->value('review_status'));
+        $this->assertFalse(AcupuncturePoint::where('code', 'LI2')->value('is_published'));
+        $this->assertSame('needs_correction', AcupuncturePoint::where('code', 'LI3')->value('review_status'));
+        $this->assertFalse(AcupuncturePoint::where('code', 'LI3')->value('is_published'));
+
+        // Re-import without --approve-pending when LI1 is 'pending' in JSON: must NOT downgrade or unpublish LI1
+        $points[0]['review_status'] = 'pending';
+        $this->writeSampleJson($meridians, $points, createImages: true);
+
+        $this->artisan('acupuncture:import', [
+            '--publish-approved' => true,
+            '--json' => $jsonPath,
+            '--assets-dir' => $this->tempAssetsDir,
+        ])->assertExitCode(0);
+
+        $this->assertSame('approved', AcupuncturePoint::where('code', 'LI1')->value('review_status'));
+        $this->assertTrue(AcupuncturePoint::where('code', 'LI1')->value('is_published'));
+
+        // With --approve-pending --publish-approved: LI2 is approved & published; LI3 (needs_correction) is untouched
+        $this->artisan('acupuncture:import', [
+            '--approve-pending' => true,
+            '--publish-approved' => true,
+            '--json' => $jsonPath,
+            '--assets-dir' => $this->tempAssetsDir,
+        ])->assertExitCode(0);
+
+        $this->assertSame('approved', AcupuncturePoint::where('code', 'LI2')->value('review_status'));
+        $this->assertTrue(AcupuncturePoint::where('code', 'LI2')->value('is_published'));
+        $this->assertSame('needs_correction', AcupuncturePoint::where('code', 'LI3')->value('review_status'));
+        $this->assertFalse(AcupuncturePoint::where('code', 'LI3')->value('is_published'));
     }
 }

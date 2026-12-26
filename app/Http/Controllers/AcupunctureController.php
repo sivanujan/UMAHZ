@@ -73,6 +73,7 @@ class AcupunctureController extends Controller
                     ->orWhereRaw('LOWER(acupuncture_points.pinyin) LIKE ?', [$like])
                     ->orWhereRaw('LOWER(acupuncture_points.english) LIKE ?', [$like])
                     ->orWhereRaw('LOWER(acupuncture_points.chinese) LIKE ?', [$like])
+                    ->orWhereRaw('LOWER(CAST(acupuncture_points.functions AS TEXT)) LIKE ?', [$like])
                     ->orWhereRaw('LOWER(CAST(acupuncture_points.uses AS TEXT)) LIKE ?', [$like]);
             });
         }
@@ -169,6 +170,7 @@ class AcupunctureController extends Controller
                 'how_to_find' => $point->how_to_find,
                 'needle_depth' => $point->needle_depth,
                 'needle_angle' => $point->needle_angle,
+                'functions' => $point->functions ?? [],
                 'uses' => $point->uses ?? [],
                 'cautions' => $point->cautions,
                 'pregnancy_caution' => $point->pregnancy_caution,
@@ -215,6 +217,7 @@ class AcupunctureController extends Controller
             'chinese' => $p->chinese,
             'english' => $p->english,
             'point_type' => $p->point_type,
+            'functions' => $p->functions ?? [],
             'uses' => $p->uses ?? [],
             'pregnancy_caution' => $p->pregnancy_caution,
             'high_risk' => $p->high_risk,

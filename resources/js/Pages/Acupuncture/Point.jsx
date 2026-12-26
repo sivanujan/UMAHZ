@@ -26,6 +26,21 @@ const formatAudioTime = (seconds) => {
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
 };
 
+const renderIndication = (text) => {
+    const colonIdx = text.indexOf(':');
+    if (colonIdx > 0) {
+        return (
+            <>
+                <strong className="font-semibold text-slate-900 dark:text-white">
+                    {text.slice(0, colonIdx + 1)}
+                </strong>
+                {text.slice(colonIdx + 1)}
+            </>
+        );
+    }
+    return text;
+};
+
 function PointAudioPlayer({ code, pinyin, audioUrl, audioSeconds, transcript }) {
     const audioRef = useRef(null);
     const [isPlaying, setIsPlaying] = useState(false);
@@ -280,17 +295,6 @@ export default function AcupuncturePoint({ point, previousPoint = null, nextPoin
                                 )}
                             </div>
 
-                            {point.audio_url && (
-                                <PointAudioPlayer
-                                    key={point.code}
-                                    code={point.code}
-                                    pinyin={point.pinyin}
-                                    audioUrl={point.audio_url}
-                                    audioSeconds={point.audio_seconds}
-                                    transcript={point.audio_transcript}
-                                />
-                            )}
-
                             {/* Safety Labels & Warnings */}
                             {point.do_not_needle && (
                                 <div className="p-3 rounded-xl border-2 border-rose-600 bg-rose-50 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100 flex items-center gap-2.5">
@@ -327,6 +331,17 @@ export default function AcupuncturePoint({ point, previousPoint = null, nextPoin
                                 </div>
                             )}
 
+                            {point.audio_url && (
+                                <PointAudioPlayer
+                                    key={point.code}
+                                    code={point.code}
+                                    pinyin={point.pinyin}
+                                    audioUrl={point.audio_url}
+                                    audioSeconds={point.audio_seconds}
+                                    transcript={point.audio_transcript}
+                                />
+                            )}
+
                             {/* Location & How to find */}
                             <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                                 <div>
@@ -351,34 +366,56 @@ export default function AcupuncturePoint({ point, previousPoint = null, nextPoin
                             </div>
 
                             {/* Needle depth & angle */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-                                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-                                    <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-                                        Needle Depth
-                                    </h2>
-                                    <p className="text-sm font-medium text-slate-900 dark:text-white">
-                                        {point.needle_depth || 'N/A'}
-                                    </p>
-                                </div>
-                                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-                                    <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-                                        Needle Angle
-                                    </h2>
-                                    <p className="text-sm font-medium text-slate-900 dark:text-white">
-                                        {point.needle_angle || 'N/A'}
-                                    </p>
+                            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                                {point.do_not_needle && (
+                                    <div className="p-2.5 rounded-xl border border-rose-500/60 bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
+                                        <Ban className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                                        <span>Do not needle</span>
+                                    </div>
+                                )}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                                        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                                            Needle Depth
+                                        </h2>
+                                        <p className="text-sm font-medium text-slate-900 dark:text-white">
+                                            {point.needle_depth || (point.do_not_needle ? 'Do not needle' : 'N/A')}
+                                        </p>
+                                    </div>
+                                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                                        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                                            Needle Angle
+                                        </h2>
+                                        <p className="text-sm font-medium text-slate-900 dark:text-white">
+                                            {point.needle_angle || 'N/A'}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
 
-                            {/* Traditional Uses */}
+                            {/* Functions */}
+                            {Array.isArray(point.functions) && point.functions.length > 0 && (
+                                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                                        Functions
+                                    </h2>
+                                    <ul className="list-disc list-inside space-y-1 text-sm text-slate-800 dark:text-slate-100">
+                                        {point.functions.map((fn, idx) => (
+                                            <li key={idx}>{fn}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            {/* Indications */}
                             {Array.isArray(point.uses) && point.uses.length > 0 && (
                                 <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                                     <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                                        Traditional Uses
+                                        Indications
                                     </h2>
                                     <ul className="list-disc list-inside space-y-1 text-sm text-slate-800 dark:text-slate-100">
                                         {point.uses.map((u, idx) => (
-                                            <li key={idx}>{u}</li>
+                                            <li key={idx}>{renderIndication(u)}</li>
                                         ))}
                                     </ul>
                                 </div>

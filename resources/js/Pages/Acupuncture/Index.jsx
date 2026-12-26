@@ -12,6 +12,10 @@ import {
     Info,
 } from 'lucide-react';
 
+const NON_MERIDIAN_CODES = new Set(['EX', 'REN', 'DU']);
+
+const formatGroupTitle = (m) => (NON_MERIDIAN_CODES.has(m.code) ? m.name : `${m.name} Meridian`);
+
 export default function AcupunctureIndex({
     meridians = [],
     points = [],
@@ -75,7 +79,7 @@ export default function AcupunctureIndex({
                             </h1>
                         </div>
                         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                            {totalPublishedPoints} published points across {meridians.length} {meridians.length === 1 ? 'meridian' : 'meridians'}.
+                            {totalPublishedPoints} published points across {meridians.length} {meridians.length === 1 ? 'group' : 'groups'}.
                         </p>
                     </div>
                 </div>
@@ -95,7 +99,7 @@ export default function AcupunctureIndex({
                                 type="search"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Search by code, pinyin, English, Chinese name, or use (e.g. ST36, Zusanli, headache)..."
+                                placeholder="Search by code, pinyin, English, Chinese, function, or indication (e.g. Yintang, GB20, SJ5, headache)..."
                                 aria-label="Search acupuncture points"
                                 className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                             />
@@ -110,7 +114,7 @@ export default function AcupunctureIndex({
                             aria-label="Filter by meridian"
                             className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                         >
-                            <option value="all">All Meridians</option>
+                            <option value="all">All Meridians &amp; Extra Points</option>
                             {meridians.map((m) => (
                                 <option key={m.code} value={m.code}>
                                     {m.code} — {m.name} ({m.published_points_count})
@@ -275,7 +279,7 @@ export default function AcupunctureIndex({
                                                 </span>
                                             </div>
                                             <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">
-                                                {m.name} Meridian
+                                                {formatGroupTitle(m)}
                                             </h3>
                                             {m.channel && (
                                                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -299,10 +303,10 @@ export default function AcupunctureIndex({
 
                                     <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
                                         <span className="font-semibold text-purple-600 dark:text-purple-400">
-                                            {m.published_points_count} available {m.published_points_count === 1 ? 'point' : 'points'}
+                                            {m.published_points_count} {m.published_points_count === 1 ? 'point' : 'points'}
                                         </span>
                                         <span className="text-slate-500 dark:text-slate-400">
-                                            View meridian
+                                            {NON_MERIDIAN_CODES.has(m.code) ? 'View points' : 'View meridian'}
                                         </span>
                                     </div>
                                 </Link>

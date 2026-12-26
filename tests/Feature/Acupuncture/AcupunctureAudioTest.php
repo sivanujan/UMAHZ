@@ -58,31 +58,33 @@ class AcupunctureAudioTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_dry_run_attaches_nothing_real_import_attaches_83_and_second_run_is_idempotent(): void
+    public function test_dry_run_attaches_nothing_real_import_attaches_363_and_second_run_is_idempotent(): void
     {
-        // Import the real points first so all 83 approved points exist with exact text
-        $this->artisan('acupuncture:import', ['--publish-approved' => true])
-            ->assertExitCode(0);
+        // Import the real points first so all 363 points exist with exact text
+        $this->artisan('acupuncture:import', [
+            '--approve-pending' => true,
+            '--publish-approved' => true,
+        ])->assertExitCode(0);
 
         // Dry run writes nothing
         $this->artisan('acupuncture:import-audio', ['--dry-run' => true])
-            ->expectsOutputToContain('83')
+            ->expectsOutputToContain('363')
             ->assertExitCode(0);
 
         $this->assertSame(0, AcupuncturePoint::whereNotNull('audio_path')->count());
 
-        // Real import attaches all 83
+        // Real import attaches all 363
         $this->artisan('acupuncture:import-audio')
             ->assertExitCode(0);
 
-        $this->assertSame(83, AcupuncturePoint::whereNotNull('audio_path')->count());
+        $this->assertSame(363, AcupuncturePoint::whereNotNull('audio_path')->count());
 
-        // Second import changes nothing (83 unchanged)
+        // Second import changes nothing (363 unchanged)
         $this->artisan('acupuncture:import-audio')
-            ->expectsOutputToContain('83')
+            ->expectsOutputToContain('363')
             ->assertExitCode(0);
 
-        $this->assertSame(83, AcupuncturePoint::whereNotNull('audio_path')->count());
+        $this->assertSame(363, AcupuncturePoint::whereNotNull('audio_path')->count());
     }
 
     public function test_missing_mp3_or_unknown_code_stops_import(): void
@@ -127,6 +129,7 @@ class AcupunctureAudioTest extends TestCase
                     'how_to_find' => '',
                     'needle_depth' => '',
                     'needle_angle' => '',
+                    'functions' => [],
                     'uses' => ['Digestion'],
                     'cautions' => '',
                 ],
@@ -182,6 +185,7 @@ class AcupunctureAudioTest extends TestCase
             'how_to_find' => 'Four fingers below ST35',
             'needle_depth' => '0.5-1.2 cun',
             'needle_angle' => 'Perpendicular',
+            'functions' => ['Tonifies Qi'],
             'uses' => ['Digestion'],
             'cautions' => 'Caution text',
             'review_status' => 'approved',
@@ -221,6 +225,7 @@ class AcupunctureAudioTest extends TestCase
                     'how_to_find' => 'Four fingers below ST35',
                     'needle_depth' => '0.5-1.2 cun',
                     'needle_angle' => 'Perpendicular',
+                    'functions' => ['Tonifies Qi'],
                     'uses' => ['Digestion'],
                     'cautions' => 'Caution text',
                 ],
@@ -238,6 +243,7 @@ class AcupunctureAudioTest extends TestCase
                     'how_to_find' => '',
                     'needle_depth' => '',
                     'needle_angle' => '',
+                    'functions' => [],
                     'uses' => ['Abdominal pain'],
                     'cautions' => '',
                 ],
@@ -312,5 +318,125 @@ class AcupunctureAudioTest extends TestCase
         $this->actingAs($this->practitioner)
             ->get("{$baseUrl}/app/acupuncture/points/{$unpublished->slug}")
             ->assertNotFound();
+    }
+
+    public function test_changed_functions_text_removes_voice_from_page(): void
+    {
+        $st = AcupunctureMeridian::create([
+            'code' => 'ST',
+            'slug' => 'stomach',
+            'name' => 'Stomach',
+            'chinese_name' => '足陽明胃經',
+            'sort_order' => 3,
+            'points_count' => 45,
+        ]);
+
+        $st36 = AcupuncturePoint::create([
+            'meridian_id' => $st->id,
+            'code' => 'ST36',
+            'slug' => 'st36-zusanli',
+            'meridian_code' => 'ST',
+            'number' => 36,
+            'pinyin' => 'Zusanli',
+            'chinese' => '足三里',
+            'english' => 'Leg Three Miles',
+            'location' => 'Below ST35',
+            'functions' => ['Tonifies Qi', 'Harmonises the stomach'],
+            'uses' => ['Digestion'],
+            'review_status' => 'approved',
+            'is_published' => true,
+        ]);
+
+        File::put($this->tempDir . '/audio/ST36.mp3', 'fake-mp3');
+
+        $jsonPath = $this->tempDir . '/audio.json';
+        File::put($jsonPath, json_encode([
+            [
+                'code' => 'ST36',
+                'file' => 'ST36.mp3',
+                'seconds' => 38.5,
+                'transcript' => 'ST36 transcript',
+                'source' => [
+                    'pinyin' => 'Zusanli',
+                    'chinese' => '足三里',
+                    'english' => 'Leg Three Miles',
+                    'location' => 'Below ST35',
+                    'how_to_find' => '',
+                    'needle_depth' => '',
+                    'needle_angle' => '',
+                    'functions' => ['Tonifies Qi', 'Harmonises the stomach'],
+                    'uses' => ['Digestion'],
+                    'cautions' => '',
+                ],
+            ],
+        ]));
+
+        $this->artisan('acupuncture:import-audio', [
+            '--json' => $jsonPath,
+            '--audio-dir' => $this->tempDir . '/audio',
+        ])->assertExitCode(0);
+
+        $baseUrl = 'http://acu-voice.' . config('app.central_domain', 'umahz.test');
+
+        $this->actingAs($this->practitioner)
+            ->get("{$baseUrl}/app/acupuncture/points/{$st36->slug}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Acupuncture/Point')
+                ->where('point.audio_transcript', 'ST36 transcript')
+            );
+
+        // Changing functions removes voice from the page immediately
+        $st36->update(['functions' => ['Tonifies Qi', 'Updated function']]);
+
+        $this->actingAs($this->practitioner)
+            ->get("{$baseUrl}/app/acupuncture/points/{$st36->slug}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Acupuncture/Point')
+                ->where('point.audio_url', null)
+                ->where('point.audio_transcript', null)
+            );
+    }
+
+    public function test_audio_poster_and_chart_urls_include_content_hash_version(): void
+    {
+        $realAudio = public_path('acupuncture/umahz-acupuncture/audio/ST36-zusanli.mp3');
+        $realPoster = public_path('acupuncture/umahz-acupuncture/posters-webp/ST36-zusanli.webp');
+        $realChart = public_path('acupuncture/umahz-acupuncture/charts-webp/ST00-stomach-chart.webp');
+
+        $expectedAudioV = substr((string) md5_file($realAudio), 0, 8);
+        $expectedPosterV = substr((string) md5_file($realPoster), 0, 8);
+        $expectedChartV = substr((string) md5_file($realChart), 0, 8);
+
+        $st = AcupunctureMeridian::create([
+            'code' => 'ST',
+            'slug' => 'stomach',
+            'name' => 'Stomach',
+            'chinese_name' => '足陽明胃經',
+            'sort_order' => 3,
+            'points_count' => 45,
+            'chart_path' => 'acupuncture/umahz-acupuncture/charts-webp/ST00-stomach-chart.webp',
+        ]);
+
+        $st36 = AcupuncturePoint::create([
+            'meridian_id' => $st->id,
+            'code' => 'ST36',
+            'slug' => 'st36-zusanli',
+            'meridian_code' => 'ST',
+            'number' => 36,
+            'pinyin' => 'Zusanli',
+            'chinese' => '足三里',
+            'english' => 'Leg Three Miles',
+            'location' => 'Below ST35',
+            'poster_path' => 'acupuncture/umahz-acupuncture/posters-webp/ST36-zusanli.webp',
+            'audio_path' => 'acupuncture/umahz-acupuncture/audio/ST36-zusanli.mp3',
+            'review_status' => 'approved',
+            'is_published' => true,
+        ]);
+
+        $this->assertSame('/acupuncture/umahz-acupuncture/audio/ST36-zusanli.mp3?v=' . $expectedAudioV, $st36->audio_url);
+        $this->assertSame('/acupuncture/umahz-acupuncture/posters-webp/ST36-zusanli.webp?v=' . $expectedPosterV, $st36->poster_url);
+        $this->assertSame('/acupuncture/umahz-acupuncture/charts-webp/ST00-stomach-chart.webp?v=' . $expectedChartV, $st->chart_url);
     }
 }
