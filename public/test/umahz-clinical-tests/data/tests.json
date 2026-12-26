@@ -1007,7 +1007,7 @@
     "assesses": "Disc (TFCC) pathology on the ulnar side of the wrist",
     "steps": [
       "Patient's forearm rests on the table with the palm facing down.",
-      "Hold the forearm still with one hand.",
+      "Keep the forearm still, and support the patient's hand with one hand.",
       "Place your thumb on the back of the ulna, and your index finger underneath on the pisiform.",
       "Push the pisiform up (dorsally) while your thumb holds the ulna down."
     ],
@@ -1026,7 +1026,7 @@
     "region": "Elbow & Wrist",
     "assesses": "Scaphoid subluxation (scapholunate instability)",
     "steps": [
-      "Patient rests the forearm on the table. Stand on the patient's thumb side.",
+      "Patient rests the elbow on the table with the forearm upright. Stand on the patient's thumb side.",
       "Press your thumb firmly on the scaphoid, on the palm side at the base of the thumb, with your fingers behind the wrist.",
       "With your other hand, start with the wrist in ulnar deviation and slight extension.",
       "Keep pressing as you move the wrist into radial deviation and slight flexion, then release your thumb."
@@ -1878,5 +1878,625 @@
     "poster_png": "posters/94-lateral-flexion-alar-ligament-stress-test.png",
     "image": "images/94-lateral-flexion-alar-ligament-stress-test.webp",
     "image_jpg": "images/94-lateral-flexion-alar-ligament-stress-test.jpg"
+  },
+  {
+    "id": 95,
+    "slug": "varus-stress-test-knee",
+    "name": "Varus Stress Test (Knee)",
+    "region": "Knee",
+    "assesses": "Lateral collateral ligament (LCL)",
+    "steps": [
+      "Patient lies supine and relaxed. Feel for the LCL on the outer side of the knee.",
+      "Move the leg out to the side and stand on its inner side, between the leg and the table.",
+      "Push the knee outward with one hand on its inner side.",
+      "With your other hand, pull the ankle inward. Compare with the other knee."
+    ],
+    "positive": "Gapping or pain on the outer side of the knee. Suggests an LCL injury.",
+    "negative": "Firm end feel with no pain or gapping, equal on both sides.",
+    "tip": "Test with the knee straight and again at about 20 to 30 degrees of flexion. Gapping with the knee straight suggests a more serious injury.",
+    "poster": "posters-webp/95-varus-stress-test-knee.webp",
+    "poster_png": "posters/95-varus-stress-test-knee.png",
+    "image": "images/95-varus-stress-test-knee.webp",
+    "image_jpg": "images/95-varus-stress-test-knee.jpg"
+  },
+  {
+    "id": 96,
+    "slug": "apleys-distraction-test",
+    "name": "Apley's Distraction Test",
+    "region": "Knee",
+    "assesses": "Knee ligaments",
+    "steps": [
+      "Patient lies prone with the knee bent to 90 degrees.",
+      "Rest your own knee gently on the back of the patient's thigh to keep it still.",
+      "Hold the lower leg just above the ankle with both hands and pull it straight up.",
+      "Keep pulling and turn the leg inward, then outward."
+    ],
+    "positive": "Pain or too much rotation. Suggests a knee ligament injury.",
+    "negative": "No pain, with equal rotation on both sides.",
+    "tip": "Do this together with Apley's Compression. Pain on pulling points to a ligament; pain on pushing points to a meniscus.",
+    "poster": "posters-webp/96-apleys-distraction-test.webp",
+    "poster_png": "posters/96-apleys-distraction-test.png",
+    "image": "images/96-apleys-distraction-test.webp",
+    "image_jpg": "images/96-apleys-distraction-test.jpg"
+  },
+  {
+    "id": 97,
+    "slug": "apleys-compression-test",
+    "name": "Apley's Compression Test",
+    "region": "Knee",
+    "assesses": "Meniscus tear",
+    "steps": [
+      "Patient lies prone with the knee bent to 90 degrees.",
+      "Grip the top of the foot over the heel and sole with one hand, and hold the lower leg with the other.",
+      "Push straight down along the shin, towards the table.",
+      "Keep pushing and turn the leg inward, then outward."
+    ],
+    "positive": "Clicking or pain in the knee. Suggests a meniscus injury.",
+    "negative": "Smooth rotation with no pain or clicking.",
+    "tip": "Pain on the inner joint line suggests the medial meniscus; pain on the outer side suggests the lateral meniscus.",
+    "poster": "posters-webp/97-apleys-compression-test.webp",
+    "poster_png": "posters/97-apleys-compression-test.png",
+    "image": "images/97-apleys-compression-test.webp",
+    "image_jpg": "images/97-apleys-compression-test.jpg"
+  },
+  {
+    "id": 98,
+    "slug": "brush-stroke-wipe-test",
+    "name": "Brush (Stroke / Wipe) Test",
+    "region": "Knee",
+    "assesses": "Minimal swelling (effusion) in the knee",
+    "steps": [
+      "Patient lies supine with the knee straight and relaxed.",
+      "Start just below the inner joint line and stroke upward towards the thigh, 2 to 3 times.",
+      "Then stroke down the outer side of the thigh, past the kneecap.",
+      "Watch the inner side of the knee, just below the kneecap."
+    ],
+    "positive": "A small wave or bulge of fluid appears on the inner side of the knee. Suggests minimal effusion.",
+    "negative": "No bulge appears after the downward stroke.",
+    "tip": "Best for small amounts of fluid. For larger swelling, use the Ballotable Patella Test.",
+    "poster": "posters-webp/98-brush-stroke-wipe-test.webp",
+    "poster_png": "posters/98-brush-stroke-wipe-test.png",
+    "image": "images/98-brush-stroke-wipe-test.webp",
+    "image_jpg": "images/98-brush-stroke-wipe-test.jpg"
+  },
+  {
+    "id": 99,
+    "slug": "patellar-apprehension-test",
+    "name": "Patellar Apprehension Test",
+    "region": "Knee",
+    "assesses": "Patellar dislocation or instability",
+    "steps": [
+      "Patient lies supine with the knee straight and the thigh relaxed.",
+      "Test the unaffected side first, so the patient knows what to expect.",
+      "Place your thumbs on the inner edge of the kneecap.",
+      "Slowly push the kneecap outward and watch the patient's face."
+    ],
+    "positive": "The patient looks worried or tightens the quadriceps to stop the movement. Suggests a history of patellar dislocation.",
+    "negative": "The kneecap moves with no pain or worry.",
+    "tip": "Move slowly and stop as soon as the patient reacts, because the kneecap can dislocate.",
+    "poster": "posters-webp/99-patellar-apprehension-test.webp",
+    "poster_png": "posters/99-patellar-apprehension-test.png",
+    "image": "images/99-patellar-apprehension-test.webp",
+    "image_jpg": "images/99-patellar-apprehension-test.jpg"
+  },
+  {
+    "id": 100,
+    "slug": "waldron-test",
+    "name": "Waldron Test",
+    "region": "Knee",
+    "assesses": "Patellofemoral syndrome",
+    "steps": [
+      "Patient stands. Place your palm lightly over the kneecap.",
+      "Ask the patient to do several slow squats.",
+      "Feel for grinding and watch how the kneecap moves.",
+      "Note where in the squat the symptoms start. Compare both knees."
+    ],
+    "positive": "Grinding (crepitus) together with pain. Suggests patellofemoral syndrome.",
+    "negative": "Smooth movement with no pain.",
+    "tip": "Grinding without pain is common and is not a positive test by itself.",
+    "poster": "posters-webp/100-waldron-test.webp",
+    "poster_png": "posters/100-waldron-test.png",
+    "image": "images/100-waldron-test.webp",
+    "image_jpg": "images/100-waldron-test.jpg"
+  },
+  {
+    "id": 101,
+    "slug": "eccentric-step-test",
+    "name": "Eccentric Step Test",
+    "region": "Knee",
+    "assesses": "Patellofemoral syndrome",
+    "steps": [
+      "Patient stands barefoot on a low step or stool with hands on the hips.",
+      "Ask the patient to step down slowly and with control.",
+      "The leg that stays on the step carries the weight.",
+      "Repeat with the other leg and compare."
+    ],
+    "positive": "Pain in the knee of the leg that stays on the step. Suggests patellofemoral syndrome.",
+    "negative": "A slow, controlled step down with no pain.",
+    "tip": "Also watch for the knee falling inward or the hip dropping, which can show poor hip and thigh control.",
+    "poster": "posters-webp/101-eccentric-step-test.webp",
+    "poster_png": "posters/101-eccentric-step-test.png",
+    "image": "images/101-eccentric-step-test.webp",
+    "image_jpg": "images/101-eccentric-step-test.jpg"
+  },
+  {
+    "id": 102,
+    "slug": "clarkes-sign",
+    "name": "Clarke's Sign (Patellar Grind)",
+    "region": "Knee",
+    "assesses": "Patellofemoral syndrome",
+    "steps": [
+      "Patient lies supine with the knee straight and relaxed.",
+      "Place the web of your hand just above the top edge of the kneecap and press down gently.",
+      "Ask the patient to slowly tighten the quadriceps.",
+      "Compare with the other knee."
+    ],
+    "positive": "Pain behind the kneecap, or the patient cannot hold the contraction. Suggests patellofemoral syndrome.",
+    "negative": "The patient can hold the contraction with no pain.",
+    "tip": "Use light pressure only. Strong pressure can hurt a healthy knee and give a false positive.",
+    "poster": "posters-webp/102-clarkes-sign.webp",
+    "poster_png": "posters/102-clarkes-sign.png",
+    "image": "images/102-clarkes-sign.webp",
+    "image_jpg": "images/102-clarkes-sign.jpg"
+  },
+  {
+    "id": 103,
+    "slug": "active-patellar-grind-test",
+    "name": "Active Patellar Grind Test",
+    "region": "Knee",
+    "assesses": "Patellofemoral syndrome",
+    "steps": [
+      "Patient sits on the edge of the table with the knees bent to 90 degrees.",
+      "Place your palm over the kneecap and press gently.",
+      "Ask the patient to slowly straighten the knee.",
+      "Feel for grinding and note at which angle it happens."
+    ],
+    "positive": "Grinding (crepitus) under your hand, often with pain. Suggests patellofemoral syndrome.",
+    "negative": "Smooth movement with no grinding or pain.",
+    "tip": "The angle where the grinding starts helps to show which part of the joint surface is irritated.",
+    "poster": "posters-webp/103-active-patellar-grind-test.webp",
+    "poster_png": "posters/103-active-patellar-grind-test.png",
+    "image": "images/103-active-patellar-grind-test.webp",
+    "image_jpg": "images/103-active-patellar-grind-test.jpg"
+  },
+  {
+    "id": 104,
+    "slug": "lateral-pull-test",
+    "name": "Lateral Pull Test",
+    "region": "Knee",
+    "assesses": "Patellar tracking (patellofemoral syndrome)",
+    "steps": [
+      "Patient lies supine with the knee straight.",
+      "Ask the patient to tighten the quadriceps.",
+      "Watch how the kneecap moves, without touching the knee.",
+      "Repeat a few times and compare both knees."
+    ],
+    "positive": "The kneecap moves too far outward. Suggests poor tracking linked to patellofemoral syndrome.",
+    "negative": "The kneecap moves mostly straight up, or up and slightly outward.",
+    "tip": "Look from the foot end of the table with good light. Small movements are easy to miss.",
+    "poster": "posters-webp/104-lateral-pull-test.webp",
+    "poster_png": "posters/104-lateral-pull-test.png",
+    "image": "images/104-lateral-pull-test.webp",
+    "image_jpg": "images/104-lateral-pull-test.jpg"
+  },
+  {
+    "id": 105,
+    "slug": "ballotable-patella-test",
+    "name": "Ballotable Patella (Patellar Tap)",
+    "region": "Knee",
+    "assesses": "Swelling (effusion) in the knee",
+    "steps": [
+      "Patient lies supine with the knee straight, or bent to the point of discomfort.",
+      "Rest one hand on the thigh, just above the kneecap.",
+      "Tap or press the kneecap down with the fingertips of your other hand.",
+      "Feel whether the kneecap sinks and floats back up."
+    ],
+    "positive": "The kneecap feels like it is floating on fluid. Suggests effusion.",
+    "negative": "The kneecap feels firm and does not float.",
+    "tip": "Fast swelling after an injury can mean bleeding in the joint. Refer for further assessment.",
+    "poster": "posters-webp/105-ballotable-patella-test.webp",
+    "poster_png": "posters/105-ballotable-patella-test.png",
+    "image": "images/105-ballotable-patella-test.webp",
+    "image_jpg": "images/105-ballotable-patella-test.jpg"
+  },
+  {
+    "id": 106,
+    "slug": "vastus-medialis-coordination-test",
+    "name": "Vastus Medialis Coordination Test",
+    "region": "Knee",
+    "assesses": "Vastus medialis muscle control",
+    "steps": [
+      "Patient lies supine.",
+      "Place your fist under the patient's knee.",
+      "Ask the patient to slowly straighten the knee without pushing down on or lifting off your fist.",
+      "Watch for smooth, full extension. Compare both sides."
+    ],
+    "positive": "The patient cannot fully straighten the knee, or uses the hip muscles to help. Suggests poor vastus medialis coordination.",
+    "negative": "Smooth, full extension with steady contact on your fist.",
+    "tip": "Feel the inner thigh just above the knee to check that the muscle is working.",
+    "poster": "posters-webp/106-vastus-medialis-coordination-test.webp",
+    "poster_png": "posters/106-vastus-medialis-coordination-test.png",
+    "image": "images/106-vastus-medialis-coordination-test.webp",
+    "image_jpg": "images/106-vastus-medialis-coordination-test.jpg"
+  },
+  {
+    "id": 107,
+    "slug": "scapular-load-test",
+    "name": "Scapular Load Test",
+    "region": "Shoulder",
+    "assesses": "Scapular stabilising muscles",
+    "steps": [
+      "Patient stands with the hand on the hip, so the arm is about 45 degrees away from the body.",
+      "Feel the lower tip and inner border of the scapula with one hand.",
+      "With your other hand, push on the arm in different directions while the patient holds still.",
+      "Watch how much the scapula moves. Compare both sides."
+    ],
+    "positive": "The scapula moves more than 1.5 cm. Suggests weak scapular stabilisers.",
+    "negative": "The scapula stays still, or moves less than 1.5 cm.",
+    "tip": "Build the resistance up slowly, so you test control and not reaction speed.",
+    "poster": "posters-webp/107-scapular-load-test.webp",
+    "poster_png": "posters/107-scapular-load-test.png",
+    "image": "images/107-scapular-load-test.webp",
+    "image_jpg": "images/107-scapular-load-test.jpg"
+  },
+  {
+    "id": 108,
+    "slug": "punch-out-test",
+    "name": "Punch Out Test",
+    "region": "Shoulder",
+    "assesses": "Serratus anterior weakness",
+    "steps": [
+      "Patient stands with the arm straight out in front at 90 degrees.",
+      "Stand where you can see the scapula.",
+      "Push the fist or hand straight back, towards the shoulder, while the patient resists.",
+      "Watch the inner border of the scapula. Compare both sides."
+    ],
+    "positive": "The inner border of the scapula wings out. The patient may also struggle to lift the arm above 90 degrees. Suggests serratus anterior weakness.",
+    "negative": "The scapula stays flat against the ribs.",
+    "tip": "Clear winging can come from a long thoracic nerve injury. Consider a referral if it is new or one-sided.",
+    "poster": "posters-webp/108-punch-out-test.webp",
+    "poster_png": "posters/108-punch-out-test.png",
+    "image": "images/108-punch-out-test.webp",
+    "image_jpg": "images/108-punch-out-test.jpg"
+  },
+  {
+    "id": 109,
+    "slug": "ac-crossover-test",
+    "name": "AC Crossover Test",
+    "region": "Shoulder",
+    "assesses": "Acromioclavicular (AC) joint",
+    "steps": [
+      "Patient stands or sits.",
+      "Ask the patient to reach across and place the hand on the opposite shoulder.",
+      "You can also move the arm across the chest yourself, with the arm at 90 degrees.",
+      "Ask the patient to point to the pain."
+    ],
+    "positive": "Pain right over the AC joint, on top of the shoulder. Suggests an AC joint problem.",
+    "negative": "No pain, or only a mild stretch at the back of the shoulder.",
+    "tip": "Only pain on top of the shoulder counts. Pain at the back usually means tight posterior structures.",
+    "poster": "posters-webp/109-ac-crossover-test.webp",
+    "poster_png": "posters/109-ac-crossover-test.png",
+    "image": "images/109-ac-crossover-test.webp",
+    "image_jpg": "images/109-ac-crossover-test.jpg"
+  },
+  {
+    "id": 110,
+    "slug": "ac-shear-test",
+    "name": "AC Shear Test",
+    "region": "Shoulder",
+    "assesses": "AC joint pathology (separation)",
+    "steps": [
+      "Patient sits with the arm relaxed.",
+      "Cup both hands around the shoulder, one heel on the clavicle and the other on the spine of the scapula.",
+      "Slowly squeeze the heels of your hands together.",
+      "Feel for movement at the AC joint. Compare both sides."
+    ],
+    "positive": "Pain or abnormal movement at the AC joint. Suggests AC joint pathology.",
+    "negative": "No pain and very little movement.",
+    "tip": "Squeeze slowly after a recent injury. A visible step on top of the shoulder needs imaging.",
+    "poster": "posters-webp/110-ac-shear-test.webp",
+    "poster_png": "posters/110-ac-shear-test.png",
+    "image": "images/110-ac-shear-test.webp",
+    "image_jpg": "images/110-ac-shear-test.jpg"
+  },
+  {
+    "id": 111,
+    "slug": "jerk-test",
+    "name": "Jerk Test",
+    "region": "Shoulder",
+    "assesses": "Recurrent posterior instability",
+    "steps": [
+      "Patient sits with the arm turned inward and lifted forward to 90 degrees.",
+      "Hold the elbow and push along the arm towards the shoulder. Steady the scapula with your other hand.",
+      "Keep pushing and move the arm across the body.",
+      "Slowly bring the arm back to the start."
+    ],
+    "positive": "A sudden jerk or clunk as the arm moves across. A second jerk may be felt on the way back. Suggests recurrent posterior instability.",
+    "negative": "Smooth movement with no jerk or clunk.",
+    "tip": "Pain together with the jerk can also suggest a tear of the posterior labrum.",
+    "poster": "posters-webp/111-jerk-test.webp",
+    "poster_png": "posters/111-jerk-test.png",
+    "image": "images/111-jerk-test.webp",
+    "image_jpg": "images/111-jerk-test.jpg"
+  },
+  {
+    "id": 112,
+    "slug": "posterior-apprehension-test",
+    "name": "Posterior Apprehension Test",
+    "region": "Shoulder",
+    "assesses": "Posterior shoulder instability",
+    "steps": [
+      "Patient lies supine or sits, with the arm lifted to 90 degrees in the scapular plane and the elbow bent.",
+      "Place your palm on the elbow and push back along the arm.",
+      "Keep the pressure on, move the arm across the body and turn it inward.",
+      "Watch the patient's face for worry."
+    ],
+    "positive": "The patient looks worried, feels pain or resists the movement. Suggests posterior instability.",
+    "negative": "The movement is comfortable, with no worry.",
+    "tip": "Move slowly and stop at the first sign of worry.",
+    "poster": "posters-webp/112-posterior-apprehension-test.webp",
+    "poster_png": "posters/112-posterior-apprehension-test.png",
+    "image": "images/112-posterior-apprehension-test.webp",
+    "image_jpg": "images/112-posterior-apprehension-test.jpg"
+  },
+  {
+    "id": 113,
+    "slug": "push-pull-test",
+    "name": "Push-Pull Test",
+    "region": "Shoulder",
+    "assesses": "Posterior shoulder instability",
+    "steps": [
+      "Patient lies supine with the arm out to 90 degrees and about 30 degrees forward, elbow bent.",
+      "Hold the wrist with one hand.",
+      "Place your other hand on the front of the upper arm, close to the shoulder.",
+      "Pull up on the wrist and push the upper arm down at the same time."
+    ],
+    "positive": "Worry, pain, or the humeral head moves back more than 50%. Suggests posterior instability.",
+    "negative": "Up to 50% backward movement with no pain.",
+    "tip": "The patient must be fully relaxed. Tight muscles can hide the instability.",
+    "poster": "posters-webp/113-push-pull-test.webp",
+    "poster_png": "posters/113-push-pull-test.png",
+    "image": "images/113-push-pull-test.webp",
+    "image_jpg": "images/113-push-pull-test.jpg"
+  },
+  {
+    "id": 114,
+    "slug": "sulcus-sign",
+    "name": "Sulcus Sign",
+    "region": "Shoulder",
+    "assesses": "Inferior instability (loose capsule)",
+    "steps": [
+      "Patient stands or sits with the arm relaxed at the side.",
+      "Hold the forearm just below the elbow.",
+      "Pull the arm straight down.",
+      "Look for a gap just below the acromion. Repeat with the arm 20 to 50 degrees away from the body."
+    ],
+    "positive": "A gap appears under the acromion. +1: less than 1 cm. +2: 1 to 2 cm. +3: more than 2 cm. Suggests inferior instability.",
+    "negative": "No gap, or the same small gap on both sides.",
+    "tip": "A gap on both sides can be normal in people with loose joints. Pain or a clear difference matters more.",
+    "poster": "posters-webp/114-sulcus-sign.webp",
+    "poster_png": "posters/114-sulcus-sign.png",
+    "image": "images/114-sulcus-sign.webp",
+    "image_jpg": "images/114-sulcus-sign.jpg"
+  },
+  {
+    "id": 115,
+    "slug": "crank-apprehension-test",
+    "name": "Crank (Anterior Apprehension) Test",
+    "region": "Shoulder",
+    "assesses": "Anterior shoulder instability",
+    "steps": [
+      "Patient sits or lies supine, with the arm out to 90 degrees and the elbow bent.",
+      "Support the elbow and hold the wrist.",
+      "Slowly turn the arm outward (external rotation), with the arm slightly behind the body.",
+      "Watch the patient's face and stop if they look worried."
+    ],
+    "positive": "The patient looks worried or feels pain at the front of the shoulder. Suggests anterior instability or a past dislocation.",
+    "negative": "Full outward rotation with no worry.",
+    "tip": "SAFETY: this position can dislocate the shoulder. Go slowly, and do not test soon after a dislocation.",
+    "poster": "posters-webp/115-crank-apprehension-test.webp",
+    "poster_png": "posters/115-crank-apprehension-test.png",
+    "image": "images/115-crank-apprehension-test.webp",
+    "image_jpg": "images/115-crank-apprehension-test.jpg"
+  },
+  {
+    "id": 116,
+    "slug": "clunk-test",
+    "name": "Clunk Test",
+    "region": "Shoulder",
+    "assesses": "Labral tear and anterior instability",
+    "steps": [
+      "Patient lies supine.",
+      "Place one hand under the back of the shoulder, below the humeral head.",
+      "Hold the upper arm above the elbow and lift the arm out to the side and overhead.",
+      "Push the humeral head forward and turn the arm outward."
+    ],
+    "positive": "A clunk or grinding in the shoulder. Suggests a labral tear or anterior instability.",
+    "negative": "Smooth movement with no clunk or grinding.",
+    "tip": "Tell the patient what you will do first. If they look worried, stop, because this suggests anterior instability.",
+    "poster": "posters-webp/116-clunk-test.webp",
+    "poster_png": "posters/116-clunk-test.png",
+    "image": "images/116-clunk-test.webp",
+    "image_jpg": "images/116-clunk-test.jpg"
+  },
+  {
+    "id": 117,
+    "slug": "load-and-shift-test",
+    "name": "Load and Shift Test",
+    "region": "Shoulder",
+    "assesses": "Shoulder (glenohumeral) instability",
+    "steps": [
+      "Patient sits with the forearm resting on the thigh.",
+      "Hold the clavicle and scapula still with one hand.",
+      "Hold the top of the humerus with your other hand and press it gently into the socket.",
+      "Glide it forward, then backward. Compare both sides."
+    ],
+    "positive": "Forward glide: grade 1 is 25 to 50%, grade 2 is over 50%, grade 3 is over 50% and stays out. Backward glide: over 50%. Suggests instability.",
+    "negative": "Up to 25% forward and up to 50% backward.",
+    "tip": "Centre the humeral head first. If you skip this step, the amount of movement will be misleading.",
+    "poster": "posters-webp/117-load-and-shift-test.webp",
+    "poster_png": "posters/117-load-and-shift-test.png",
+    "image": "images/117-load-and-shift-test.webp",
+    "image_jpg": "images/117-load-and-shift-test.jpg"
+  },
+  {
+    "id": 118,
+    "slug": "neer-impingement-test",
+    "name": "Neer Impingement Test",
+    "region": "Shoulder",
+    "assesses": "Supraspinatus overuse (impingement)",
+    "steps": [
+      "Patient sits or stands.",
+      "Hold the scapula still with one hand on top of the shoulder.",
+      "Turn the arm inward, so the thumb points down.",
+      "Lift the arm fully up in the scapular plane."
+    ],
+    "positive": "Pain at the front or outer side of the shoulder. Suggests supraspinatus, or sometimes biceps, irritation.",
+    "negative": "Full lift with no pain.",
+    "tip": "Rule out the AC joint. If the pain is on top of the shoulder, or also comes with the arm turned outward, check the AC joint.",
+    "poster": "posters-webp/118-neer-impingement-test.webp",
+    "poster_png": "posters/118-neer-impingement-test.png",
+    "image": "images/118-neer-impingement-test.webp",
+    "image_jpg": "images/118-neer-impingement-test.jpg"
+  },
+  {
+    "id": 119,
+    "slug": "speeds-test",
+    "name": "Speed's Test",
+    "region": "Shoulder",
+    "assesses": "Long head of biceps",
+    "steps": [
+      "Patient stands or sits with the elbow straight and the palm facing up.",
+      "Push down on the forearm while the patient lifts the arm forward.",
+      "Feel the bicipital groove at the front of the shoulder.",
+      "Repeat with the palm facing down."
+    ],
+    "positive": "Pain in the bicipital groove, usually worse with the palm up. Suggests a biceps tendon problem.",
+    "negative": "Strong, with no pain.",
+    "tip": "Great weakness with the palm up can mean a severe biceps strain or tear. Consider a referral.",
+    "poster": "posters-webp/119-speeds-test.webp",
+    "poster_png": "posters/119-speeds-test.png",
+    "image": "images/119-speeds-test.webp",
+    "image_jpg": "images/119-speeds-test.jpg"
+  },
+  {
+    "id": 120,
+    "slug": "yergasons-test",
+    "name": "Yergason's Test",
+    "region": "Shoulder",
+    "assesses": "Transverse humeral ligament and biceps tendon",
+    "steps": [
+      "Patient has the elbow bent to 90 degrees and close to the body, palm facing down.",
+      "Hold the elbow against the body with one hand. You can also use this hand to feel the biceps tendon at the front of the shoulder.",
+      "With your other hand, hold the patient's hand as in a handshake.",
+      "Ask the patient to turn the palm up and the arm outward while you resist."
+    ],
+    "positive": "The tendon pops out of its groove. Suggests a transverse humeral ligament tear.",
+    "negative": "The tendon stays in place, with no pain.",
+    "tip": "Pain in the groove without a pop suggests biceps tendon irritation instead.",
+    "poster": "posters-webp/120-yergasons-test.webp",
+    "poster_png": "posters/120-yergasons-test.png",
+    "image": "images/120-yergasons-test.webp",
+    "image_jpg": "images/120-yergasons-test.jpg"
+  },
+  {
+    "id": 121,
+    "slug": "lift-off-test",
+    "name": "Lift-Off Test",
+    "region": "Shoulder",
+    "assesses": "Subscapularis",
+    "steps": [
+      "Patient stands and places the back of the hand on the middle of the lower back.",
+      "Ask the patient to lift the hand away from the back.",
+      "If they can do it, push the hand gently towards the back while they resist.",
+      "Watch the scapula as well. Compare both sides."
+    ],
+    "positive": "The patient cannot lift the hand away, or it is weak. Suggests a subscapularis problem.",
+    "negative": "The hand lifts easily and holds against pressure.",
+    "tip": "Abnormal movement of the scapula during the test may show scapular instability.",
+    "poster": "posters-webp/121-lift-off-test.webp",
+    "poster_png": "posters/121-lift-off-test.png",
+    "image": "images/121-lift-off-test.webp",
+    "image_jpg": "images/121-lift-off-test.jpg"
+  },
+  {
+    "id": 122,
+    "slug": "obriens-active-compression-test",
+    "name": "O'Brien's Active Compression Test",
+    "region": "Shoulder",
+    "assesses": "Labral tear (SLAP)",
+    "steps": [
+      "Patient stands with the arm forward to 90 degrees, elbow straight, and 10 to 15 degrees across the body.",
+      "Part 1: thumb points down. Push the arm down while the patient resists.",
+      "Part 2: palm faces up. Repeat the same push.",
+      "Ask where the pain is and compare the two parts."
+    ],
+    "positive": "Pain or a click inside the shoulder in part 1 that is less or gone in part 2. Suggests a SLAP tear.",
+    "negative": "No pain or click in either part.",
+    "tip": "Pain on top of the shoulder suggests the AC joint instead.",
+    "poster": "posters-webp/122-obriens-active-compression-test.webp",
+    "poster_png": "posters/122-obriens-active-compression-test.png",
+    "image": "images/122-obriens-active-compression-test.webp",
+    "image_jpg": "images/122-obriens-active-compression-test.jpg"
+  },
+  {
+    "id": 123,
+    "slug": "infraspinatus-test",
+    "name": "Infraspinatus Test",
+    "region": "Shoulder",
+    "assesses": "Infraspinatus strain",
+    "steps": [
+      "Patient stands with the arm at the side and the elbow bent to 90 degrees.",
+      "Turn the arm inward to about 45 degrees.",
+      "Place your hand on the outer side of the forearm, near the wrist.",
+      "Ask the patient to push outward while you resist."
+    ],
+    "positive": "Pain or the patient cannot resist. Suggests an infraspinatus strain.",
+    "negative": "Strong, with no pain.",
+    "tip": "Keep the elbow close to the body, so the patient does not lift the arm to help.",
+    "poster": "posters-webp/123-infraspinatus-test.webp",
+    "poster_png": "posters/123-infraspinatus-test.png",
+    "image": "images/123-infraspinatus-test.webp",
+    "image_jpg": "images/123-infraspinatus-test.jpg"
+  },
+  {
+    "id": 124,
+    "slug": "lateral-rotation-lag-test",
+    "name": "Lateral Rotation Lag Test",
+    "region": "Shoulder",
+    "assesses": "Infraspinatus and teres minor",
+    "steps": [
+      "Patient sits or stands with the elbow bent to 90 degrees.",
+      "Lift the arm to 90 degrees in the scapular plane, supporting the elbow.",
+      "Turn the arm fully outward.",
+      "Ask the patient to hold the position, then let go of the wrist."
+    ],
+    "positive": "The patient cannot hold the position and the hand drops forward. Suggests a tear or weakness of infraspinatus or teres minor.",
+    "negative": "The patient holds the position.",
+    "tip": "Turn the arm back a few degrees from the end of the range before you let go, so normal recoil is not mistaken for a lag.",
+    "poster": "posters-webp/124-lateral-rotation-lag-test.webp",
+    "poster_png": "posters/124-lateral-rotation-lag-test.png",
+    "image": "images/124-lateral-rotation-lag-test.webp",
+    "image_jpg": "images/124-lateral-rotation-lag-test.jpg"
+  },
+  {
+    "id": 125,
+    "slug": "apleys-scratch-test",
+    "name": "Apley's Scratch Test",
+    "region": "Shoulder",
+    "assesses": "Shoulder range of motion",
+    "steps": [
+      "Patient reaches one hand over the shoulder and down the back.",
+      "Patient reaches the other hand behind the lower back and up.",
+      "Note which spinal level each hand can reach.",
+      "Change arms and compare both sides."
+    ],
+    "positive": "The upper hand cannot reach C7, or the lower hand cannot reach T7. Suggests reduced shoulder movement.",
+    "negative": "The upper hand reaches C7 or below, and the lower hand reaches T7 or above.",
+    "tip": "A small difference is common, and the dominant side is often stiffer behind the back.",
+    "poster": "posters-webp/125-apleys-scratch-test.webp",
+    "poster_png": "posters/125-apleys-scratch-test.png",
+    "image": "images/125-apleys-scratch-test.webp",
+    "image_jpg": "images/125-apleys-scratch-test.jpg"
   }
 ]

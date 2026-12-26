@@ -155,7 +155,6 @@ class ImportClinicalTests extends Command
                         'reviewed_at' => now(),
                         'sort_order' => (int) ($item['id'] ?? 0),
                     ]));
-                    $existingTests->push($createdTest);
                 }
                 $created++;
                 $rows[] = [

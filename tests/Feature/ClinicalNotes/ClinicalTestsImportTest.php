@@ -164,4 +164,20 @@ class ClinicalTestsImportTest extends TestCase
         $this->assertSame(2, AssessmentTest::platform()->count());
         $this->assertSame($existing->id, AssessmentTest::where('slug', 'lachman-test')->value('id'));
     }
+
+    public function test_importing_real_125_test_file_twice_creates_no_duplicates(): void
+    {
+        $this->artisan('clinical-tests:import')
+            ->assertExitCode(0);
+
+        $this->assertSame(125, AssessmentTest::platform()->count());
+        $firstIds = AssessmentTest::platform()->orderBy('slug')->pluck('id', 'slug')->all();
+
+        $this->artisan('clinical-tests:import')
+            ->assertExitCode(0);
+
+        $this->assertSame(125, AssessmentTest::platform()->count());
+        $secondIds = AssessmentTest::platform()->orderBy('slug')->pluck('id', 'slug')->all();
+        $this->assertSame($firstIds, $secondIds);
+    }
 }

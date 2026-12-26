@@ -128,7 +128,18 @@ class AssessmentTest extends Model
         }
 
         if (Str::startsWith($path, 'test/')) {
-            return '/' . ltrim($path, '/');
+            $clean = ltrim($path, '/');
+            $url = '/' . $clean;
+            $fullPath = public_path($clean);
+
+            if (is_file($fullPath)) {
+                $hash = substr((string) md5_file($fullPath), 0, 8);
+                if ($hash !== '') {
+                    $url .= '?v=' . $hash;
+                }
+            }
+
+            return $url;
         }
 
         return Storage::disk(config('test_library.media_disk', 'public'))->url($path);

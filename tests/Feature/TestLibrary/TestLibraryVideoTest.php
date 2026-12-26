@@ -513,4 +513,58 @@ class TestLibraryVideoTest extends TestCase
             @rmdir(dirname($archivedVideo));
         }
     }
+
+    public function test_test_media_url_includes_version_hash_for_existing_file_and_handles_missing_file(): void
+    {
+        [$tenant, $practitioner] = $this->createClinicPractitioner();
+
+        $existingTest = AssessmentTest::create([
+            'tenant_id' => null,
+            'body_region' => 'knee',
+            'name' => 'Lachman Test',
+            'slug' => 'lachman-test',
+            'aliases' => [],
+            'purpose' => 'Assess ACL integrity.',
+            'procedure' => '1. Flex knee 20-30 degrees.',
+            'positive_finding' => 'Soft end feel.',
+            'image_path' => 'test/umahz-clinical-tests/images/02-lachman-test.webp',
+            'poster_path' => 'test/umahz-clinical-tests/posters-webp/02-lachman-test.webp',
+            'poster_png_path' => 'test/umahz-clinical-tests/posters/02-lachman-test.png',
+            'disciplines' => ['physio'],
+            'status' => AssessmentTest::STATUS_REVIEWED,
+        ]);
+
+        $expectedImgHash = substr((string) md5_file(public_path('test/umahz-clinical-tests/images/02-lachman-test.webp')), 0, 8);
+        $expectedPosterHash = substr((string) md5_file(public_path('test/umahz-clinical-tests/posters-webp/02-lachman-test.webp')), 0, 8);
+        $expectedPngHash = substr((string) md5_file(public_path('test/umahz-clinical-tests/posters/02-lachman-test.png')), 0, 8);
+
+        $this->assertSame('/test/umahz-clinical-tests/images/02-lachman-test.webp?v=' . $expectedImgHash, $existingTest->image_url);
+        $this->assertSame('/test/umahz-clinical-tests/posters-webp/02-lachman-test.webp?v=' . $expectedPosterHash, $existingTest->poster_url);
+        $this->assertSame('/test/umahz-clinical-tests/posters/02-lachman-test.png?v=' . $expectedPngHash, $existingTest->poster_png_url);
+        $this->assertSame('test/umahz-clinical-tests/images/02-lachman-test.webp', $existingTest->getRawOriginal('image_path'));
+
+        $missingTest = AssessmentTest::create([
+            'tenant_id' => null,
+            'body_region' => 'knee',
+            'name' => 'Missing Media Test',
+            'slug' => 'missing-media-test',
+            'aliases' => [],
+            'purpose' => 'Test missing file.',
+            'procedure' => '1. Step one.',
+            'positive_finding' => 'Positive.',
+            'image_path' => 'test/umahz-clinical-tests/images/non-existent-test-file.webp',
+            'poster_path' => 'test/umahz-clinical-tests/posters-webp/non-existent-test-file.webp',
+            'poster_png_path' => 'test/umahz-clinical-tests/posters/non-existent-test-file.png',
+            'disciplines' => ['physio'],
+            'status' => AssessmentTest::STATUS_REVIEWED,
+        ]);
+
+        $this->assertSame('/test/umahz-clinical-tests/images/non-existent-test-file.webp', $missingTest->image_url);
+        $this->assertSame('/test/umahz-clinical-tests/posters-webp/non-existent-test-file.webp', $missingTest->poster_url);
+        $this->assertSame('/test/umahz-clinical-tests/posters/non-existent-test-file.png', $missingTest->poster_png_url);
+
+        $this->actingAs($practitioner)
+            ->get("http://{$tenant->subdomain}.umahz.test/app/tests")
+            ->assertOk();
+    }
 }
