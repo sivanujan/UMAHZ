@@ -13,6 +13,7 @@ class ImportAcupuncturePoints extends Command
 {
     protected $signature = 'acupuncture:import
         {--dry-run : Preview import without writing to the database}
+        {--approve-pending : Set pending points in points.json to approved (never touches needs_correction)}
         {--publish-approved : Publish points with review_status = approved}
         {--json= : Optional path to points.json}
         {--assets-dir= : Optional base directory for chart and poster files}';
@@ -85,6 +86,7 @@ class ImportAcupuncturePoints extends Command
 
         $existingMeridians = AcupunctureMeridian::all()->keyBy('code');
         $existingPoints = AcupuncturePoint::all()->keyBy('code');
+        $pointCodesInJson = [];
 
         foreach ($points as $idx => $p) {
             $code = trim((string) ($p['code'] ?? ''));
@@ -124,10 +126,26 @@ class ImportAcupuncturePoints extends Command
                 return self::FAILURE;
             }
 
+            $pointCodesInJson[$code] = true;
             $statusCounts[$reviewStatus]++;
         }
 
+        $missingMeridians = $existingMeridians->keys()->reject(fn (string $code) => isset($meridianCodesInJson[$code]))->values();
+        $missingPoints = $existingPoints->keys()->reject(fn (string $code) => isset($pointCodesInJson[$code]))->values();
+
+        if ($missingMeridians->isNotEmpty() || $missingPoints->isNotEmpty()) {
+            if ($missingMeridians->isNotEmpty()) {
+                $this->error('Database has meridians not in points.json: ' . $missingMeridians->implode(', '));
+            }
+            if ($missingPoints->isNotEmpty()) {
+                $this->error('Database has points not in points.json: ' . $missingPoints->implode(', '));
+            }
+
+            return self::FAILURE;
+        }
+
         $dryRun = (bool) $this->option('dry-run');
+        $approvePending = (bool) $this->option('approve-pending');
         $publishApproved = (bool) $this->option('publish-approved');
 
         $meridianNew = 0;
@@ -152,8 +170,10 @@ class ImportAcupuncturePoints extends Command
             }
         }
 
+        $unpublishedAfter = [];
+
         if (! $dryRun) {
-            DB::transaction(function () use ($meridians, $points, $publishApproved) {
+            DB::transaction(function () use ($meridians, $points, $approvePending, $publishApproved, &$unpublishedAfter) {
                 $meridianMap = AcupunctureMeridian::all()->keyBy('code');
 
                 foreach ($meridians as $m) {
@@ -182,34 +202,36 @@ class ImportAcupuncturePoints extends Command
                     $meridian = $meridianMap->get($meridianCode);
 
                     $incomingStatus = trim((string) ($p['review_status'] ?? AcupuncturePoint::REVIEW_PENDING));
+                    if ($incomingStatus === AcupuncturePoint::REVIEW_PENDING && $approvePending) {
+                        $targetStatusFromJson = AcupuncturePoint::REVIEW_APPROVED;
+                    } else {
+                        $targetStatusFromJson = $incomingStatus;
+                    }
+
                     $existing = AcupuncturePoint::where('code', $code)->first();
 
                     if ($existing) {
-                        // Preserve admin decisions:
-                        // - Do not change is_published, and do not revert an admin-approved point back to pending.
-                        // - Exception: needs_correction in JSON always sets needs_correction and unpublishes.
-                        if ($incomingStatus === AcupuncturePoint::REVIEW_NEEDS_CORRECTION) {
+                        if ($targetStatusFromJson === AcupuncturePoint::REVIEW_NEEDS_CORRECTION) {
                             $finalStatus = AcupuncturePoint::REVIEW_NEEDS_CORRECTION;
                             $isPublished = false;
-                        } else {
-                            $finalStatus = $existing->review_status === AcupuncturePoint::REVIEW_APPROVED
-                                ? AcupuncturePoint::REVIEW_APPROVED
-                                : $incomingStatus;
-
+                        } elseif ($existing->review_status === AcupuncturePoint::REVIEW_APPROVED) {
+                            // Never downgrade an already-approved point or unpublish a live point;
+                            // if an admin switched it off on purpose (approved + is_published=false), keep it off.
+                            $finalStatus = AcupuncturePoint::REVIEW_APPROVED;
                             $isPublished = $existing->is_published;
-                            if ($publishApproved
-                                && $existing->review_status !== AcupuncturePoint::REVIEW_APPROVED
-                                && $finalStatus === AcupuncturePoint::REVIEW_APPROVED
-                            ) {
-                                $isPublished = true;
-                            }
+                        } else {
+                            // Existing point was pending or needs_correction (e.g. LI2, LI3, LI4)
+                            $finalStatus = $targetStatusFromJson;
+                            $isPublished = ($publishApproved && $finalStatus === AcupuncturePoint::REVIEW_APPROVED)
+                                ? true
+                                : $existing->is_published;
                         }
                     } else {
-                        $finalStatus = $incomingStatus;
+                        $finalStatus = $targetStatusFromJson;
                         $isPublished = $publishApproved && $finalStatus === AcupuncturePoint::REVIEW_APPROVED;
                     }
 
-                    AcupuncturePoint::updateOrCreate(
+                    $point = AcupuncturePoint::updateOrCreate(
                         ['code' => $code],
                         [
                             'meridian_id' => $meridian->id,
@@ -224,6 +246,7 @@ class ImportAcupuncturePoints extends Command
                             'how_to_find' => isset($p['how_to_find']) && $p['how_to_find'] !== '' ? (string) $p['how_to_find'] : null,
                             'needle_depth' => isset($p['needle_depth']) && $p['needle_depth'] !== '' ? (string) $p['needle_depth'] : null,
                             'needle_angle' => isset($p['needle_angle']) && $p['needle_angle'] !== '' ? (string) $p['needle_angle'] : null,
+                            'functions' => array_values(array_map('strval', $p['functions'] ?? [])),
                             'uses' => array_values(array_map('strval', $p['uses'] ?? [])),
                             'cautions' => isset($p['cautions']) && $p['cautions'] !== '' ? (string) $p['cautions'] : null,
                             'pregnancy_caution' => (bool) ($p['pregnancy_caution'] ?? false),
@@ -235,6 +258,15 @@ class ImportAcupuncturePoints extends Command
                             'is_published' => $isPublished,
                         ]
                     );
+
+                    if (! $point->is_published) {
+                        $reason = match ($point->review_status) {
+                            AcupuncturePoint::REVIEW_NEEDS_CORRECTION => 'needs_correction',
+                            AcupuncturePoint::REVIEW_PENDING => 'pending review',
+                            default => 'switched off by admin',
+                        };
+                        $unpublishedAfter[] = [$point->code, $point->review_status, $reason];
+                    }
                 }
             });
         }
@@ -259,6 +291,10 @@ class ImportAcupuncturePoints extends Command
         if ($dryRun) {
             $this->warn('Dry run enabled — no database changes were written.');
         } else {
+            if ($unpublishedAfter !== []) {
+                $this->warn('Unpublished points after import:');
+                $this->table(['Code', 'Review Status', 'Reason'], $unpublishedAfter);
+            }
             $this->info('Acupuncture points import completed.');
         }
 

@@ -388,6 +388,26 @@ export default function AdminAcupunctureIndex({
                                 <p><strong className="text-slate-400">How to find:</strong> {previewPoint.how_to_find}</p>
                             )}
                             <p><strong className="text-slate-400">Needle depth:</strong> {previewPoint.needle_depth || 'N/A'} | <strong className="text-slate-400">Angle:</strong> {previewPoint.needle_angle || 'N/A'}</p>
+                            {Array.isArray(previewPoint.functions) && previewPoint.functions.length > 0 && (
+                                <div>
+                                    <strong className="text-slate-400">Functions:</strong>
+                                    <ul className="list-disc list-inside mt-1 space-y-0.5 text-slate-200">
+                                        {previewPoint.functions.map((fn, idx) => (
+                                            <li key={idx}>{fn}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                            {Array.isArray(previewPoint.uses) && previewPoint.uses.length > 0 && (
+                                <div>
+                                    <strong className="text-slate-400">Indications:</strong>
+                                    <ul className="list-disc list-inside mt-1 space-y-0.5 text-slate-200">
+                                        {previewPoint.uses.map((u, idx) => (
+                                            <li key={idx}>{u}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                             {previewPoint.cautions && (
                                 <p><strong className="text-amber-300">Cautions:</strong> {previewPoint.cautions}</p>
                             )}

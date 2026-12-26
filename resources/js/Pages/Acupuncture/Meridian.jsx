@@ -10,10 +10,28 @@ import {
     X,
     Info,
     Volume2,
+    Search,
 } from 'lucide-react';
+
+const NON_MERIDIAN_CODES = new Set(['EX', 'REN', 'DU']);
 
 export default function AcupunctureMeridian({ meridian, points = [] }) {
     const [chartExpanded, setChartExpanded] = useState(false);
+    const [quickFilter, setQuickFilter] = useState('');
+    const isNonMeridian = NON_MERIDIAN_CODES.has(meridian.code);
+    const groupTitle = isNonMeridian ? meridian.name : `${meridian.name} Meridian`;
+
+    const filteredPoints = quickFilter.trim()
+        ? points.filter((p) => {
+              const q = quickFilter.trim().toLowerCase();
+              return (
+                  p.code.toLowerCase().includes(q) ||
+                  p.pinyin.toLowerCase().includes(q) ||
+                  p.english.toLowerCase().includes(q) ||
+                  (p.chinese && p.chinese.toLowerCase().includes(q))
+              );
+          })
+        : points;
 
     useEffect(() => {
         if (!chartExpanded) return;
@@ -44,7 +62,7 @@ export default function AcupunctureMeridian({ meridian, points = [] }) {
                             {meridian.code}
                         </span>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            {meridian.name} Meridian
+                            {groupTitle}
                         </h1>
                         <span className="text-lg text-slate-500 dark:text-slate-400">
                             {meridian.chinese_name}
@@ -54,7 +72,7 @@ export default function AcupunctureMeridian({ meridian, points = [] }) {
                     <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
                         {meridian.channel && <span>{meridian.channel}</span>}
                         <span>•</span>
-                        <span>{meridian.published_points_count} available {meridian.published_points_count === 1 ? 'point' : 'points'}</span>
+                        <span>{meridian.published_points_count} {meridian.published_points_count === 1 ? 'point' : 'points'}</span>
                     </div>
                 </div>
 
@@ -63,7 +81,7 @@ export default function AcupunctureMeridian({ meridian, points = [] }) {
                     <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-4">
                         <div className="flex items-center justify-between mb-3">
                             <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                                Meridian Chart
+                                {isNonMeridian ? 'Point Chart' : 'Meridian Chart'}
                             </h2>
                             <button
                                 type="button"
@@ -92,16 +110,32 @@ export default function AcupunctureMeridian({ meridian, points = [] }) {
 
                 {/* Points in numeric order */}
                 <section aria-label={`${meridian.name} points`} className="space-y-3">
-                    <h2 className="text-base font-semibold text-slate-900 dark:text-white">
-                        Points ({points.length})
-                    </h2>
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                        <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                            Points ({filteredPoints.length}{quickFilter.trim() ? ` of ${points.length}` : ''})
+                        </h2>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {points.map((p) => (
+                        {points.length > 15 && (
+                            <div className="relative w-full sm:w-64">
+                                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                <input
+                                    type="search"
+                                    value={quickFilter}
+                                    onChange={(e) => setQuickFilter(e.target.value)}
+                                    placeholder={`Filter ${meridian.code} points...`}
+                                    aria-label={`Filter ${meridian.name} points`}
+                                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                />
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+                        {filteredPoints.map((p) => (
                             <Link
                                 key={p.id}
                                 href={`/app/acupuncture/points/${p.slug}`}
-                                className="group rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-4 flex gap-3.5 hover:border-purple-400 dark:hover:border-purple-500 transition-all focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                className="group rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-3 sm:p-4 flex gap-3 sm:gap-3.5 hover:border-purple-400 dark:hover:border-purple-500 transition-all focus:outline-none focus:ring-2 focus:ring-purple-500"
                             >
                                 {p.poster_url && (
                                     <img
