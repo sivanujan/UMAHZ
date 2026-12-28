@@ -950,4 +950,83 @@ CSV;
         $this->assertSame(['physio', 'chiro', 'massage'], $test->disciplines);
         $this->assertSame(['Old Alias 1', 'Old Alias 2'], $test->aliases);
     }
+
+    public function test_lookup_returns_numbered_steps_as_procedure_when_present_and_falls_back_to_procedure(): void
+    {
+        AssessmentTest::create([
+            'tenant_id' => null,
+            'body_region' => 'ankle_foot',
+            'name' => 'Kleiger Test',
+            'purpose' => 'Assesses syndesmosis injury',
+            'procedure' => 'Old procedure text',
+            'steps' => [
+                'Patient sits with knee bent.',
+                'Rest one hand on top of the knee.',
+            ],
+            'positive_finding' => 'Pain at syndesmosis',
+            'status' => AssessmentTest::STATUS_REVIEWED,
+        ]);
+
+        AssessmentTest::create([
+            'tenant_id' => null,
+            'body_region' => 'knee',
+            'name' => 'Legacy Procedure Test',
+            'purpose' => 'Assesses knee stability',
+            'procedure' => 'Original procedure without steps',
+            'steps' => null,
+            'positive_finding' => 'Laxity',
+            'status' => AssessmentTest::STATUS_REVIEWED,
+        ]);
+
+        $response = $this->actingAs($this->practitionerA)
+            ->getJson('http://metro-physio.umahz.test/app/tests/lookup');
+
+        $response->assertStatus(200);
+
+        $byName = collect($response->json())->keyBy('name');
+
+        $this->assertSame(
+            "1. Patient sits with knee bent.\n2. Rest one hand on top of the knee.",
+            $byName->get('Kleiger Test')['procedure']
+        );
+
+        $this->assertSame(
+            'Original procedure without steps',
+            $byName->get('Legacy Procedure Test')['procedure']
+        );
+    }
+
+    public function test_lookup_returns_more_than_50_tests_without_limit(): void
+    {
+        for ($i = 1; $i <= 54; $i++) {
+            AssessmentTest::create([
+                'tenant_id' => null,
+                'body_region' => 'knee',
+                'name' => sprintf('Platform Test %02d', $i),
+                'purpose' => 'Purpose',
+                'procedure' => 'Procedure',
+                'positive_finding' => 'Positive',
+                'status' => AssessmentTest::STATUS_REVIEWED,
+            ]);
+        }
+
+        AssessmentTest::create([
+            'tenant_id' => null,
+            'body_region' => 'shoulder',
+            'name' => 'Zeta Final Test',
+            'purpose' => 'Purpose',
+            'procedure' => 'Procedure',
+            'positive_finding' => 'Positive',
+            'status' => AssessmentTest::STATUS_REVIEWED,
+        ]);
+
+        $response = $this->actingAs($this->practitionerA)
+            ->getJson('http://metro-physio.umahz.test/app/tests/lookup');
+
+        $response->assertStatus(200);
+        $data = $response->json();
+
+        $this->assertCount(55, $data);
+        $this->assertContains('Zeta Final Test', array_column($data, 'name'));
+    }
 }

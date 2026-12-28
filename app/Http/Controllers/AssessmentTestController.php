@@ -294,18 +294,27 @@ class AssessmentTestController extends Controller
             });
         }
 
-        $tests = $query->limit(50)->get()->map(fn (AssessmentTest $t) => [
-            'id' => $t->id,
-            'name' => $t->name,
-            'body_region' => $t->body_region,
-            'body_region_label' => $t->bodyRegionLabel(),
-            'aliases' => $t->aliases ?? [],
-            'purpose' => $t->purpose,
-            'procedure' => $t->procedure,
-            'positive_finding' => $t->positive_finding,
-            'interpretation_notes' => $t->interpretation_notes,
-            'is_custom' => ! $t->isPlatform(),
-        ]);
+        $tests = $query->get()->map(function (AssessmentTest $t) {
+            $steps = is_array($t->steps)
+                ? array_values(array_filter($t->steps, fn ($s) => is_string($s) && trim($s) !== ''))
+                : [];
+            $procedure = $steps !== []
+                ? implode("\n", array_map(fn (string $step, int $i) => ($i + 1) . '. ' . $step, $steps, array_keys($steps)))
+                : $t->procedure;
+
+            return [
+                'id' => $t->id,
+                'name' => $t->name,
+                'body_region' => $t->body_region,
+                'body_region_label' => $t->bodyRegionLabel(),
+                'aliases' => $t->aliases ?? [],
+                'purpose' => $t->purpose,
+                'procedure' => $procedure,
+                'positive_finding' => $t->positive_finding,
+                'interpretation_notes' => $t->interpretation_notes,
+                'is_custom' => ! $t->isPlatform(),
+            ];
+        });
 
         return response()->json($tests);
     }
