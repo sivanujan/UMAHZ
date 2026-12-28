@@ -294,7 +294,7 @@ class AssessmentTestController extends Controller
             });
         }
 
-        $tests = $query->limit(50)->get()->map(function (AssessmentTest $t) {
+        $tests = $query->get()->map(function (AssessmentTest $t) {
             $steps = is_array($t->steps)
                 ? array_values(array_filter($t->steps, fn ($s) => is_string($s) && trim($s) !== ''))
                 : [];

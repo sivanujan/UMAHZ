@@ -995,4 +995,38 @@ CSV;
             $byName->get('Legacy Procedure Test')['procedure']
         );
     }
+
+    public function test_lookup_returns_more_than_50_tests_without_limit(): void
+    {
+        for ($i = 1; $i <= 54; $i++) {
+            AssessmentTest::create([
+                'tenant_id' => null,
+                'body_region' => 'knee',
+                'name' => sprintf('Platform Test %02d', $i),
+                'purpose' => 'Purpose',
+                'procedure' => 'Procedure',
+                'positive_finding' => 'Positive',
+                'status' => AssessmentTest::STATUS_REVIEWED,
+            ]);
+        }
+
+        AssessmentTest::create([
+            'tenant_id' => null,
+            'body_region' => 'shoulder',
+            'name' => 'Zeta Final Test',
+            'purpose' => 'Purpose',
+            'procedure' => 'Procedure',
+            'positive_finding' => 'Positive',
+            'status' => AssessmentTest::STATUS_REVIEWED,
+        ]);
+
+        $response = $this->actingAs($this->practitionerA)
+            ->getJson('http://metro-physio.umahz.test/app/tests/lookup');
+
+        $response->assertStatus(200);
+        $data = $response->json();
+
+        $this->assertCount(55, $data);
+        $this->assertContains('Zeta Final Test', array_column($data, 'name'));
+    }
 }
