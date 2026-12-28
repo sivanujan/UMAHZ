@@ -887,7 +887,7 @@
     "assesses": "Tibiofibular syndesmosis injury (high ankle sprain)",
     "steps": [
       "Patient sits with the knee bent to 90 degrees and the lower leg hanging over the table.",
-      "Hold the upper shin still with one hand.",
+      "Rest one hand on top of the knee and hold the knee still.",
       "With your other hand, hold the foot with the ankle at 90 degrees.",
       "Gently turn the foot outward (lateral rotation) and ask about pain."
     ],
@@ -947,7 +947,7 @@
     "assesses": "Lateral (radial) collateral ligament of the elbow",
     "steps": [
       "Patient's arm is relaxed in front, palm facing up and elbow bent 20 to 30 degrees.",
-      "Hold the inner side of the elbow to keep it still, and feel the lateral ligament with your thumb.",
+      "Hold the inner side of the elbow to keep it still, with your fingers on the outer (lateral) side to feel the ligament.",
       "Hold the forearm just above the wrist with your other hand.",
       "Gently move the forearm inward (adduction) to stress the outer side of the elbow."
     ],
@@ -1546,7 +1546,7 @@
     "region": "Lumbar Spine",
     "assesses": "Sacroiliac (SI) joint pathology",
     "steps": [
-      "Patient lies prone, with the knee bent to 90 degrees or kept straight.",
+      "Patient lies prone, with the knee bent to 90 degrees or more, or kept straight.",
       "Press down on the pelvis with one hand to keep it flat on the table.",
       "Hold the thigh from underneath, just above the knee, with your other hand.",
       "Lift the thigh off the table to extend the hip, and ask where the pain is."
@@ -2087,8 +2087,8 @@
     "assesses": "Swelling (effusion) in the knee",
     "steps": [
       "Patient lies supine with the knee straight, or bent to the point of discomfort.",
-      "Rest one hand on the thigh, just above the kneecap.",
-      "Tap or press the kneecap down with the fingertips of your other hand.",
+      "Hold just above the kneecap with one hand, thumb on one side and fingers on the other.",
+      "Hold just below the kneecap with your other hand, and tap the kneecap with its index finger.",
       "Feel whether the kneecap sinks and floats back up."
     ],
     "positive": "The kneecap feels like it is floating on fluid. Suggests effusion.",
@@ -2287,7 +2287,7 @@
     "assesses": "Anterior shoulder instability",
     "steps": [
       "Patient sits or lies supine, with the arm out to 90 degrees and the elbow bent.",
-      "Support the elbow and hold the wrist.",
+      "Support the elbow with one hand. Reach behind the arm with your other hand and hold the wrist.",
       "Slowly turn the arm outward (external rotation), with the arm slightly behind the body.",
       "Watch the patient's face and stop if they look worried."
     ],
