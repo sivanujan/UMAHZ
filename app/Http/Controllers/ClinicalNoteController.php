@@ -20,6 +20,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -144,6 +146,8 @@ class ClinicalNoteController extends Controller
             'content' => ['nullable', 'array'],
             'test_results' => ['nullable', 'array'],
         ]);
+
+        $this->validateBodyMap($request);
 
         $template = ClinicalNoteTemplate::where('tenant_id', $tenantId)
             ->findOrFail($validated['clinical_note_template_id']);
@@ -344,6 +348,8 @@ class ClinicalNoteController extends Controller
             'test_results' => ['nullable', 'array'],
         ]);
 
+        $this->validateBodyMap($request);
+
         if (isset($validated['content'])) {
             $note->update([
                 'content' => $validated['content'],
@@ -379,6 +385,8 @@ class ClinicalNoteController extends Controller
             'content' => ['required', 'array'],
             'test_results' => ['nullable', 'array'],
         ]);
+
+        $this->validateBodyMap($request);
 
         DB::transaction(function () use ($note, $validated, $request) {
             $template = $note->template ?? ClinicalNoteTemplate::find($note->clinical_note_template_id);
@@ -745,5 +753,29 @@ class ClinicalNoteController extends Controller
                 'count' => count($testResults),
             ],
         ]);
+    }
+
+    /**
+     * Validate content.body_map separately so nested rules do not strip
+     * unrelated note text fields from $validated['content'].
+     */
+    private function validateBodyMap(Request $request): void
+    {
+        if (! $request->has('content.body_map') || $request->input('content.body_map') === null) {
+            return;
+        }
+
+        Validator::make(
+            ['body_map' => $request->input('content.body_map')],
+            [
+                'body_map' => ['nullable', 'array', 'list', 'max:30'],
+                'body_map.*' => ['required', 'array:id,view,x,y,note'],
+                'body_map.*.id' => ['required', 'string', 'max:64'],
+                'body_map.*.view' => ['required', 'string', Rule::in(['front', 'back', 'left', 'right'])],
+                'body_map.*.x' => ['required', 'numeric', 'min:0', 'max:100'],
+                'body_map.*.y' => ['required', 'numeric', 'min:0', 'max:100'],
+                'body_map.*.note' => ['nullable', 'string', 'max:200'],
+            ]
+        )->validate();
     }
 }

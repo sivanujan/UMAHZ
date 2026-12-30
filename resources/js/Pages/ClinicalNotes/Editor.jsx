@@ -3,6 +3,7 @@ import { Head, router, Link } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { PROVENANCE } from '@/Components/Scribe/ScribeDraft';
 import ScribeSessionViewer from '@/Components/Scribe/ScribeSessionViewer';
+import BodyMap from '@/Components/ClinicalNotes/BodyMap';
 import {
     FileText, Save, CheckCircle2, Shield, AlertTriangle, ArrowLeft,
     Clock, User, Calendar, Stethoscope, ChevronRight, Lock, Eye, EyeOff,
@@ -290,9 +291,18 @@ export default function ClinicalNoteEditor({
         return true;
     });
 
-    const hasObjectiveSection = (schema.sections || []).some((sec) =>
+    const sectionsList = schema.sections || [];
+    const hasSubjectiveSection = sectionsList.some((sec) =>
+        sec.title?.toLowerCase().includes('subjective')
+    );
+    const hasObjectiveSection = sectionsList.some((sec) =>
         sec.title?.toLowerCase().includes('objective')
     );
+    const isSoapTemplate = hasSubjectiveSection && hasObjectiveSection;
+    const isAcupunctureTemplate = (note?.discipline || practitioner?.discipline) === 'acupuncture_tcm';
+    const bodyMapSectionIndex = isSoapTemplate
+        ? sectionsList.findIndex((sec) => sec.title?.toLowerCase().includes('subjective'))
+        : (isAcupunctureTemplate && sectionsList.length > 0 ? 0 : -1);
 
     const renderTestsSection = () => (
         <div className="bg-slate-50/70 dark:bg-slate-950/50 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 mt-6">
@@ -760,6 +770,12 @@ export default function ClinicalNoteEditor({
                                         );
                                     })}
                                 </div>
+                                {sIdx === bodyMapSectionIndex && (
+                                    <BodyMap
+                                        points={content.body_map}
+                                        onChange={(points) => handleFieldChange('body_map', points)}
+                                    />
+                                )}
                                 {sec.title?.toLowerCase().includes('objective') && renderTestsSection()}
                             </div>
                         ))}
