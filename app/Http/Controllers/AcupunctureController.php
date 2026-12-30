@@ -5,12 +5,66 @@ namespace App\Http\Controllers;
 use App\Models\AcupunctureMeridian;
 use App\Models\AcupuncturePoint;
 use App\Scopes\TenantScope;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class AcupunctureController extends Controller
 {
+    private const MERIDIAN_ALIASES = [
+        'lu' => 'LU',
+        'li' => 'LI',
+        'st' => 'ST',
+        'sp' => 'SP',
+        'ht' => 'HT',
+        'si' => 'SI',
+        'bl' => 'BL',
+        'ki' => 'KI',
+        'pc' => 'PC',
+        'sj' => 'SJ',
+        'gb' => 'GB',
+        'lr' => 'LR',
+        'du' => 'DU',
+        'ren' => 'REN',
+        'ex' => 'EX',
+        'lv' => 'LR',
+        'liv' => 'LR',
+        'ub' => 'BL',
+        'kd' => 'KI',
+        'he' => 'HT',
+        'h' => 'HT',
+        'p' => 'PC',
+        'te' => 'SJ',
+        'tb' => 'SJ',
+        'tw' => 'SJ',
+        'gv' => 'DU',
+        'cv' => 'REN',
+        'rn' => 'REN',
+        'lung' => 'LU',
+        'large intestine' => 'LI',
+        'stomach' => 'ST',
+        'spleen' => 'SP',
+        'heart' => 'HT',
+        'small intestine' => 'SI',
+        'bladder' => 'BL',
+        'urinary bladder' => 'BL',
+        'kidney' => 'KI',
+        'pericardium' => 'PC',
+        'sanjiao' => 'SJ',
+        'san jiao' => 'SJ',
+        'triple energizer' => 'SJ',
+        'triple warmer' => 'SJ',
+        'triple burner' => 'SJ',
+        'gall bladder' => 'GB',
+        'gallbladder' => 'GB',
+        'liver' => 'LR',
+        'du mai' => 'DU',
+        'governing vessel' => 'DU',
+        'ren mai' => 'REN',
+        'conception vessel' => 'REN',
+        'extra points' => 'EX',
+    ];
     public function index(Request $request): Response
     {
         $tenantId = TenantScope::getTenantId();
@@ -66,21 +120,14 @@ class AcupunctureController extends Controller
         }
 
         if ($search !== '') {
-            $lower = mb_strtolower($search);
-            $like = "%{$lower}%";
-            $pointsQuery->where(function ($q) use ($like) {
-                $q->whereRaw('LOWER(acupuncture_points.code) LIKE ?', [$like])
-                    ->orWhereRaw('LOWER(acupuncture_points.pinyin) LIKE ?', [$like])
-                    ->orWhereRaw('LOWER(acupuncture_points.english) LIKE ?', [$like])
-                    ->orWhereRaw('LOWER(acupuncture_points.chinese) LIKE ?', [$like])
-                    ->orWhereRaw('LOWER(CAST(acupuncture_points.functions AS TEXT)) LIKE ?', [$like])
-                    ->orWhereRaw('LOWER(CAST(acupuncture_points.uses AS TEXT)) LIKE ?', [$like]);
-            });
+            $points = $this->filterAndSortPointsBySearch($pointsQuery->get(), $search)
+                ->map(fn (AcupuncturePoint $p) => $this->serializePointSummary($p))
+                ->values();
+        } else {
+            $points = $hasActiveFilters
+                ? $pointsQuery->get()->map(fn (AcupuncturePoint $p) => $this->serializePointSummary($p))
+                : [];
         }
-
-        $points = $hasActiveFilters
-            ? $pointsQuery->get()->map(fn (AcupuncturePoint $p) => $this->serializePointSummary($p))
-            : [];
 
         return Inertia::render('Acupuncture/Index', [
             'meridians' => $meridians,
@@ -201,6 +248,103 @@ class AcupunctureController extends Controller
                 'english' => $next->english,
             ] : null,
         ]);
+    }
+
+    private function filterAndSortPointsBySearch(Collection $points, string $search): Collection
+    {
+        $codeTarget = $this->resolveCodeTarget($search);
+        if ($codeTarget !== null) {
+            return $points
+                ->filter(function (AcupuncturePoint $point) use ($codeTarget) {
+                    $normalized = $this->normalizeCode($point->code);
+
+                    return $normalized === $codeTarget || str_starts_with($normalized, $codeTarget);
+                })
+                ->sortBy(function (AcupuncturePoint $point) use ($codeTarget) {
+                    $normalized = $this->normalizeCode($point->code);
+                    $rank = $normalized === $codeTarget ? 0 : 1;
+
+                    return sprintf(
+                        '%d-%06d-%06d',
+                        $rank,
+                        $point->meridian?->sort_order ?? 999999,
+                        $point->number
+                    );
+                });
+        }
+
+        $spaced = trim((string) preg_replace('/[\s.\-]+/u', ' ', mb_strtolower($search)));
+        $meridianMatch = self::MERIDIAN_ALIASES[$spaced] ?? null;
+        $words = preg_split('/\s+/u', mb_strtolower(trim($search)), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        return $points->filter(function (AcupuncturePoint $point) use ($meridianMatch, $words) {
+            if ($meridianMatch !== null && $point->meridian_code === $meridianMatch) {
+                return true;
+            }
+
+            return $this->pointMatchesWords($point, $words);
+        });
+    }
+
+    private function resolveCodeTarget(string $search): ?string
+    {
+        $spaced = trim((string) preg_replace('/[\s.\-]+/u', ' ', mb_strtolower($search)));
+        if (preg_match('/^(.+?)\s*0*(\d+)$/u', $spaced, $matches)) {
+            $prefix = trim($matches[1]);
+            $number = ltrim($matches[2], '0');
+            $number = $number === '' ? '0' : $number;
+
+            if (isset(self::MERIDIAN_ALIASES[$prefix])) {
+                return strtolower(self::MERIDIAN_ALIASES[$prefix]) . $number;
+            }
+        }
+
+        $normalized = $this->normalizeCode($search);
+        if (preg_match('/^[a-z]+\d+$/', $normalized)) {
+            return $normalized;
+        }
+
+        return null;
+    }
+
+    private function normalizeCode(string $value): string
+    {
+        $clean = str_replace([' ', '.', '-'], '', mb_strtolower(trim($value)));
+
+        return (string) preg_replace('/(?<!\d)0+(\d)/', '$1', $clean);
+    }
+
+    /**
+     * @param array<int, string> $words
+     */
+    private function pointMatchesWords(AcupuncturePoint $point, array $words): bool
+    {
+        if ($words === []) {
+            return true;
+        }
+
+        $haystack = mb_strtolower(implode(' ', array_filter([
+            $point->code,
+            $point->pinyin,
+            $point->english,
+            $point->chinese,
+            $point->meridian?->name,
+            implode(' ', $point->functions ?? []),
+            implode(' ', $point->uses ?? []),
+        ])));
+        $normalizedCode = $this->normalizeCode($point->code);
+
+        foreach ($words as $word) {
+            $normalizedWord = $this->normalizeCode($word);
+            $matchesText = str_contains($haystack, $word);
+            $matchesCode = $normalizedWord !== '' && str_contains($normalizedCode, $normalizedWord);
+
+            if (! $matchesText && ! $matchesCode) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private function serializePointSummary(AcupuncturePoint $p): array
