@@ -2498,5 +2498,45 @@
     "poster_png": "posters/125-apleys-scratch-test.png",
     "image": "images/125-apleys-scratch-test.webp",
     "image_jpg": "images/125-apleys-scratch-test.jpg"
+  },
+  {
+    "id": 126,
+    "slug": "wrights-test",
+    "name": "Wright's Test (Hyperabduction)",
+    "region": "Cervical Spine",
+    "assesses": "Thoracic outlet syndrome (compression under the pectoralis minor)",
+    "steps": [
+      "Patient sits upright and looks straight ahead. Find the radial pulse at the wrist.",
+      "Lift the arm out to the side to 90 degrees and turn it outward, with the elbow bent.",
+      "Hold for up to 1 minute. Feel for a change in the pulse and ask about symptoms.",
+      "Raise the arm further overhead and check again. Compare both sides."
+    ],
+    "positive": "The patient's usual tingling, numbness or pain comes back. The pulse may also get weaker. Suggests thoracic outlet syndrome.",
+    "negative": "No symptoms and no change in the pulse.",
+    "tip": "The pulse can change in healthy people too, so the return of symptoms matters more than the pulse alone.",
+    "poster": "posters-webp/126-wrights-test.webp",
+    "poster_png": "posters/126-wrights-test.png",
+    "image": "images/126-wrights-test.webp",
+    "image_jpg": "images/126-wrights-test.jpg"
+  },
+  {
+    "id": 127,
+    "slug": "roos-test",
+    "name": "Roos Test (EAST)",
+    "region": "Cervical Spine",
+    "assesses": "Thoracic outlet syndrome (nerves and blood vessels to the arm)",
+    "steps": [
+      "Patient sits upright and lifts both arms out to the side to 90 degrees.",
+      "The elbows are bent to 90 degrees, with the palms facing forward.",
+      "Ask the patient to slowly open and close both hands for 3 minutes.",
+      "Watch for an arm that drops, and ask about pain, heaviness or tingling."
+    ],
+    "positive": "The patient cannot finish 3 minutes, or the usual pain, heaviness or tingling comes back. Suggests thoracic outlet syndrome.",
+    "negative": "The patient finishes 3 minutes with only mild tiredness.",
+    "tip": "Mild tiredness is normal. Use this test together with Adson's and Wright's, because no single test is enough.",
+    "poster": "posters-webp/127-roos-test.webp",
+    "poster_png": "posters/127-roos-test.png",
+    "image": "images/127-roos-test.webp",
+    "image_jpg": "images/127-roos-test.jpg"
   }
 ]
