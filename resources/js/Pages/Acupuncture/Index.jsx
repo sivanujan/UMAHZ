@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import {
@@ -27,6 +27,15 @@ export default function AcupunctureIndex({
     const [meridian, setMeridian] = useState(filters.meridian || 'all');
     const [pregnancyCaution, setPregnancyCaution] = useState(Boolean(filters.pregnancy_caution));
     const [highRisk, setHighRisk] = useState(Boolean(filters.high_risk));
+    const searchTimeoutRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (searchTimeoutRef.current) {
+                clearTimeout(searchTimeoutRef.current);
+            }
+        };
+    }, []);
 
     const applyFilters = (overrides = {}) => {
         const next = {
@@ -49,17 +58,36 @@ export default function AcupunctureIndex({
         });
     };
 
+    const handleSearchChange = (e) => {
+        const nextSearch = e.target.value;
+        setSearch(nextSearch);
+
+        if (searchTimeoutRef.current) {
+            clearTimeout(searchTimeoutRef.current);
+        }
+
+        searchTimeoutRef.current = setTimeout(() => {
+            applyFilters({ search: nextSearch });
+        }, 300);
+    };
+
     const handleSearchSubmit = (e) => {
         e.preventDefault();
+        if (searchTimeoutRef.current) {
+            clearTimeout(searchTimeoutRef.current);
+        }
         applyFilters();
     };
 
     const clearFilters = () => {
+        if (searchTimeoutRef.current) {
+            clearTimeout(searchTimeoutRef.current);
+        }
         setSearch('');
         setMeridian('all');
         setPregnancyCaution(false);
         setHighRisk(false);
-        router.get('/app/acupuncture', {}, { preserveState: true, replace: true });
+        router.get('/app/acupuncture', {}, { preserveState: true, preserveScroll: true, replace: true });
     };
 
     return (
@@ -98,7 +126,7 @@ export default function AcupunctureIndex({
                             <input
                                 type="search"
                                 value={search}
-                                onChange={(e) => setSearch(e.target.value)}
+                                onChange={handleSearchChange}
                                 placeholder="Search by code, pinyin, English, Chinese, function, or indication (e.g. Yintang, GB20, SJ5, headache)..."
                                 aria-label="Search acupuncture points"
                                 className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
