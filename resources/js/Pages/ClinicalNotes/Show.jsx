@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import ScribeSessionViewer from '@/Components/Scribe/ScribeSessionViewer';
+import BodyMap, { hasValidBodyMapPoints } from '@/Components/ClinicalNotes/BodyMap';
 import {
     FileText, Printer, ArrowLeft, ShieldCheck, Clock, UserCheck,
     Plus, AlertTriangle, Building2, Calendar, Lock, CheckCircle2,
@@ -301,6 +302,12 @@ export default function ClinicalNoteShow({ client, appointment, note, clinic, sc
                                 </dl>
                             </div>
                         ))}
+
+                        {hasValidBodyMapPoints(content.body_map) && (
+                            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                                <BodyMap points={content.body_map} readOnly />
+                            </div>
+                        )}
                     </div>
                 ) : (
                     <div className="p-8 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-center space-y-2">
@@ -593,6 +600,12 @@ export default function ClinicalNoteShow({ client, appointment, note, clinic, sc
                         </div>
                     ))}
                 </div>
+
+                {note.can_view_body && hasValidBodyMapPoints(content.body_map) && (
+                    <div className="border border-slate-200 rounded-lg p-4 mt-5 print-avoid-break">
+                        <BodyMap points={content.body_map} readOnly />
+                    </div>
+                )}
 
                 {/* Assessment & Special Tests on Print */}
                 {testResults && testResults.length > 0 && (
